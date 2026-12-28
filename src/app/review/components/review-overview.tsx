@@ -1,6 +1,7 @@
 import { AppLink as Link } from "@/components/app-link";
 import { ArrowRight } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
+import { PageReady } from "@/components/page-ready";
 import type { ReviewWordReason, Vocabulary } from "@/lib/types";
 
 type Props = { email?: string; wordCount: number; learnedCount: number; dueCount: number; queuedWords: Vocabulary[]; reasonsByWord: Map<string, Set<ReviewWordReason>> };
@@ -10,6 +11,7 @@ export function ReviewOverview({ email, wordCount, learnedCount, dueCount, queue
   return <>
     <SiteHeader email={email} current="review" />
     <main className="container page-main" id="main-content">
+      <PageReady navigationKey="/review" />
       <div className="page-heading"><h1>Ôn tập</h1></div>
       <div className="review-overview">
         <section className="review-panel" aria-labelledby="scheduled-review-title">

@@ -256,7 +256,9 @@ svg { flex: none; }
 .study-loading-illustration { width: 112px; height: 100px; display: grid; place-items: center; }
 .study-loading-lottie { width: 112px; height: 100px; filter: hue-rotate(115deg) saturate(.85); }
 .study-loading h1 { margin: 12px 0 0; color: var(--ink); font-size: clamp(17px, 3vw, 21px); line-height: 1.4; font-weight: 600; }
-.navigation-pending { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: rgba(255, 250, 251, .94); pointer-events: none; }
+.navigation-pending { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--background); pointer-events: none; opacity: 0; animation: navigation-reveal 100ms ease 120ms forwards; }
+@keyframes navigation-reveal { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .navigation-pending { animation-duration: 0ms; } }
 .navigation-pending .study-loading { min-height: 0; }
 .navigation-pending-fallback { display: grid; justify-items: center; gap: 12px; color: var(--ink); font-size: 18px; font-weight: 600; }
 .navigation-pending-icon { width: 100px; height: 100px; background: url('/brand-icon.webp') center / 72px no-repeat; }

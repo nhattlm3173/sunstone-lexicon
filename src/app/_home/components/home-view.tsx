@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { SiteHeader } from "@/components/site-header";
 import { EmptyState } from "@/components/empty-state";
+import { PageReady } from "@/components/page-ready";
 import type { getTopicSummaries } from "@/lib/data";
 
 type Props = { email?: string; loggedIn: boolean; configured: boolean; wordCount: number; learnedCount: number; dueCount: number; accuracy: string; topics: ReturnType<typeof getTopicSummaries> };
@@ -12,6 +13,7 @@ export function HomeView({ email, loggedIn, configured, wordCount, learnedCount,
   return <>
     {loggedIn && <SiteHeader email={email} current="home" />}
     <main className={`container home-main ${loggedIn ? "" : "home-main-guest"}`} id="main-content">
+      <PageReady navigationKey="/" />
       {loggedIn ? <>
         <div className="page-heading dashboard-heading"><div><h1>Tổng quan</h1>{wordCount > 0 && dueCount === 0 && <p>Chưa có từ đến hạn ôn.</p>}</div></div>
         {wordCount === 0 ? <EmptyState title="Chưa có từ vựng để học" action={<Link className="button button-primary" href="/demo">Xem thử bài học <ArrowRight size={17} aria-hidden="true" /></Link>}>

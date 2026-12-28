@@ -4,12 +4,14 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { SiteHeader } from "@/components/site-header";
 import { EmptyState } from "@/components/empty-state";
+import { PageReady } from "@/components/page-ready";
 import type { getTopicSummaries } from "@/lib/data";
 
 export function LibraryView({ email, topics }: { email?: string; topics: ReturnType<typeof getTopicSummaries> }) {
   return <>
     <SiteHeader email={email} current="library" />
     <main className="container page-main" id="main-content">
+      <PageReady navigationKey="/library" />
       <div className="page-heading"><div><h1>Bộ từ vựng</h1>{topics.length > 0 && <p>Mỗi lượt học gồm tối đa 10 từ mới.</p>}</div></div>
       {topics.length === 0 ? <EmptyState title="Chưa có chủ đề để học">Chủ đề sẽ xuất hiện ở đây khi bộ từ được bổ sung.</EmptyState> :
         <div className="topic-list library-list">{topics.map((topic) =>

@@ -1,11 +1,13 @@
 import { AppLink as Link } from "@/components/app-link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Alert, AlertTitle } from "@/components/ui/alert";
+import { PageReady } from "@/components/page-ready";
 import { LoginForm } from "./login-form";
 
 export function LoginView({ configured, error, checkEmail }: { configured: boolean; error: string | null; checkEmail: boolean }) {
   return (
     <main className="container auth-layout" id="main-content">
+      <PageReady navigationKey="/login" />
       <Link href="/" className="back-link"><ArrowLeft size={16} aria-hidden="true" /> Về trang chủ</Link>
       <section className="auth-card" aria-labelledby="login-title">
         <h1 id="login-title">Đăng nhập</h1>

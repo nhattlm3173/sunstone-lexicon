@@ -1,25 +1,18 @@
 "use client";
 
-import Link, { useLinkStatus } from "next/link";
-import { lazy, Suspense, type ComponentProps } from "react";
-import { createPortal } from "react-dom";
+import Link, { type LinkProps } from "next/link";
+import type { ComponentProps } from "react";
+import { useNavigationActions } from "@/components/navigation-loading-provider";
 
-const LoadingContent = lazy(() => import("@/components/study-loading-content").then((module) => ({ default: module.StudyLoadingContent })));
-
-function NavigationPending() {
-  const { pending } = useLinkStatus();
-  if (!pending) return null;
-
-  return createPortal(
-    <div className="navigation-pending">
-      <Suspense fallback={<div className="navigation-pending-fallback" role="status"><span className="navigation-pending-icon" aria-hidden="true" /><span>Đang mở trang…</span></div>}>
-        <LoadingContent label="Đang mở trang…" />
-      </Suspense>
-    </div>,
-    document.body,
-  );
-}
-
-export function AppLink({ children, ...props }: ComponentProps<typeof Link>) {
-  return <Link {...props}>{children}<NavigationPending /></Link>;
+export function AppLink({ children, onNavigate, href, ...props }: ComponentProps<typeof Link>) {
+  const { start } = useNavigationActions();
+  const handleNavigate: NonNullable<LinkProps["onNavigate"]> = (event) => {
+    onNavigate?.(event);
+    if (typeof href === "string") {
+      const target = new URL(href, window.location.href);
+      if (target.pathname === window.location.pathname && target.search === window.location.search) return;
+    }
+    start();
+  };
+  return <Link {...props} href={href} onNavigate={handleNavigate}>{children}</Link>;
 }
