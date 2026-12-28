@@ -38,6 +38,12 @@ export type ReviewWord = {
   added_at: string;
 };
 
+export type StudyAnswer = {
+  wordId: string;
+  selectedMeaning: string;
+  attemptId: string;
+};
+
 export const levelLabel: Record<Level, string> = {
   basic: "Cơ bản",
   intermediate: "Trung cấp",

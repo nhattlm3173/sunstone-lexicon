@@ -1,7 +1,8 @@
-import { DemoSession } from "@/components/demo-session";
+import { DemoSession } from "./components/demo-session";
+import { PageMain } from "@/components/page-main";
 
 export const metadata = { title: "Xem thử bài học" };
 
 export default function DemoPage() {
-  return <main className="focused-main" id="main-content"><DemoSession /></main>;
+  return <PageMain focused><DemoSession /></PageMain>;
 }

@@ -2,6 +2,10 @@
 
 Next.js App Router web app for learning vocabulary by topic, answering short quizzes, and reviewing words on a schedule. Accounts and progress use Supabase. A starter set of 50 words is available for import.
 
+The interface uses source-owned shadcn/ui components (Radix preset), Tailwind CSS 4, and React Compiler. Add more core components with `npx shadcn@latest add <name>`. Shared custom components and hooks live in `src/components/`; route-specific UI, hooks, and pure data preparation live beside their route in `components/`, `hooks/`, and `lib/`. The reusable React Hook Form wrapper adapted from BonVoye is `src/components/ui/form.tsx`; the sign-in form uses it in `src/app/login/components/login-form.tsx`.
+
+Loading screens play a dotLottie book animation from [Misha Grebennikov on LottieFiles](https://lottiefiles.com/free-animation/read-a-book-pJtqsQWFGl), with one line of text below. See [the animation asset notes](public/animations/README.md) for its license and file. The site icon is `public/brand-icon.webp`.
+
 ## Local setup
 
 1. Install dependencies: `npm install`.
@@ -50,7 +54,7 @@ Set `SUPABASE_SECRET_KEY` (or the legacy `SUPABASE_SERVICE_ROLE_KEY`) in **local
 ## Learning flow
 
 - A signed-in learner chooses a topic and studies up to 10 unseen words at a time. Each topic has a stable ID in its URL. Learners can revisit studied words in separate flashcard and quiz modes.
-- The quiz asks for the Vietnamese meaning using distractors from the imported set. With only one distinct meaning available, it switches to self-check mode.
+- The quiz asks for the Vietnamese meaning using distractors from the imported set. With only one distinct meaning available, it switches to self-check mode. Feedback appears immediately; answers are sent together at the end of the round. Leaving before finishing discards that round's unsaved answers. If the save fails, the result screen offers a retry using the same attempt IDs.
 - Correct answers schedule reviews after 1, 3, 7, 14, 30, 60, then 90 days. Incorrect answers return in 10 minutes. The schedule is implemented atomically in the `submit_review` database function, including an idempotent attempt ID.
 - The review page separates scheduled review (up to 20 due words per session) from the learner's list of difficult words. Wrong quiz answers join the list automatically. Learners can also bookmark a word from its card or quiz. A correct answer from the list clears the wrong-answer entry and keeps any bookmark until the learner removes it.
 - Review rounds shuffle the questions and answer positions. At the results screen, learners can repeat the same set of words in a new shuffled round. The review page also offers practice with previously studied words. Extra quizzes can update the difficult-word list while leaving saved learning progress and scheduled review dates intact.
