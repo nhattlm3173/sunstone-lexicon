@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Từ vựng TOEIC
 
-## Getting Started
+Next.js App Router web app for learning vocabulary by topic, answering short quizzes, and reviewing words on a schedule. Accounts and progress use Supabase. A starter set of 50 words is available for import.
 
-First, run the development server:
+## Local setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+1. Install dependencies: `npm install`.
+2. Create a Supabase project. Run [the initial migration](supabase/migrations/20261228000000_initial.sql), then [the topic and review list migration](supabase/migrations/20261228000100_vocabulary_topics_and_review_words.sql) in its SQL editor, or apply both with the Supabase CLI. An existing database with the initial schema only needs the second migration.
+3. Copy `.env.example` to `.env.local`. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the Supabase project settings. Set `NEXT_PUBLIC_SITE_URL=http://localhost:3000` locally.
+4. In Supabase Auth URL configuration, add `http://localhost:3000/auth/callback` and the production callback URL as allowed redirect URLs. Email/password authentication must be enabled.
+5. Run `npm run dev` and open `http://localhost:3000`.
+
+Without Supabase environment variables, the public landing page and a setup notice render; authenticated features require the database.
+
+## Starter vocabulary
+
+[`data/toeic-starter-50.csv`](data/toeic-starter-50.csv) contains 10 words each for office communication, hiring, orders and shipping, travel, and finance. The headwords and ranks come from [TOEIC Service List 1.2](https://www.newgeneralservicelist.com/toeic-service-list) by Charles Browne and Brent Culligan, using the [publisher's CSV](https://www.newgeneralservicelist.com/s/TSL_12_stats.csv). The selection, topic labels, difficulty levels, Vietnamese meanings, collocations, and example sentences were added for this app. The ranking reflects the source corpus, and the difficulty labels are editorial.
+
+The adapted CSV is available under [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/). It is a practice set based on an independent vocabulary list.
+
+```sh
+npm run validate:vocab -- data/toeic-starter-50.csv
+npm run import:vocab -- data/toeic-starter-50.csv
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Import your own vocabulary
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The operator imports from their local machine; there is no public upload endpoint. Copy [`data/vocabulary-template.csv`](data/vocabulary-template.csv) and add rows, or use a JSON array with the same field names. Required fields:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Field | Meaning |
+| --- | --- |
+| `key` | Stable, unique lowercase ID (`a-z`, `0-9`, `-`); reusing it updates that word |
+| `term` | English word or phrase |
+| `part_of_speech` | Part of speech, e.g. `noun` |
+| `meaning_vi` | Vietnamese meaning in the intended context |
+| `topic` | Topic shown in the library |
+| `level` | `basic`, `intermediate`, or `advanced` |
 
-## Learn More
+Optional columns: `example_en`, `example_vi`, `ipa`, `collocation`, `source_title`, `source_url` (http/https), and `source_license`. Keep the CSV header exactly as in the template. Quote values containing commas or line breaks using normal CSV quoting. Record attribution and license details for content copied from open sources.
 
-To learn more about Next.js, take a look at the following resources:
+First validate, then import:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```sh
+npm run validate:vocab -- data/your-words.csv
+npm run import:vocab -- data/your-words.csv
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Set `SUPABASE_SECRET_KEY` (or the legacy `SUPABASE_SERVICE_ROLE_KEY`) in **local** `.env.local` only when importing. This key bypasses row security: never expose it in client code or set it in Vercel. The importer validates every row before writing, imports in batches of 100, and upserts by `key`. If a later batch fails, fix the issue and rerun the same file; already written keys update rather than duplicate. A dry run needs no Supabase credentials.
 
-## Deploy on Vercel
+## Learning flow
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- A signed-in learner chooses a topic and studies up to 10 unseen words at a time. Each topic has a stable ID in its URL. Learners can revisit studied words in separate flashcard and quiz modes.
+- The quiz asks for the Vietnamese meaning using distractors from the imported set. With only one distinct meaning available, it switches to self-check mode.
+- Correct answers schedule reviews after 1, 3, 7, 14, 30, 60, then 90 days. Incorrect answers return in 10 minutes. The schedule is implemented atomically in the `submit_review` database function, including an idempotent attempt ID.
+- The review page separates scheduled review (up to 20 due words per session) from the learner's list of difficult words. Wrong quiz answers join the list automatically. Learners can also bookmark a word from its card or quiz. A correct answer from the list clears the wrong-answer entry and keeps any bookmark until the learner removes it.
+- Review rounds shuffle the questions and answer positions. At the results screen, learners can repeat the same set of words in a new shuffled round. The review page also offers practice with previously studied words. Extra quizzes can update the difficult-word list while leaving saved learning progress and scheduled review dates intact.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All learner records are scoped by Supabase Row Level Security. The browser receives only the publishable key; no service role key is needed at runtime.
+
+## Deploy to Vercel
+
+Import the repository into Vercel. Set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and `NEXT_PUBLIC_SITE_URL` (your production URL) in project environment variables. Add `https://your-domain/auth/callback` to Supabase allowed redirect URLs and set the Supabase Site URL to your production site. Apply the SQL migration and import content separately. Keep the Supabase import key in your local environment.
+
+## Commands
+
+- `npm run dev` — local development
+- `npm run lint` — ESLint
+- `npx tsc --noEmit` — type check
+- `npm run build` — production build
+- `npm run validate:vocab -- path/to/file.csv` — validate import without writing
