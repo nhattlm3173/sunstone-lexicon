@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { AppLink as Link } from "@/components/app-link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import { LoginForm } from "./login-form";

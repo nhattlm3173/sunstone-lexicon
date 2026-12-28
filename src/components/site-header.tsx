@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { AppLink as Link } from "@/components/app-link";
 import { BrandMark } from "@/components/brand-mark";
 import { SignOutForm } from "@/components/sign-out-form";
 

@@ -20,6 +20,8 @@ The site icon was generated for this project and converted to `public/brand-icon
 
 The loading screen plays the local `.lottie` book animation through LottieFiles' React player; it shows only the animation and one line of text. The player WASM file is served locally to avoid a third-party runtime fetch. Reduced-motion users see the static icon. Source, license, and player runtime details are in `public/animations/README.md`. The player has a larger first-load cost than the previous MP4 export, so measure it if loading performance becomes a problem; retain the Lottie interaction unless the user requests a different format.
 
+Client navigation may wait for a dynamic route's loading boundary to be prefetched, even when that route has `loading.tsx`. `AppLink` uses this Next version's `useLinkStatus` to show immediate feedback during that gap. It lazy-loads the Lottie view and shows the static brand icon plus text until the player is ready. Each route with server work keeps its own `loading.tsx` so the fallback continues after the route starts rendering. Do not make the root layout fetch user data, because a loading boundary in the same segment cannot cover a blocking layout.
+
 ## Working on this Next.js version
 
 Read the relevant installed guide in `node_modules/next/dist/docs/` before changing Next code. This app uses Server Components for page data, Client Components for interaction, and Server Actions for authenticated mutations. Server Actions are dispatched sequentially per client in this Next release; `Promise.all` in the browser does not parallelize them. The batch action performs independent database work on the server instead. Validate and authorize every Server Action independently of page gating.

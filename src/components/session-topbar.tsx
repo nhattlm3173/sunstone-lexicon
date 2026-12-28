@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { AppLink as Link } from "@/components/app-link";
 import { X } from "lucide-react";
 
 export function SessionTopbar({ href, children }: { href: string; children?: React.ReactNode }) {
