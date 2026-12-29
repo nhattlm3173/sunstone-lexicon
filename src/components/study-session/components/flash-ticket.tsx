@@ -1,8 +1,9 @@
 import { Scissors } from "lucide-react";
-import * as m from "motion/react-m";
+import { div as MotionLayout } from "motion/react-m";
 import { useId } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Canvas } from "@/components/ui/canvas";
 import { Layout } from "@/components/ui/layout";
 import { Heading, Text } from "@/components/ui/typography";
 import { levelLabel, type Vocabulary } from "@/lib/types";
@@ -38,7 +39,7 @@ function TicketMeaning({ word, meaningVisible, focusAfterChange }: Omit<Props, "
 
 export function FlashTicket({ word, meaningVisible, onTear, focusAfterChange }: Props) {
   const guessId = useId();
-  const { corner, paperStyle, reflection, fibers, opacity, readyToTear, buttonHandlers } = useTicketTear(onTear);
+  const { corner, paperStyle, paperRef, opacity, readyToTear, buttonHandlers } = useTicketTear(onTear);
 
   return (
     <Layout className={styles.ticket} data-study-ticket>
@@ -52,7 +53,7 @@ export function FlashTicket({ word, meaningVisible, onTear, focusAfterChange }: 
           {word.ipa && <Text as="p" className={styles.ipa}>{word.ipa}</Text>}
         </Layout>
       </Layout>
-      <m.div className={styles.lower} style={paperStyle} data-peel-corner={corner} data-revealed={meaningVisible || undefined}>
+      <MotionLayout className={styles.lower} style={paperStyle} data-peel-corner={corner} data-revealed={meaningVisible || undefined}>
         <Layout className={styles.surface}>
           <Layout className={styles.answerPaper}>
             <TicketMeaning word={word} meaningVisible={meaningVisible} focusAfterChange={focusAfterChange} />
@@ -67,12 +68,9 @@ export function FlashTicket({ word, meaningVisible, onTear, focusAfterChange }: 
             </Layout>
           </Layout>
         </Layout>
-        <Layout className={styles.foldShadow} aria-hidden="true">
-          <m.div className={styles.fold} style={{ transform: reflection, opacity }} />
-        </Layout>
-        <svg className={styles.fibers} aria-hidden="true">
-          <m.path d={fibers} />
-        </svg>
+        <MotionLayout className={styles.foldShadow} aria-hidden="true" style={{ opacity }}>
+          <Canvas ref={paperRef} className={styles.fold} />
+        </MotionLayout>
         {!meaningVisible && (
           <Button
             type="button"
@@ -88,7 +86,7 @@ export function FlashTicket({ word, meaningVisible, onTear, focusAfterChange }: 
             {ticketCorners.map((position) => <Text key={position} className={styles.cornerTarget} data-corner={position} aria-hidden="true" />)}
           </Button>
         )}
-      </m.div>
+      </MotionLayout>
     </Layout>
   );
 }

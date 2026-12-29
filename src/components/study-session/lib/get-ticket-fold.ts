@@ -2,10 +2,9 @@ export type Point = { x: number; y: number };
 export type TicketSheet = { width: number; height: number; grab: Point; seamAtBottom: boolean };
 
 // Keep the same irregular outline as the tear grows and retracts.
-function tornEdge(width: number, torn: number, nx: number, ny: number, stretch: number) {
-  if (torn <= 0) return { edge: "none", fibers: "" };
-
-  const points = ["0 0"];
+function tornEdge(width: number, torn: number, tension: number, normal: Point) {
+  const teeth: Point[] = [{ x: 0, y: 0 }];
+  if (!torn) return { teeth, lip: [{ x: 0, y: 0, z: 0 }], edge: "none" };
   let seed = 37;
   function sample() {
     seed = (seed * 16807) % 2147483647;
@@ -13,26 +12,28 @@ function tornEdge(width: number, torn: number, nx: number, ny: number, stretch: 
   }
 
   let x = 0;
-  let fibers = "";
   for (let tooth = 0; x < torn; tooth++) {
     x += 0.65 + sample() * 3.1;
     if (x >= torn) break;
     // Small fibers break along an uneven line between perforations.
     const depth = (tooth % 2 ? 0.45 : 1.95) + sample() * 2.25 + 0.65 * Math.sin(x * 0.37);
     const taper = Math.min(1, x / 5, (torn - x) / 4);
-    const y = Math.max(0, depth) * taper;
-    points.push(`${(100 * x / width).toFixed(3)}% ${y.toFixed(2)}px`);
-
-    // A few strands still connect each tooth to its reflected position until they snap.
-    const gap = stretch * ((torn - x) * nx - y * ny);
-    if (torn < width && gap > 1 && gap < 4 + 2 * depth && tooth % 2 === 0) {
-      const dx = gap * nx;
-      const dy = gap * ny;
-      fibers += `M${x} ${y}q${dx / 2} ${dy / 2 + 0.9} ${dx} ${dy}`;
-    }
+    // Keep even the deepest tooth on the lifted side of a steep crease.
+    const room = normal.y > 0 ? (torn - x) * normal.x / normal.y : Infinity;
+    teeth.push({ x, y: Math.min(room, Math.max(0, depth) * taper) });
   }
-  points.push(`${100 * torn / width}% 0`, "100% 0", "100% 100%", "0 100%");
-  return { edge: `polygon(${points.join(",")})`, fibers };
+  teeth.push({ x: torn, y: 0 });
+  // The attached lip flexes only near the break. Project its raised edge
+  // about a point just above the perforation, keeping both ends anchored.
+  const lip = teeth.map(({ x, y }) => {
+    const delta = torn - x;
+    const z = tension * 3.5 * Math.exp(-delta / 16) * Math.min(1, delta / 5, x / 8);
+    const perspective = 1 / (1 - z / 220);
+    return { x: torn - delta * perspective, y: (y + 25) * perspective - 25, z };
+  });
+  const points = lip.map((p) => `${(100 * p.x / width).toFixed(3)}% ${p.y.toFixed(2)}px`);
+  const edge = `polygon(${points.join(",")},100% 0,100% 100%,0 100%)`;
+  return { teeth, lip, edge };
 }
 
 function getTip(grab: Point, { x, y }: Point) {
@@ -69,21 +70,22 @@ export function getTicketFold({ width, height, grab, seamAtBottom }: TicketSheet
   const distance = length / 2 - lag * nx;
   const torn = Math.min(width, Math.max(0, reach - lag));
 
-  // Reflect across the moving crease, allowing a little stretch under tension.
-  const stretch = distance ? length / distance : 2;
-  const xx = 1 - stretch * nx * nx;
-  const xy = -stretch * nx * ny;
-  const yy = 1 - stretch * ny * ny;
   const angle = Math.atan2(ny, nx) * 180 / Math.PI;
   const lift = Math.min(1, distance / 110);
   // A negative vertical pull starts the CSS gradient at the bottom left.
   const crease = distance - Math.min(0, height * ny);
+  // The mesh uses the physical top edge as its origin for all four corners.
+  const normal = { x: nx, y: seamAtBottom ? -ny : ny };
   return {
-    ...tornEdge(width, torn, nx, seamAtBottom ? -ny : ny, stretch),
-    reflection: length ? `matrix(${xx},${xy},${xy},${yy},${tip.x},${tip.y})` : "scale(0)",
+    ...tornEdge(width, torn, lag, normal),
+    width, height, torn, lift, length, distance,
+    normal,
+    offset: distance - seam,
+    tip: { x: tip.x, y: seamAtBottom ? height - tip.y : tip.y },
     angle: `${90 + angle}deg`,
-    lightAngle: `${90 + (seamAtBottom ? -angle : angle)}deg`,
     crease: length ? `${crease}px` : "-1px",
-    shadow: `drop-shadow(${nx * lift * 5}px ${ny * lift * 5}px ${lift * 5}px #613d3252)`,
+    shadow: `drop-shadow(${nx * lift * 5}px ${normal.y * lift * 5 + lift * 3}px ${lift * 6}px #58342555)`,
   };
 }
+
+export type TicketFold = ReturnType<typeof getTicketFold>;

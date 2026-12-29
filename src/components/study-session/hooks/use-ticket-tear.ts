@@ -1,5 +1,6 @@
-import { animate, useMotionValue, useReducedMotion, useTransform, type MotionStyle, type MotionValue } from "motion/react";
+import { animate, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform, type MotionStyle, type MotionValue } from "motion/react";
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
+import { drawTicketPaper } from "../lib/draw-ticket-paper";
 import { getTicketFold, getTicketRelease, type TicketSheet } from "../lib/get-ticket-fold";
 
 export const ticketCorners = ["top-left", "top-right", "bottom-left", "bottom-right"] as const;
@@ -31,12 +32,16 @@ export function useTicketTear(onTear: () => void) {
   const paperStyle: MotionStyle & Record<`--${string}`, MotionValue<string>> = {
     "--torn-edge": useTransform(geometry, (value) => value.edge),
     "--fold-angle": useTransform(geometry, (value) => value.angle),
-    "--light-angle": useTransform(geometry, (value) => value.lightAngle),
     "--crease": useTransform(() => opacity.get() === 0 ? "150%" : geometry.get().crease),
     "--fold-shadow": useTransform(geometry, (value) => value.shadow),
   };
-  const reflection = useTransform(() => opacity.get() === 0 ? "scale(0)" : geometry.get().reflection);
-  const fibers = useTransform(geometry, (value) => value.fibers);
+  const paperRef = useRef<HTMLCanvasElement>(null);
+  useMotionValueEvent(geometry, "change", (fold) => {
+    const canvas = paperRef.current;
+    if (!canvas || reduceMotion) return;
+    if (fold.length > 0 && opacity.get() > 0) drawTicketPaper(canvas, fold);
+    else canvas.width = canvas.height = 1;
+  });
   const [corner, setCorner] = useState<Corner>("bottom-right");
   const [readyToTear, setReadyToTear] = useState(false);
   const activePull = useRef<Pull | null>(null);
@@ -147,8 +152,7 @@ export function useTicketTear(onTear: () => void) {
   return {
     corner,
     paperStyle,
-    reflection,
-    fibers,
+    paperRef,
     opacity,
     readyToTear,
     buttonHandlers: { onClick, onPointerDown, onPointerMove, onPointerUp, onPointerCancel: cancelPull, onLostPointerCapture: cancelPull },

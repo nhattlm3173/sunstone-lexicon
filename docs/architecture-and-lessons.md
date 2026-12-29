@@ -26,11 +26,13 @@ The root `MotionProvider` loads the `domAnimation` features for `motion/react-m`
 
 `useTicketTear` captures the pointer on a stationary button and uses both movement axes to follow the selected corner. The four corner targets accept touch gestures while the center still permits vertical scrolling. The crease is a smooth bend. Only the perforated edge tears. Adding teeth to the bend made the folded corner look like a separate piece of paper.
 
-`getTicketFold` reflects the original shape across the crease so the rounded corners and notches move with the fold. The light and shadow follow the direction and distance of the pull. One deterministic outline clips both the answer surface and the folded paper, exposing the jagged upper edge without a separate strip. The tear advances where the fold crosses the perforation. Keep the outline stable during a drag so its fibers do not flicker.
+`getTicketFold` builds a single repeatable torn edge in paper coordinates. The upper edge flexes near the break. `drawTicketPaper` bends the loose sheet around the crease, projects its 3D mesh onto the shared `Canvas` primitive, and uses surface normals to shade it. Both ends of each strand follow the same original tooth. Its length in 3D determines when it breaks, even when the endpoints overlap on screen.
+
+`useTicketTear` draws on Motion value changes. Keep the backing store close to the projected paper bounds and let it grow in tiles during the gesture. A large canvas and a drop shadow applied to the whole ticket made each frame more expensive. The card uses a static box shadow and the flap casts its own shadow.
 
 Clip the stationary layers inside `.surface`. The moving sheet and the last strands at the tear belong outside that mask. The focused page clips at the viewport edges to prevent the moving sheet from widening the mobile layout. Capture the full viewport while dragging beyond the card, since a screenshot of the ticket alone hides clipping errors.
 
-Tension briefly delays the crease between perforations. The corner stays with the pointer and the strand endpoints use the same reflection as the flap. On release, continue along the pull direction until the paper clears the far corner. Changing direction mid-release can make the torn seam appear to seal again.
+Tension briefly delays the crease between perforations. The corner stays with the pointer. On release, continue along the pull direction until the paper clears the far corner. Changing direction mid-release can make the torn seam appear to seal again.
 
 A short pull or canceled gesture restores the cover and perforation. Clicking or using Enter or Space reveals the meaning and moves focus to its heading. Reduced motion retains the reveal with an immediate visual change. Check all four corners during the hold and after release, then advance to confirm a fresh ticket. On mobile, verify touch corner targets and scrolling from the center of the ticket.
 
