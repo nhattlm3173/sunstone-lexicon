@@ -114,6 +114,12 @@ svg { flex: none; }
 .auth-demo-link { min-height: 44px; display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; color: var(--brand); font-size: 14px; font-weight: 650; }
 
 .focused-main { width: min(100% - 40px, 780px); min-height: 100dvh; margin-inline: auto; padding: 20px 0 64px; }
+/* Give the detached paper the width of the page without adding scrollbars. */
+.focused-main:has([data-study-ticket]) {
+  width: 100%;
+  padding-inline: max(20px, 50% - 390px);
+  overflow: clip;
+}
 .session-topbar { min-height: 44px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 16px; }
 .session-exit { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 10px; margin-left: -10px; border-radius: 12px; color: var(--brand); font-size: 14px; font-weight: 650; }
 .session-exit:hover { background: var(--accent-soft); }
@@ -174,6 +180,7 @@ svg { flex: none; }
     flex-direction: column;
     padding-block: max(12px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-bottom));
   }
+  .focused-main:has([data-study-ticket]) { padding-inline: 16px; }
   .focused-main > .session-topbar { flex: none; margin-top: auto; margin-bottom: 10px; }
   .focused-main > .session-shell, .focused-main > .session-result { margin-bottom: auto; }
   .demo-note, .session-complete { text-align: center; }

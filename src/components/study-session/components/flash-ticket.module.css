@@ -17,7 +17,7 @@
 }
 
 .upper,
-.lower {
+.surface {
   mask-image:
     radial-gradient(circle at left var(--notch-edge), transparent var(--notch-inner), #000 var(--notch-outer)),
     radial-gradient(circle at right var(--notch-edge), transparent var(--notch-inner), #000 var(--notch-outer));
@@ -72,13 +72,18 @@
 }
 
 .lower {
-  --notch-edge: top;
   position: relative;
   isolation: isolate;
-  overflow: hidden;
   border-radius: 0 0 var(--ticket-radius) var(--ticket-radius);
   --flip-x: 1;
   --flip-y: 1;
+}
+
+.surface {
+  --notch-edge: top;
+  position: relative;
+  overflow: hidden;
+  border-radius: inherit;
   background: var(--paper-fibers), linear-gradient(90deg, #fffefa, #faf4ef);
 }
 
@@ -143,7 +148,19 @@
   scale: var(--flip-x) 1;
 }
 
-.peel {
+/* Expose a sliver of lighter paper pulp along the cut. */
+.surface::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 6px;
+  scale: var(--flip-x) 1;
+  clip-path: var(--torn-edge);
+  background: #fffefb;
+}
+
+.peel,
+.foldShadow {
   position: absolute;
   inset: 0;
   scale: var(--flip-x) var(--flip-y);
@@ -152,14 +169,14 @@
 }
 
 .cover,
-.foldShadow,
 .fold {
   position: absolute;
   inset: 0;
 }
 
 .cover {
-  mask-image: linear-gradient(var(--fold-angle), transparent calc(var(--crease) - .8px), black var(--crease));
+  /* Hide the printed face just inside the bend so ink cannot fringe the crease. */
+  mask-image: linear-gradient(var(--fold-angle), transparent var(--crease), black calc(var(--crease) + 1px));
 }
 
 /* A narrow shadow falls onto the answer just below the bend. */
@@ -170,7 +187,7 @@
   background: linear-gradient(var(--fold-angle),
     transparent calc(var(--crease) - 15px),
     #80583c16 calc(var(--crease) - 4px),
-    #61433147 var(--crease), transparent var(--crease));
+    #61433147 var(--crease), transparent calc(var(--crease) + 1px));
 }
 
 .coverCopy {
@@ -196,9 +213,24 @@
   filter: var(--fold-shadow);
 }
 
+.fibers {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 1rem;
+  overflow: visible;
+  scale: var(--flip-x) 1;
+  fill: none;
+  stroke: #fffefa;
+  stroke-width: .85;
+  filter: drop-shadow(0 .6px .45px #80563770);
+  pointer-events: none;
+}
+
 .fold {
   transform-origin: top left;
-  mask-image: linear-gradient(var(--fold-angle), black calc(var(--crease) - .5px), transparent var(--crease));
+  filter: drop-shadow(0 calc(-1px * var(--flip-y)) 0 #fffdf5);
+  mask-image: linear-gradient(var(--fold-angle), black var(--crease), transparent calc(var(--crease) + .6px));
 }
 
 .fold::before {
@@ -215,12 +247,13 @@
   background:
     var(--paper-fibers),
     linear-gradient(var(--light-angle),
-      #f3e3d7 0,
-      #f8ede3 calc(var(--crease) * .42),
-      #fffefa calc(var(--crease) - 12px),
-      #fffcf6 calc(var(--crease) - 5px),
-      #ecddd0 calc(var(--crease) - 1.2px),
-      #d0b9aa var(--crease));
+      #fdf6ec 0,
+      #f0e1d6 calc(var(--crease) - 62px),
+      #f8efe5 calc(var(--crease) - 32px),
+      #fffef9 calc(var(--crease) - 13px),
+      #fffdf9 calc(var(--crease) - 6px),
+      #ead9c9 calc(var(--crease) - 1.5px),
+      #c7ad9e var(--crease));
 }
 
 .guess {

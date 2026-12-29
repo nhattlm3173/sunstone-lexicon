@@ -28,6 +28,10 @@ The root `MotionProvider` loads the `domAnimation` features for `motion/react-m`
 
 `getTicketFold` reflects the original shape across the crease so the rounded corners and notches move with the fold. The light and shadow follow the direction and distance of the pull. One deterministic outline clips both the answer surface and the folded paper, exposing the jagged upper edge without a separate strip. The tear advances where the fold crosses the perforation. Keep the outline stable during a drag so its fibers do not flicker.
 
+Clip the stationary layers inside `.surface`. The moving sheet and the last strands at the tear belong outside that mask. The focused page clips at the viewport edges to prevent the moving sheet from widening the mobile layout. Capture the full viewport while dragging beyond the card, since a screenshot of the ticket alone hides clipping errors.
+
+Tension briefly delays the crease between perforations. The corner stays with the pointer and the strand endpoints use the same reflection as the flap. On release, continue along the pull direction until the paper clears the far corner. Changing direction mid-release can make the torn seam appear to seal again.
+
 A short pull or canceled gesture restores the cover and perforation. Clicking or using Enter or Space reveals the meaning and moves focus to its heading. Reduced motion retains the reveal with an immediate visual change. Check all four corners during the hold and after release, then advance to confirm a fresh ticket. On mobile, verify touch corner targets and scrolling from the center of the ticket.
 
 ## Study answers and persistence

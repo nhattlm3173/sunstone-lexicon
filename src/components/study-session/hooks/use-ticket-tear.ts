@@ -1,6 +1,6 @@
 import { animate, useMotionValue, useReducedMotion, useTransform, type MotionStyle, type MotionValue } from "motion/react";
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
-import { getTicketFold, type TicketSheet } from "../lib/get-ticket-fold";
+import { getTicketFold, getTicketRelease, type TicketSheet } from "../lib/get-ticket-fold";
 
 export const ticketCorners = ["top-left", "top-right", "bottom-left", "bottom-right"] as const;
 type Corner = typeof ticketCorners[number];
@@ -26,21 +26,23 @@ export function useTicketTear(onTear: () => void) {
   const sheet = useMotionValue<TicketSheet>({ width: 0, height: 0, grab: { x: 0, y: 0 }, seamAtBottom: true });
   const x = useMotionValue(0);
   const y = useMotionValue(0);
+  const opacity = useMotionValue(1);
   const geometry = useTransform(() => getTicketFold(sheet.get(), { x: x.get(), y: y.get() }));
   const paperStyle: MotionStyle & Record<`--${string}`, MotionValue<string>> = {
     "--torn-edge": useTransform(geometry, (value) => value.edge),
     "--fold-angle": useTransform(geometry, (value) => value.angle),
     "--light-angle": useTransform(geometry, (value) => value.lightAngle),
-    "--crease": useTransform(geometry, (value) => value.crease),
+    "--crease": useTransform(() => opacity.get() === 0 ? "150%" : geometry.get().crease),
     "--fold-shadow": useTransform(geometry, (value) => value.shadow),
   };
-  const reflection = useTransform(geometry, (value) => value.reflection);
+  const reflection = useTransform(() => opacity.get() === 0 ? "scale(0)" : geometry.get().reflection);
+  const fibers = useTransform(geometry, (value) => value.fibers);
   const [corner, setCorner] = useState<Corner>("bottom-right");
   const [readyToTear, setReadyToTear] = useState(false);
   const activePull = useRef<Pull | null>(null);
   const suppressPointerClick = useRef(false);
 
-  useEffect(() => () => { x.stop(); y.stop(); }, [x, y]);
+  useEffect(() => () => { x.stop(); y.stop(); opacity.stop(); }, [x, y, opacity]);
 
   function returnCover() {
     setReadyToTear(false);
@@ -50,16 +52,16 @@ export function useTicketTear(onTear: () => void) {
 
   function tear() {
     activePull.current = null;
-    const { width, height } = sheet.get();
-    const endX = width * 2.1;
-    const endY = height * 2.1;
+    const end = getTicketRelease(sheet.get(), { x: x.get(), y: y.get() });
     if (reduceMotion) {
-      x.jump(endX);
-      y.jump(endY);
+      opacity.jump(0);
+      x.jump(end.x);
+      y.jump(end.y);
     } else {
-      const transition = { duration: 0.36, ease: "easeInOut" as const };
-      animate(x, endX, transition);
-      animate(y, endY, transition);
+      const transition = { duration: 0.42, ease: [0.32, 0, 0.68, 0.85] as const };
+      animate(x, end.x, transition);
+      animate(y, end.y, transition);
+      animate(opacity, 0, { delay: 0.27, duration: 0.15, ease: "easeIn" });
     }
     onTear();
   }
@@ -146,6 +148,8 @@ export function useTicketTear(onTear: () => void) {
     corner,
     paperStyle,
     reflection,
+    fibers,
+    opacity,
     readyToTear,
     buttonHandlers: { onClick, onPointerDown, onPointerMove, onPointerUp, onPointerCancel: cancelPull, onLostPointerCapture: cancelPull },
   };

@@ -38,7 +38,7 @@ function TicketMeaning({ word, meaningVisible, focusAfterChange }: Omit<Props, "
 
 export function FlashTicket({ word, meaningVisible, onTear, focusAfterChange }: Props) {
   const guessId = useId();
-  const { corner, paperStyle, reflection, readyToTear, buttonHandlers } = useTicketTear(onTear);
+  const { corner, paperStyle, reflection, fibers, opacity, readyToTear, buttonHandlers } = useTicketTear(onTear);
 
   return (
     <Layout className={styles.ticket} data-study-ticket>
@@ -53,21 +53,26 @@ export function FlashTicket({ word, meaningVisible, onTear, focusAfterChange }: 
         </Layout>
       </Layout>
       <m.div className={styles.lower} style={paperStyle} data-peel-corner={corner} data-revealed={meaningVisible || undefined}>
-        <Layout className={styles.answerPaper}>
-          <TicketMeaning word={word} meaningVisible={meaningVisible} focusAfterChange={focusAfterChange} />
-        </Layout>
-        <Layout className={styles.peel} aria-hidden="true">
-          <Layout className={styles.cover}>
-            <Layout className={styles.coverCopy}>
-              {ticketCorners.map((position) => <Text key={position} className={styles.cornerMark} data-corner={position} />)}
-              <Text className={styles.guess} data-tear-ready={readyToTear || undefined}>{readyToTear ? "Thả để xé vé" : peelHint}</Text>
-              <Text className={styles.tearLabel}><Scissors size={17} /> {tearLabel}</Text>
+        <Layout className={styles.surface}>
+          <Layout className={styles.answerPaper}>
+            <TicketMeaning word={word} meaningVisible={meaningVisible} focusAfterChange={focusAfterChange} />
+          </Layout>
+          <Layout className={styles.peel} aria-hidden="true">
+            <Layout className={styles.cover}>
+              <Layout className={styles.coverCopy}>
+                {ticketCorners.map((position) => <Text key={position} className={styles.cornerMark} data-corner={position} />)}
+                <Text className={styles.guess} data-tear-ready={readyToTear || undefined}>{readyToTear ? "Thả để xé vé" : peelHint}</Text>
+                <Text className={styles.tearLabel}><Scissors size={17} /> {tearLabel}</Text>
+              </Layout>
             </Layout>
           </Layout>
-          <Layout className={styles.foldShadow}>
-            <m.div className={styles.fold} style={{ transform: reflection }} />
-          </Layout>
         </Layout>
+        <Layout className={styles.foldShadow} aria-hidden="true">
+          <m.div className={styles.fold} style={{ transform: reflection, opacity }} />
+        </Layout>
+        <svg className={styles.fibers} aria-hidden="true">
+          <m.path d={fibers} />
+        </svg>
         {!meaningVisible && (
           <Button
             type="button"
