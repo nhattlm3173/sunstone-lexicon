@@ -1,13 +1,16 @@
-import { animate, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform, type MotionStyle, type MotionValue } from "motion/react";
+import { animate, cancelFrame, frame, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform, type MotionStyle, type MotionValue } from "motion/react";
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import { drawTicketPaper } from "../lib/draw-ticket-paper";
-import { getTicketFold, getTicketRelease, type TicketSheet } from "../lib/get-ticket-fold";
+import { getTicketFold, getTicketPull, getTicketRelease, type TicketSheet } from "../lib/get-ticket-fold";
+import { createTicketTension, relaxed } from "../lib/ticket-tension";
 
 export const ticketCorners = ["top-left", "top-right", "bottom-left", "bottom-right"] as const;
 type Corner = typeof ticketCorners[number];
 
 const mouseTear = { distance: 48, slop: 10 };
 const touchTear = { distance: 64, slop: 8 };
+const emptySheet = { width: 0, height: 0, grab: { x: 0, y: 0 }, seamAtBottom: true };
+const flatPaper = getTicketFold(emptySheet, getTicketPull(emptySheet, emptySheet.grab));
 type Pull = { id: number; x: number; y: number; flipX: number; flipY: number; moved: boolean };
 
 function measurePull(event: PointerEvent<HTMLButtonElement>, pull: Pull) {
@@ -24,16 +27,42 @@ function measurePull(event: PointerEvent<HTMLButtonElement>, pull: Pull) {
 
 export function useTicketTear(onTear: () => void) {
   const reduceMotion = useReducedMotion();
-  const sheet = useMotionValue<TicketSheet>({ width: 0, height: 0, grab: { x: 0, y: 0 }, seamAtBottom: true });
+  const sheet = useMotionValue<TicketSheet>(emptySheet);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const opacity = useMotionValue(1);
-  const geometry = useTransform(() => getTicketFold(sheet.get(), { x: x.get(), y: y.get() }));
+  const geometry = useMotionValue(flatPaper);
+  useEffect(() => {
+    let advance = createTicketTension();
+    function step({ delta }: { delta: number }) {
+      const paper = sheet.get();
+      const pull = getTicketPull(paper, { x: x.get(), y: y.get() });
+      const spring = reduceMotion || !pull.length || !opacity.get()
+        ? relaxed
+        : advance(pull.reach, paper.width, delta / 1000);
+      geometry.set(getTicketFold(paper, pull, spring));
+      if (spring.moving) frame.update(step);
+    }
+    function schedule() { frame.update(step); }
+    const unsubscribe = sheet.on("change", () => {
+      advance = createTicketTension();
+      schedule();
+    });
+    const stopX = x.on("change", schedule);
+    const stopY = y.on("change", schedule);
+    const stopFade = opacity.on("change", (value) => { if (!value) schedule(); });
+    return () => {
+      unsubscribe();
+      stopX();
+      stopY();
+      stopFade();
+      cancelFrame(step);
+    };
+  }, [geometry, opacity, reduceMotion, sheet, x, y]);
   const paperStyle: MotionStyle & Record<`--${string}`, MotionValue<string>> = {
     "--torn-edge": useTransform(geometry, (value) => value.edge),
     "--fold-angle": useTransform(geometry, (value) => value.angle),
     "--crease": useTransform(() => opacity.get() === 0 ? "150%" : geometry.get().crease),
-    "--fold-shadow": useTransform(geometry, (value) => value.shadow),
   };
   const paperRef = useRef<HTMLCanvasElement>(null);
   useMotionValueEvent(geometry, "change", (fold) => {

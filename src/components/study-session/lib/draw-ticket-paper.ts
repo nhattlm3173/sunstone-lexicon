@@ -20,12 +20,14 @@ function paperSurface(fold: TicketFold) {
     const angle = Math.min(halfPi, u / radius);
     const t = u / span;
     const y = (offset - u) * n.y + v * n.x;
-    const curl = Math.exp(-Math.abs(y) / 18) * Math.min(1, u / 22);
+    const nearEdge = Math.exp(-Math.abs(y) / 18);
+    const curl = nearEdge * Math.min(1, u / 22);
+    const pinch = fold.strain * nearEdge * Math.exp(-u / 24);
     const bow = t < 1 ? Math.sin(Math.PI * t) : -Math.tanh(Math.PI * (t - 1));
     const rise = radius * Math.sin(angle);
-    const z = rise + lift * (bow * 31 + 18 * Math.tanh(t) + curl * 12);
+    const z = (rise + lift * (bow * 31 + 18 * Math.tanh(t) + curl * 12)) * (1 - pinch * 0.46);
     const along = (radius * (1 - Math.cos(angle)) + Math.max(0, u - arc)) * scale;
-    const q = offset + along + lift * bow * (curl * 3 + 4 * Math.sin(v / 65));
+    const q = offset + along + lift * bow * (curl * 3 + 4 * Math.sin(v / 65)) - 0.38 * u * pinch;
     const perspective = 1 / (1 - z / 920);
     return {
       x: tip.x + (q * n.x - v * n.y - tip.x) * perspective,
@@ -153,11 +155,12 @@ function shadeLip(ctx: CanvasRenderingContext2D, fold: TicketFold) {
     const b = fold.lip[i];
     if (a.x < notch || fold.torn - a.x > 38) break;
     if (b.x > fold.width - notch) continue;
-    const height = (a.z + b.z) / 2;
+    const height = Math.max(0, (a.z + b.z) / 2);
+    if (height < 0.1) continue;
     const light = ctx.createLinearGradient(0, -11, 0, 5);
-    light.addColorStop(0, "transparent");
-    light.addColorStop(0.58, `rgba(124,76,51,${height * 0.022})`);
-    light.addColorStop(1, `rgba(255,255,255,${height * 0.12})`);
+    light.addColorStop(0, "rgba(231,207,181,0)");
+    light.addColorStop(0.58, `rgba(231,207,181,${height * 0.038})`);
+    light.addColorStop(1, `rgba(255,254,248,${height * 0.075})`);
     ctx.beginPath();
     ctx.moveTo(a.x, -11);
     ctx.lineTo(b.x, -11);
@@ -192,9 +195,12 @@ function drawStrands(ctx: CanvasRenderingContext2D, fold: TicketFold, { local, v
     const end = vertex(u, v);
     const start = fold.lip[i];
     const gap = Math.hypot(end.x - start.x, end.y - start.y, end.z - start.z);
-    if (gap > 4 + 3.5 * p.y) continue;
+    const bridge = Math.abs(p.x - fold.anchor) < 3;
+    const connected = bridge ? fold.strain > 0 : p.x > fold.anchor && gap <= 4 + 3.5 * p.y;
+    if (!connected) continue;
     ctx.moveTo(start.x, start.y);
-    ctx.quadraticCurveTo((start.x + end.x) / 2, (start.y + end.y) / 2 + 1, end.x, end.y);
+    const slack = 1.8 * (1 - fold.strain);
+    ctx.quadraticCurveTo((start.x + end.x) / 2, (start.y + end.y) / 2 + slack, end.x, end.y);
   }
   ctx.lineWidth = 0.85;
   ctx.strokeStyle = "#fffcf5";
@@ -236,10 +242,18 @@ export function drawTicketPaper(canvas: HTMLCanvasElement, fold: TicketFold) {
   ctx.setTransform(density, 0, 0, density, -left * density, -top * density);
   shadeLip(ctx, fold);
   const path = outline(points, surface.vertex);
+  // Cast the shadow from the paper silhouette alone, never from the
+  // translucent strands, lip shading or the changing canvas bounds.
   ctx.save();
-  ctx.clip(path);
+  ctx.shadowColor = "rgba(95,61,46,0.27)";
+  ctx.shadowBlur = density * fold.lift * 10;
+  ctx.shadowOffsetX = density * fold.lift * fold.normal.x * 4;
+  ctx.shadowOffsetY = density * fold.lift * (fold.normal.y * 4 + 3);
   ctx.fillStyle = "#faf0e4";
   ctx.fill(path);
+  ctx.restore();
+  ctx.save();
+  ctx.clip(path);
   shadeMesh(ctx, points, surface);
   drawGrain(ctx, fold, surface);
   ctx.restore();
