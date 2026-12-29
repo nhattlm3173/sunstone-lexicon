@@ -4,7 +4,7 @@ export type Point = { x: number; y: number };
 export type TicketSheet = { width: number; height: number; grab: Point; seamAtBottom: boolean };
 
 // Keep the same irregular outline as the tear grows and retracts.
-function tornEdge(width: number, torn: number, lift: number, normal: Point) {
+function tornEdge(width: number, torn: number, lift: number, normal: Point, pin: number) {
   const teeth: Point[] = [{ x: 0, y: 0 }];
   if (!torn) return { teeth, lip: [{ x: 0, y: 0, z: 0 }], edge: "none" };
   let seed = 37;
@@ -25,13 +25,17 @@ function tornEdge(width: number, torn: number, lift: number, normal: Point) {
     teeth.push({ x, y: Math.min(room, Math.max(0, depth) * taper) });
   }
   teeth.push({ x: torn, y: 0 });
-  // The attached lip flexes only near the break. Project its raised edge
-  // about a point just above the perforation, keeping both ends anchored.
+  // Draw the lip toward the loaded fibers in screen space as well as lifting
+  // it in depth. Keep the deformation local so the rest of the stub stays put.
   const lip = teeth.map(({ x, y }) => {
     const delta = torn - x;
-    const z = lift * Math.exp(-delta / 21) * Math.min(1, delta / 3, x / 8);
-    const perspective = 1 / (1 - z / 220);
-    return { x: torn - delta * perspective, y: (y + 48) * perspective - 48, z };
+    const weight = Math.exp(-Math.abs(x - pin) / 9) * Math.min(1, delta / 10, x / 10);
+    const z = lift * weight;
+    return {
+      x: x + z * normal.x * 0.4,
+      y: Math.max(0, y + z * (0.43 + normal.y * 0.56)),
+      z,
+    };
   });
   const points = lip.map((p) => `${(100 * p.x / width).toFixed(3)}% ${p.y.toFixed(2)}px`);
   const edge = `polygon(${points.join(",")},100% 0,100% 100%,0 100%)`;
@@ -75,7 +79,7 @@ export function getTicketFold(
   const { nx, ny, seam, reach } = pull;
   // Some extension stretches the flap, while the rest holds the corner
   // back against the pointer until the currently loaded bond lets go.
-  const lag = Math.min(spring.lag, pull.length * 0.18 / nx, Math.max(0, reach));
+  const lag = Math.min(spring.lag, pull.length * 0.23 / nx, Math.max(0, reach));
   const distance = pull.length / 2 - lag * nx;
   const length = pull.length - lag * nx * 1.35;
   const torn = Math.min(width, Math.max(0, reach - lag));
@@ -86,9 +90,11 @@ export function getTicketFold(
   const crease = distance - Math.min(0, height * ny);
   // The mesh uses the physical top edge as its origin for all four corners.
   const normal = { x: nx, y: seamAtBottom ? -ny : ny };
+  // The frayed ends trail the fold. Keep them on visible paper past the notch.
+  const pin = Math.max(15, spring.anchor - 9, torn - 20);
   return {
-    ...tornEdge(width, torn, spring.lift, normal),
-    strain: spring.strain, anchor: spring.anchor,
+    ...tornEdge(width, torn, spring.lift, normal, pin),
+    strain: spring.strain, damage: spring.damage, pin,
     width, height, torn, lift, length, distance,
     normal,
     offset: distance - seam,
