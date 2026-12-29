@@ -29,7 +29,6 @@ export function useTicketTear(onTear: () => void) {
   const geometry = useTransform(() => getTicketFold(sheet.get(), { x: x.get(), y: y.get() }));
   const cover = useTransform(geometry, (value) => value.cover);
   const fold = useTransform(geometry, (value) => value.fold);
-  const tornSeam = useTransform(geometry, (value) => value.seam);
   const perforation = useTransform(geometry, ({ tornPercent }) => `inset(0 0 0 ${tornPercent.toFixed(4)}%)`);
   const [corner, setCorner] = useState<Corner>("bottom-right");
   const [readyToTear, setReadyToTear] = useState(false);
@@ -142,7 +141,6 @@ export function useTicketTear(onTear: () => void) {
     corner,
     cover,
     fold,
-    tornSeam,
     perforation,
     readyToTear,
     buttonHandlers: { onClick, onPointerDown, onPointerMove, onPointerUp, onPointerCancel: cancelPull, onLostPointerCapture: cancelPull },

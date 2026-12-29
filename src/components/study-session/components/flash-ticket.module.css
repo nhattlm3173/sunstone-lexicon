@@ -173,13 +173,13 @@
 }
 
 .foldShadow {
-  filter: drop-shadow(.06rem .12rem .12rem #69445b50) drop-shadow(.1rem .28rem .32rem #69445b24);
+  filter: drop-shadow(0 .05rem .07rem #69445b2d);
 }
 
 .fold {
   background:
     var(--paper-fibers),
-    linear-gradient(150deg, #cbb0bc 0, #f3e6e7 1.4rem, #fff8f2 3.8rem, #dec7cd 8rem, #f5eae8 14rem);
+    linear-gradient(150deg, #eee1dc 0, #fffaf5 2.5rem, #f8f0e9 8rem, #f1e5e3 14rem);
 }
 
 .guess {
@@ -226,26 +226,17 @@
   z-index: 1;
   inset: 0 0 auto;
   height: .85rem;
-  filter: drop-shadow(0 1px 1px #7953656b);
   pointer-events: none;
 }
 
 .seam[data-seam-corner$="right"] { scale: -1 1; }
 
-.perforation,
-.tornSeam {
+.perforation {
   position: absolute;
   inset: 0;
 }
 
 .perforation { border-top: 2px dashed #cbaebf; }
-
-.tornSeam {
-  background:
-    var(--paper-fibers),
-    linear-gradient(180deg, transparent 22%, #e9d7c53d 100%),
-    linear-gradient(96deg, #fffefa, #faf4ef);
-}
 
 .definition {
   margin: 0;

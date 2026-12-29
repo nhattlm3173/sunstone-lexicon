@@ -3,14 +3,14 @@ export type TicketSheet = { width: number; height: number; grab: Point; seamAtBo
 
 const emptyClip = "polygon(0 0, 0 0, 0 0)";
 const paperFibers = [
-  { width: 3.2, depth: 0.35 },
-  { width: 2.6, depth: 3.05 },
-  { width: 4.3, depth: 0.15 },
-  { width: 2.4, depth: 1.35 },
-  { width: 3.7, depth: 0.45 },
-  { width: 2.1, depth: 4.1 },
-  { width: 4.1, depth: 0.25 },
-  { width: 3.5, depth: 1.85 },
+  { width: 4.2, depth: 0.3 },
+  { width: 4.6, depth: 1.6 },
+  { width: 5.1, depth: 0.2 },
+  { width: 3.8, depth: 1.1 },
+  { width: 4.8, depth: 0.4 },
+  { width: 4.1, depth: 1.9 },
+  { width: 5.2, depth: 0.2 },
+  { width: 4.5, depth: 1.2 },
 ];
 
 function clipPath(points: Point[], width?: number) {
@@ -48,7 +48,7 @@ export function getTicketFold({ width, height, grab, seamAtBottom }: TicketSheet
   const grip = Math.min(1, Math.hypot(x, y) / 14);
   const tip = { x: Math.max(0, x + grab.x * grip), y: Math.max(0, y + grab.y * grip) };
   const length = Math.hypot(tip.x, tip.y);
-  if (length < 0.25) return { cover: "none", fold: emptyClip, seam: emptyClip, tornPercent: 0 };
+  if (length < 0.25) return { cover: "none", fold: emptyClip, tornPercent: 0 };
 
   // The fold is the perpendicular bisector between the original corner and its new tip.
   const normal = { x: tip.x / length, y: tip.y / length };
@@ -78,7 +78,6 @@ export function getTicketFold({ width, height, grab, seamAtBottom }: TicketSheet
     x: point.x,
     y: seamAtBottom ? height - point.y : point.y,
   }));
-  const seam = clipPath([{ x: 0, y: 0 }, { x: tearWidth, y: 0 }, ...seamEdge.reverse()], width);
 
   const corners = [{ x: 0, y: 0 }, { x: width, y: 0 }, { x: width, y: height }, { x: 0, y: height }];
   const distances = corners.map(signedDistance);
@@ -112,5 +111,5 @@ export function getTicketFold({ width, height, grab, seamAtBottom }: TicketSheet
     flat.push(...edge.reverse());
   }
 
-  return { cover: clipPath(flat), fold: clipPath(folded), seam, tornPercent: 100 * tearWidth / Math.max(1, width) };
+  return { cover: clipPath(flat), fold: clipPath(folded), tornPercent: 100 * tearWidth / Math.max(1, width) };
 }

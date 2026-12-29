@@ -38,7 +38,7 @@ function TicketMeaning({ word, meaningVisible, focusAfterChange }: Omit<Props, "
 
 export function FlashTicket({ word, meaningVisible, onTear, focusAfterChange }: Props) {
   const guessId = useId();
-  const { corner, cover, fold, tornSeam, perforation, readyToTear, buttonHandlers } = useTicketTear(onTear);
+  const { corner, cover, fold, perforation, readyToTear, buttonHandlers } = useTicketTear(onTear);
 
   return (
     <Layout className={styles.ticket} data-study-ticket>
@@ -68,7 +68,6 @@ export function FlashTicket({ word, meaningVisible, onTear, focusAfterChange }: 
         </Layout>
         <Layout className={styles.seam} data-seam-corner={corner} aria-hidden="true">
           <m.div className={styles.perforation} style={{ clipPath: perforation }} />
-          <m.div className={styles.tornSeam} style={{ clipPath: tornSeam }} />
         </Layout>
         {!meaningVisible && (
           <Button
