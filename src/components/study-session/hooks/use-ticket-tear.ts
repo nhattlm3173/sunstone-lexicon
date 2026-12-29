@@ -1,4 +1,4 @@
-import { animate, useMotionValue, useReducedMotion, useTransform } from "motion/react";
+import { animate, useMotionValue, useReducedMotion, useTransform, type MotionStyle, type MotionValue } from "motion/react";
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import { getTicketFold, type TicketSheet } from "../lib/get-ticket-fold";
 
@@ -27,10 +27,14 @@ export function useTicketTear(onTear: () => void) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const geometry = useTransform(() => getTicketFold(sheet.get(), { x: x.get(), y: y.get() }));
-  const cover = useTransform(geometry, (value) => value.cover);
-  const fold = useTransform(geometry, (value) => value.fold);
-  const tornSeam = useTransform(geometry, (value) => value.seam);
-  const perforation = useTransform(geometry, ({ tornPercent }) => `inset(0 0 0 ${tornPercent.toFixed(4)}%)`);
+  const paperStyle: MotionStyle & Record<`--${string}`, MotionValue<string>> = {
+    "--torn-edge": useTransform(geometry, (value) => value.edge),
+    "--fold-angle": useTransform(geometry, (value) => value.angle),
+    "--light-angle": useTransform(geometry, (value) => value.lightAngle),
+    "--crease": useTransform(geometry, (value) => value.crease),
+    "--fold-shadow": useTransform(geometry, (value) => value.shadow),
+  };
+  const reflection = useTransform(geometry, (value) => value.reflection);
   const [corner, setCorner] = useState<Corner>("bottom-right");
   const [readyToTear, setReadyToTear] = useState(false);
   const activePull = useRef<Pull | null>(null);
@@ -140,10 +144,8 @@ export function useTicketTear(onTear: () => void) {
 
   return {
     corner,
-    cover,
-    fold,
-    tornSeam,
-    perforation,
+    paperStyle,
+    reflection,
     readyToTear,
     buttonHandlers: { onClick, onPointerDown, onPointerMove, onPointerUp, onPointerCancel: cancelPull, onLostPointerCapture: cancelPull },
   };

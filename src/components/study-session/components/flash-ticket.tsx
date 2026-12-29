@@ -38,7 +38,7 @@ function TicketMeaning({ word, meaningVisible, focusAfterChange }: Omit<Props, "
 
 export function FlashTicket({ word, meaningVisible, onTear, focusAfterChange }: Props) {
   const guessId = useId();
-  const { corner, cover, fold, tornSeam, perforation, readyToTear, buttonHandlers } = useTicketTear(onTear);
+  const { corner, paperStyle, reflection, readyToTear, buttonHandlers } = useTicketTear(onTear);
 
   return (
     <Layout className={styles.ticket} data-study-ticket>
@@ -52,23 +52,21 @@ export function FlashTicket({ word, meaningVisible, onTear, focusAfterChange }: 
           {word.ipa && <Text as="p" className={styles.ipa}>{word.ipa}</Text>}
         </Layout>
       </Layout>
-      <Layout className={styles.lower} data-revealed={meaningVisible || undefined}>
-        <TicketMeaning word={word} meaningVisible={meaningVisible} focusAfterChange={focusAfterChange} />
-        <Layout className={styles.peel} data-peel-corner={corner} aria-hidden="true">
-          <m.div className={styles.cover} style={{ clipPath: cover }}>
+      <m.div className={styles.lower} style={paperStyle} data-peel-corner={corner} data-revealed={meaningVisible || undefined}>
+        <Layout className={styles.answerPaper}>
+          <TicketMeaning word={word} meaningVisible={meaningVisible} focusAfterChange={focusAfterChange} />
+        </Layout>
+        <Layout className={styles.peel} aria-hidden="true">
+          <Layout className={styles.cover}>
             <Layout className={styles.coverCopy}>
               {ticketCorners.map((position) => <Text key={position} className={styles.cornerMark} data-corner={position} />)}
               <Text className={styles.guess} data-tear-ready={readyToTear || undefined}>{readyToTear ? "Thả để xé vé" : peelHint}</Text>
               <Text className={styles.tearLabel}><Scissors size={17} /> {tearLabel}</Text>
             </Layout>
-          </m.div>
-          <Layout className={styles.foldShadow}>
-            <m.div className={styles.fold} style={{ clipPath: fold }} />
           </Layout>
-        </Layout>
-        <Layout className={styles.seam} data-seam-corner={corner} aria-hidden="true">
-          <m.div className={styles.perforation} style={{ clipPath: perforation }} />
-          <m.div className={styles.tornSeam} style={{ clipPath: tornSeam }} />
+          <Layout className={styles.foldShadow}>
+            <m.div className={styles.fold} style={{ transform: reflection }} />
+          </Layout>
         </Layout>
         {!meaningVisible && (
           <Button
@@ -85,7 +83,7 @@ export function FlashTicket({ word, meaningVisible, onTear, focusAfterChange }: 
             {ticketCorners.map((position) => <Text key={position} className={styles.cornerTarget} data-corner={position} aria-hidden="true" />)}
           </Button>
         )}
-      </Layout>
+      </m.div>
     </Layout>
   );
 }

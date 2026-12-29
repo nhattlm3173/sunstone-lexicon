@@ -77,7 +77,9 @@
   isolation: isolate;
   overflow: hidden;
   border-radius: 0 0 var(--ticket-radius) var(--ticket-radius);
-  background: #fffaf4;
+  --flip-x: 1;
+  --flip-y: 1;
+  background: var(--paper-fibers), linear-gradient(90deg, #fffefa, #faf4ef);
 }
 
 .tearButton {
@@ -132,10 +134,16 @@
 .cornerMark[data-corner="bottom-right"] { rotate: 180deg; }
 .cornerMark[data-corner="bottom-left"] { rotate: 270deg; }
 
+.lower[data-peel-corner$="right"] { --flip-x: -1; }
+.lower[data-peel-corner^="bottom"] { --flip-y: -1; }
+
+/* The cut reveals the upper paper. Mirror the outline, keeping the text upright. */
+.answerPaper {
+  clip-path: var(--torn-edge);
+  scale: var(--flip-x) 1;
+}
+
 .peel {
-  /* Draw the same diagonal fold for each corner by reflecting its coordinate system. */
-  --flip-x: 1;
-  --flip-y: 1;
   position: absolute;
   inset: 0;
   scale: var(--flip-x) var(--flip-y);
@@ -143,14 +151,26 @@
   user-select: none;
 }
 
-.peel[data-peel-corner$="right"] { --flip-x: -1; }
-.peel[data-peel-corner^="bottom"] { --flip-y: -1; }
-
 .cover,
 .foldShadow,
 .fold {
   position: absolute;
   inset: 0;
+}
+
+.cover {
+  mask-image: linear-gradient(var(--fold-angle), transparent calc(var(--crease) - .8px), black var(--crease));
+}
+
+/* A narrow shadow falls onto the answer just below the bend. */
+.peel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--fold-angle),
+    transparent calc(var(--crease) - 15px),
+    #80583c16 calc(var(--crease) - 4px),
+    #61433147 var(--crease), transparent var(--crease));
 }
 
 .coverCopy {
@@ -173,13 +193,34 @@
 }
 
 .foldShadow {
-  filter: drop-shadow(0 .05rem .07rem #69445b2d);
+  filter: var(--fold-shadow);
 }
 
 .fold {
+  transform-origin: top left;
+  mask-image: linear-gradient(var(--fold-angle), black calc(var(--crease) - .5px), transparent var(--crease));
+}
+
+.fold::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  scale: 1 var(--flip-y);
+  clip-path: var(--torn-edge);
+  border-radius: 0 0 var(--ticket-radius) var(--ticket-radius);
+  mask-image:
+    radial-gradient(circle at top left, transparent var(--notch-inner), #000 var(--notch-outer)),
+    radial-gradient(circle at top right, transparent var(--notch-inner), #000 var(--notch-outer));
+  mask-composite: intersect;
   background:
     var(--paper-fibers),
-    linear-gradient(150deg, #eee1dc 0, #fffaf5 2.5rem, #f8f0e9 8rem, #f1e5e3 14rem);
+    linear-gradient(var(--light-angle),
+      #f3e3d7 0,
+      #f8ede3 calc(var(--crease) * .42),
+      #fffefa calc(var(--crease) - 12px),
+      #fffcf6 calc(var(--crease) - 5px),
+      #ecddd0 calc(var(--crease) - 1.2px),
+      #d0b9aa var(--crease));
 }
 
 .guess {
@@ -208,6 +249,7 @@
 .lower:has(.tearButton:hover) .tearLabel { background: var(--accent-hover); }
 
 .meaning {
+  scale: var(--flip-x) 1;
   display: grid;
   align-content: center;
   gap: .45rem;
@@ -221,27 +263,11 @@
     inset 0 0 8px #8a66571a;
 }
 
-.seam {
+.coverCopy::before {
+  content: "";
   position: absolute;
-  z-index: 1;
   inset: 0 0 auto;
-  height: .85rem;
-  pointer-events: none;
-}
-
-.seam[data-seam-corner$="right"] { scale: -1 1; }
-
-.perforation {
-  position: absolute;
-  inset: 0;
-}
-
-.perforation { border-top: 2px dashed #cbaebf; }
-
-.tornSeam {
-  position: absolute;
-  inset: 0;
-  background: #fbf6f0;
+  border-top: 2px dashed #cbaebf;
 }
 
 .definition {
