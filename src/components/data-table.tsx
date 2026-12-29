@@ -1,5 +1,7 @@
 "use client";
 
+import { Layout } from "@/components/ui/layout";
+import { Text } from "@/components/ui/typography";
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -22,7 +24,7 @@ type DataTableProps<T> = {
 export function DataTable<T>({ rows, columns, getRowId, caption, emptyMessage = "Chưa có dữ liệu.", pageSize = 10, loading = false }: DataTableProps<T>) {
   const { sorting, page, pageCount, visibleRows, toggleSort, setRequestedPage } = useDataTable(rows, columns, pageSize);
 
-  return <div className="data-table">
+  return <Layout className="data-table">
     <Table>
       {caption && <TableCaption>{caption}</TableCaption>}
       <TableHeader><TableRow>{columns.map((column) => <TableHead key={column.id} aria-sort={sorting?.id === column.id ? (sorting.descending ? "descending" : "ascending") : undefined}>
@@ -36,10 +38,10 @@ export function DataTable<T>({ rows, columns, getRowId, caption, emptyMessage = 
             : <TableRow><TableCell colSpan={Math.max(1, columns.length)} className="data-table-empty">{emptyMessage}</TableCell></TableRow>}
       </TableBody>
     </Table>
-    {!loading && pageCount > 1 && <nav className="data-table-pages" aria-label="Phân trang bảng dữ liệu">
+    {!loading && pageCount > 1 && <Layout as="nav" className="data-table-pages" aria-label="Phân trang bảng dữ liệu">
       <Button type="button" variant="outline" size="sm" disabled={page === 0} onClick={() => setRequestedPage(page - 1)}>Trước</Button>
-      <span>Trang {page + 1} / {pageCount}</span>
+      <Text>Trang {page + 1} / {pageCount}</Text>
       <Button type="button" variant="outline" size="sm" disabled={page + 1 >= pageCount} onClick={() => setRequestedPage(page + 1)}>Sau</Button>
-    </nav>}
-  </div>;
+    </Layout>}
+  </Layout>;
 }

@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { Progress, ReviewWord, Vocabulary } from "@/lib/types";
 
 type VocabularyRow = Omit<Vocabulary, "legacy_topic"> & { topic_record: unknown };
-type TopicSummary = { id: string; name: string; count: number; studied: number };
+type TopicSummary = { id: string; name: string; count: number; studied: number; terms: string[] };
 
 export async function requireUser() {
   const supabase = await createClient();
@@ -73,9 +73,10 @@ export function getTopicSummaries(words: Vocabulary[], progress: Progress[]) {
   const learned = new Set(progress.map((item) => item.word_id));
   const topics = new Map<string, TopicSummary>();
   for (const word of words) {
-    const topic = topics.get(word.topic_id) ?? { id: word.topic_id, name: word.topic, count: 0, studied: 0 };
+    const topic = topics.get(word.topic_id) ?? { id: word.topic_id, name: word.topic, count: 0, studied: 0, terms: [] };
     topic.count++;
     if (learned.has(word.id)) topic.studied++;
+    if (topic.terms.length < 4) topic.terms.push(word.term);
     topics.set(topic.id, topic);
   }
   return [...topics.values()].sort((a, b) => a.name.localeCompare(b.name, "vi"));

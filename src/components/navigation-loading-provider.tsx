@@ -1,43 +1,36 @@
 "use client";
 
-import { createContext, lazy, Suspense, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-
-const LoadingContent = lazy(() => import("@/components/study-loading-content").then((module) => ({ default: module.StudyLoadingContent })));
-
-type NavigationActions = { start: () => void; finish: () => void };
-const NavigationActionsContext = createContext<NavigationActions | null>(null);
-const NavigationStateContext = createContext(false);
-
-export function useNavigationActions() {
-  const actions = useContext(NavigationActionsContext);
-  if (!actions) throw new Error("Navigation actions must be used inside NavigationLoadingProvider.");
-  return actions;
-}
-
-export function useNavigationLoading() {
-  return useContext(NavigationStateContext);
-}
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { NavigationActionsContext, NavigationStateContext, type PendingNavigation, type WorkspacePage } from "@/components/navigation-loading-context";
+import { StudyLoadingContent } from "@/components/study-loading-content";
+import { Layout } from "@/components/ui/layout";
+import { WorkspaceShell } from "@/components/workspace-shell";
+import styles from "./study-loading.module.css";
 
 export function NavigationLoadingProvider({ children }: { children: ReactNode }) {
-  const [active, setActive] = useState(false);
-  const start = useCallback(() => setActive(true), []);
-  const finish = useCallback(() => setActive(false), []);
+  const [pending, setPending] = useState<PendingNavigation | null>(null);
+  const [workspace, setWorkspace] = useState<WorkspacePage>();
+  const start = useCallback((navigation: PendingNavigation) => setPending(navigation), []);
+  const finish = useCallback((nextWorkspace?: WorkspacePage) => {
+    setWorkspace(nextWorkspace);
+    setPending(null);
+  }, []);
   const actions = useMemo(() => ({ start, finish }), [start, finish]);
 
   useEffect(() => {
-    if (!active) return;
-    const timeout = window.setTimeout(finish, 20_000);
+    if (!pending) return;
+    const timeout = window.setTimeout(() => setPending(null), 20_000);
     return () => window.clearTimeout(timeout);
-  }, [active, finish]);
+  }, [pending]);
 
   return <NavigationActionsContext.Provider value={actions}>
-    <NavigationStateContext.Provider value={active}>
-      {children}
-      {active && <div className="navigation-pending">
-        <Suspense fallback={<div className="navigation-pending-fallback" role="status"><span className="navigation-pending-icon" aria-hidden="true" /><span>Đang mở trang…</span></div>}>
-          <LoadingContent label="Đang mở trang…" overlay />
-        </Suspense>
-      </div>}
+    <NavigationStateContext.Provider value={pending !== null}>
+      <WorkspaceShell workspace={workspace} pending={pending}>{children}</WorkspaceShell>
+      {pending?.presentation === "overlay" && (
+        <Layout className={styles.overlay} data-navigation-loading="overlay">
+          <StudyLoadingContent label="Đang mở trang…" className={styles.overlayCard} />
+        </Layout>
+      )}
     </NavigationStateContext.Provider>
   </NavigationActionsContext.Provider>;
 }

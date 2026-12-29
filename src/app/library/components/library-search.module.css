@@ -1,0 +1,48 @@
+.intro h1 { font-size: clamp(2rem, 6vw, 4.1rem); }
+
+.search {
+  max-width: 580px;
+  margin-top: 20px;
+}
+
+.search label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: .875rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.searchField {
+  height: 54px;
+  border-color: var(--paper-plum);
+  border-radius: 99rem;
+  background: var(--surface-strong);
+}
+
+.searchStart { padding: 0 0 0 15px; }
+.searchEnd { margin: 0; padding: 0 4px 0 0; }
+
+.searchIcon {
+  width: 20px;
+  height: 20px;
+  color: var(--brand);
+}
+
+.searchInput {
+  height: 100%;
+  padding-inline: 10px;
+  font-size: 1rem;
+}
+
+.searchInput:focus-visible { outline: none; }
+
+.searchInput::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.clearSearch {
+  width: 44px;
+  height: 44px;
+  color: var(--text-muted);
+}

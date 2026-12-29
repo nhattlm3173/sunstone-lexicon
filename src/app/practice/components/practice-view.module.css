@@ -1,0 +1,77 @@
+.main { display: grid; gap: clamp(.95rem, 2.5vw, 1.65rem); }
+.intro { display: grid; gap: .5rem; }
+.intro h1 { margin: 0; font-size: clamp(2.65rem, 8.2vw, 5.1rem); letter-spacing: -.075em; }
+.intro p { max-width: 45ch; margin: 0; color: var(--text-muted); }
+.setup {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  align-items: start;
+  gap: clamp(1.15rem, 3vw, 1.65rem);
+  padding-top: .45rem;
+}
+.scopePanel, .roundPanel, .empty { display: grid; gap: 12px; min-width: 0; }
+.scopePanel, .roundPanel {
+  position: relative;
+  isolation: isolate;
+  border-color: var(--worksheet-edge);
+  box-shadow: 0 .27rem 0 var(--worksheet-edge), 0 .67rem 1.1rem #29112715;
+}
+.scopePanel::before, .roundPanel::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -.53rem;
+  left: clamp(.8rem, 3vw, 1.45rem);
+  width: min(39%, 6.5rem);
+  height: 1rem;
+  border: 1px solid var(--worksheet-edge);
+  border-bottom: 0;
+  border-radius: .55rem .55rem 0 0;
+  background: var(--worksheet-tab);
+}
+.scopePanel { --worksheet-edge: #90c5ad; --worksheet-tab: var(--paper-mint); }
+.roundPanel { --worksheet-edge: #a88bc7; --worksheet-tab: var(--paper-lilac); }
+.roundPanel { justify-items: start; }
+.empty { justify-items: start; }
+.setup h2, .empty h2, .setup p, .empty p, .unavailable p { margin: 0; }
+.setup h2, .empty h2 { font-size: clamp(1.42rem, 4.5vw, 1.95rem); }
+.setup p { color: #403145; font-size: .875rem; }
+.scopes { gap: 6px; }
+.scope, .count {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: .7rem;
+  background: rgb(255 255 255 / 59%);
+  cursor: pointer;
+  line-height: 1.25;
+}
+.scope {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1rem 1.1rem minmax(0, 1fr) auto;
+  gap: 9px;
+  text-align: left;
+}
+.scope > svg { width: 1.1rem; height: 1.1rem; }
+.scope:hover, .count:hover { background: rgb(255 255 255 / 82%); }
+.scope:has([aria-checked="true"]), .count:has([aria-checked="true"]) {
+  border-color: currentColor;
+  background: var(--paper-lime, #dfec9c);
+}
+.scope:has(:disabled) { cursor: default; opacity: .65; }
+.scope > span { overflow-wrap: anywhere; }
+.scope small { white-space: nowrap; opacity: 0.82; }
+.counts { display: flex; flex-wrap: wrap; }
+.startButton {
+  width: max-content;
+  max-width: 100%;
+  border-radius: 2rem;
+  background: var(--paper-plum);
+  color: #fff;
+}
+.startButton:hover { background: #4a2346; color: #fff; }
+
+@media (max-width: 700px) {
+  .setup { grid-template-columns: minmax(0, 1fr); }
+}

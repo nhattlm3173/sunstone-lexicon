@@ -1,0 +1,150 @@
+import { animate, useMotionValue, useReducedMotion, useTransform } from "motion/react";
+import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
+import { getTicketFold, type TicketSheet } from "../lib/get-ticket-fold";
+
+export const ticketCorners = ["top-left", "top-right", "bottom-left", "bottom-right"] as const;
+type Corner = typeof ticketCorners[number];
+
+const mouseTear = { distance: 48, slop: 10 };
+const touchTear = { distance: 64, slop: 8 };
+type Pull = { id: number; x: number; y: number; flipX: number; flipY: number; moved: boolean };
+
+function measurePull(event: PointerEvent<HTMLButtonElement>, pull: Pull) {
+  const gesture = event.pointerType === "mouse" ? mouseTear : touchTear;
+  const x = (event.clientX - pull.x) * pull.flipX;
+  const y = (event.clientY - pull.y) * pull.flipY;
+  return {
+    x,
+    y,
+    moved: Math.hypot(x, y) >= gesture.slop,
+    ready: Math.hypot(Math.max(0, x), Math.max(0, y)) >= gesture.distance,
+  };
+}
+
+export function useTicketTear(onTear: () => void) {
+  const reduceMotion = useReducedMotion();
+  const sheet = useMotionValue<TicketSheet>({ width: 0, height: 0, grab: { x: 0, y: 0 }, seamAtBottom: true });
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const geometry = useTransform(() => getTicketFold(sheet.get(), { x: x.get(), y: y.get() }));
+  const cover = useTransform(geometry, (value) => value.cover);
+  const fold = useTransform(geometry, (value) => value.fold);
+  const tornSeam = useTransform(geometry, (value) => value.seam);
+  const perforation = useTransform(geometry, ({ tornPercent }) => `inset(0 0 0 ${tornPercent.toFixed(4)}%)`);
+  const [corner, setCorner] = useState<Corner>("bottom-right");
+  const [readyToTear, setReadyToTear] = useState(false);
+  const activePull = useRef<Pull | null>(null);
+  const suppressPointerClick = useRef(false);
+
+  useEffect(() => () => { x.stop(); y.stop(); }, [x, y]);
+
+  function returnCover() {
+    setReadyToTear(false);
+    animate(x, 0, { duration: 0.22, ease: "easeOut" });
+    animate(y, 0, { duration: 0.22, ease: "easeOut" });
+  }
+
+  function tear() {
+    activePull.current = null;
+    const { width, height } = sheet.get();
+    const endX = width * 2.1;
+    const endY = height * 2.1;
+    if (reduceMotion) {
+      x.jump(endX);
+      y.jump(endY);
+    } else {
+      const transition = { duration: 0.36, ease: "easeInOut" as const };
+      animate(x, endX, transition);
+      animate(y, endY, transition);
+    }
+    onTear();
+  }
+
+  function onPointerDown(event: PointerEvent<HTMLButtonElement>) {
+    if (!event.isPrimary || event.button !== 0 || activePull.current) return;
+
+    suppressPointerClick.current = false;
+    const element = event.target;
+    const target = element instanceof HTMLElement && ticketCorners.find((option) => option === element.dataset.corner);
+    if (!target) return;
+
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const fromLeft = target.endsWith("left");
+    const fromTop = target.startsWith("top");
+    setCorner(target);
+    x.jump(0);
+    y.jump(0);
+    sheet.set({
+      width: bounds.width,
+      height: bounds.height,
+      seamAtBottom: !fromTop,
+      grab: {
+        x: fromLeft ? event.clientX - bounds.left : bounds.right - event.clientX,
+        y: fromTop ? event.clientY - bounds.top : bounds.bottom - event.clientY,
+      },
+    });
+    activePull.current = { id: event.pointerId, x: event.clientX, y: event.clientY, flipX: fromLeft ? 1 : -1, flipY: fromTop ? 1 : -1, moved: false };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function onPointerMove(event: PointerEvent<HTMLButtonElement>) {
+    const pull = activePull.current;
+    if (!pull || pull.id !== event.pointerId) return;
+
+    const movement = measurePull(event, pull);
+    pull.moved ||= movement.moved;
+    setReadyToTear(movement.ready);
+    if (!reduceMotion) {
+      x.set(movement.x);
+      y.set(movement.y);
+    }
+  }
+
+  function onPointerUp(event: PointerEvent<HTMLButtonElement>) {
+    const pull = activePull.current;
+    if (!pull || pull.id !== event.pointerId) return;
+
+    activePull.current = null;
+    const movement = measurePull(event, pull);
+    suppressPointerClick.current = pull.moved || movement.moved;
+
+    if (movement.ready) {
+      if (!reduceMotion) {
+        x.set(movement.x);
+        y.set(movement.y);
+      }
+      tear();
+    } else {
+      returnCover();
+    }
+  }
+
+  function cancelPull(event: PointerEvent<HTMLButtonElement>) {
+    if (activePull.current?.id !== event.pointerId) return;
+
+    activePull.current = null;
+    suppressPointerClick.current = true;
+    returnCover();
+  }
+
+  function onClick(event: MouseEvent<HTMLButtonElement>) {
+    // Native pointer clicks can follow pointerup after a drag. Keyboard clicks have no click count.
+    if (event.detail > 0 && (suppressPointerClick.current || activePull.current)) {
+      event.preventDefault();
+      return;
+    }
+    const bounds = event.currentTarget.getBoundingClientRect();
+    sheet.set({ width: bounds.width, height: bounds.height, grab: { x: 0, y: 0 }, seamAtBottom: corner.startsWith("bottom") });
+    tear();
+  }
+
+  return {
+    corner,
+    cover,
+    fold,
+    tornSeam,
+    perforation,
+    readyToTear,
+    buttonHandlers: { onClick, onPointerDown, onPointerMove, onPointerUp, onPointerCancel: cancelPull, onLostPointerCapture: cancelPull },
+  };
+}

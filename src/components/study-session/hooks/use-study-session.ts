@@ -43,6 +43,7 @@ export type Props = {
   mode?: SessionMode;
   markedWordIds?: string[];
   returnHref?: string;
+  returnLabel?: string;
 };
 
 function startsWithCards(mode: SessionMode) {
@@ -67,7 +68,7 @@ export function useStudySession({
   const savesProgress = !demo && (mode === "learn" || mode === "review");
   const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState<"flash" | "quiz">(startsWithCards(initialMode) ? "flash" : "quiz");
-  const [flipped, setFlipped] = useState(false);
+  const [ticketRevealed, setTicketRevealed] = useState(false);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [revealed, setRevealed] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
@@ -149,7 +150,7 @@ export function useStudySession({
     setIndex(nextIndex);
     setMode(nextMode);
     setPhase(startsWithCards(nextMode) ? "flash" : "quiz");
-    setFlipped(false);
+    setTicketRevealed(false);
     setFeedback(null);
     setRevealed(false);
     setMarkError(false);
@@ -168,13 +169,13 @@ export function useStudySession({
     if (nextIndex >= words.length) void saveAnswers();
   }
 
-  function flipCard() { setFlipped((value) => !value); }
+  function revealTicket() { focusRequested.current = true; setTicketRevealed(true); }
   function revealMeaning() { focusRequested.current = true; setRevealed(true); }
   function showQuiz() { focusRequested.current = true; setPhase("quiz"); }
   return {
-    words, mode, cardsOnly, savesProgress, index, phase, flipped, feedback, revealed,
+    words, mode, cardsOnly, savesProgress, index, phase, ticketRevealed, feedback, revealed,
     correctCount, savePending, saveError, saved, markPending, markError, focusAfterChange,
-    word, marked, options, toggleDifficultWord, submit, reset, advance, flipCard,
+    word, marked, options, toggleDifficultWord, submit, reset, advance, revealTicket,
     revealMeaning, showQuiz, retrySave: saveAnswers,
     sourceUrl: word ? safeSourceUrl(word.source_url) : null,
   };

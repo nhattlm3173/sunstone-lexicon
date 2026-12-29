@@ -8,5 +8,7 @@ export default async function LibraryPage() {
   const [words, progress] = await Promise.all([getVocabulary(supabase), getProgress(supabase, user.id)]);
   const topics = getTopicSummaries(words, progress);
 
-  return <LibraryView email={user.email} topics={topics} />;
+  const searchableWords = words.map(({ id, term, meaning_vi, topic }) => ({ id, term, meaning_vi, topic }));
+
+  return <LibraryView email={user.email} topics={topics} words={searchableWords} />;
 }

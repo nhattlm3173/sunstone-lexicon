@@ -4,5 +4,5 @@ import { PageMain } from "@/components/page-main";
 export const metadata = { title: "Xem thử bài học" };
 
 export default function DemoPage() {
-  return <PageMain focused><DemoSession /></PageMain>;
+  return <PageMain layout="focused" navigationKey="/demo"><DemoSession /></PageMain>;
 }

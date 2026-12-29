@@ -1,5 +1,6 @@
 "use client";
 
+import { Layout } from "@/components/ui/layout";
 import { ArrowRight } from "lucide-react";
 import { PasswordInput } from "@/components/password-input";
 import { Button } from "@/components/ui/button";
@@ -20,10 +21,10 @@ export function LoginForm() {
           <FormItem><FormLabel>Mật khẩu</FormLabel><FormControl><PasswordInput {...field} autoComplete="current-password" placeholder="Ít nhất 6 ký tự" showLabel="Hiện mật khẩu" hideLabel="Ẩn mật khẩu" /></FormControl><FormMessage /></FormItem>
         )} />
       </FieldGroup>
-      <div className="auth-form-actions">
+      <Layout className="auth-form-actions">
         <Button name="mode" value="signin" type="submit" className="auth-submit" size="lg" disabled={isPending} onClick={() => chooseMode("signin")}>Đăng nhập <ArrowRight size={17} aria-hidden="true" /></Button>
         <Button name="mode" value="signup" type="submit" variant="outline" className="auth-submit" size="lg" disabled={isPending} onClick={() => chooseMode("signup")}>Tạo tài khoản</Button>
-      </div>
+      </Layout>
     </Form>
   );
 }

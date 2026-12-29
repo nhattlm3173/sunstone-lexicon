@@ -21,6 +21,7 @@ import {
   FieldError,
   FieldLabel,
 } from '@/components/ui/field';
+import { FormElement } from '@/components/ui/form-element';
 
 /**
  * TFieldValues types raw control values, TContext is optional resolver context,
@@ -65,9 +66,9 @@ function Form<
 
   return (
     <FormProvider {...form}>
-      <form {...formProps} onSubmit={handleFormSubmit}>
+      <FormElement {...formProps} onSubmit={handleFormSubmit}>
         {children}
-      </form>
+      </FormElement>
     </FormProvider>
   );
 }

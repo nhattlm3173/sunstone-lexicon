@@ -1,13 +1,34 @@
 "use client";
 
-import { StudyLoadingAnimation } from "@/components/study-loading-animation";
-import { useNavigationLoading } from "@/components/navigation-loading-provider";
+import { useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
+import { Layout } from "@/components/ui/layout";
+import { Text } from "@/components/ui/typography";
+import { cn } from "@/lib/utils";
+import styles from "./study-loading.module.css";
 
-export function StudyLoadingContent({ label, overlay = false }: { label: string; overlay?: boolean }) {
-  const navigating = useNavigationLoading();
-  if (navigating && !overlay) return null;
-  return <section className="study-loading" role="status" aria-live="polite">
-    <div className="study-loading-illustration" aria-hidden="true"><StudyLoadingAnimation /></div>
-    <h1>{label}</h1>
-  </section>;
+function LoadingBook() {
+  const reducedMotion = useReducedMotion();
+
+  return (
+    <Text className={styles.book} aria-hidden="true">
+      <Text className={styles.leftPage} />
+      <Text className={styles.rightPage} />
+      <m.span
+        className={styles.movingPage}
+        initial={false}
+        animate={reducedMotion ? undefined : { rotateY: [0, -165, -180], opacity: [1, 1, 0] }}
+        transition={{ duration: 1.1, repeat: Infinity, repeatDelay: 0.28, ease: "easeInOut" }}
+      />
+    </Text>
+  );
+}
+
+export function StudyLoadingContent({ label, className }: { label: string; className?: string }) {
+  return (
+    <Layout className={cn(styles.indicator, className)} role="status" data-study-loader="">
+      <LoadingBook />
+      <Text>{label}</Text>
+    </Layout>
+  );
 }

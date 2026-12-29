@@ -1,9 +1,12 @@
 import { redirect } from "next/navigation";
 import { FocusedStudyView } from "@/components/focused-study-view";
 import { ReviewOverview } from "./components/review-overview";
+import { getConfusionPairModel } from "./lib/get-confusion-pair-model";
+import { getReviewCalendar } from "./lib/get-review-calendar";
 import { getReviewModel } from "./lib/get-review-model";
 import { getProgress, getReviewWords, getVocabulary, requireUser } from "@/lib/data";
 import { createQuizSeed } from "@/lib/quiz-shuffle";
+import { getVocabularyConfusions } from "@/lib/vocabulary-confusions";
 
 export const dynamic = "force-dynamic";
 
@@ -57,5 +60,18 @@ export default async function ReviewPage({
     );
   }
 
-  return <ReviewOverview email={user.email} wordCount={words.length} learnedCount={learnedWords.length} dueCount={dueWords.length} queuedWords={queuedWords} reasonsByWord={reasonsByWord} />;
+  const confusions = await getVocabularyConfusions(supabase);
+  return (
+    <ReviewOverview
+      email={user.email}
+      wordCount={words.length}
+      learnedCount={learnedWords.length}
+      dueCount={dueWords.length}
+      queuedWords={queuedWords}
+      reasonsByWord={reasonsByWord}
+      calendar={getReviewCalendar(words, progress)}
+      pairs={getConfusionPairModel(words, confusions.pairs)}
+      pairsAvailable={confusions.available}
+    />
+  );
 }

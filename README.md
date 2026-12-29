@@ -4,12 +4,12 @@ Next.js App Router web app for learning vocabulary by topic, answering short qui
 
 The interface uses source-owned shadcn/ui components (Radix preset), Tailwind CSS 4, and React Compiler. Add more core components with `npx shadcn@latest add <name>`. Shared custom components and hooks live in `src/components/`; route-specific UI, hooks, and pure data preparation live beside their route in `components/`, `hooks/`, and `lib/`. The reusable React Hook Form wrapper adapted from BonVoye is `src/components/ui/form.tsx`; the sign-in form uses it in `src/app/login/components/login-form.tsx`.
 
-Loading screens play a dotLottie book animation from [Misha Grebennikov on LottieFiles](https://lottiefiles.com/free-animation/read-a-book-pJtqsQWFGl), with one line of text below. See [the animation asset notes](public/animations/README.md) for its license and file. The site icon is `public/brand-icon.webp`.
+Loading screens use a compact page-turn animation built with Motion. Switching tabs keeps the header and navigation visible. Opening a focused study screen uses a translucent overlay when a previous page is available. The site icon is `public/brand-icon.webp`. See the [architecture and lessons learned](docs/architecture-and-lessons.md) for the UI, navigation, and study interaction conventions.
 
 ## Local setup
 
 1. Install dependencies: `npm install`.
-2. Create a Supabase project. Run [the initial migration](supabase/migrations/20261228000000_initial.sql), then [the topic and review list migration](supabase/migrations/20261228000100_vocabulary_topics_and_review_words.sql) in its SQL editor, or apply both with the Supabase CLI. An existing database with the initial schema only needs the second migration.
+2. Create a Supabase project. Apply [the initial migration](supabase/migrations/20261228000000_initial.sql), [the topic and review list migration](supabase/migrations/20261228000100_vocabulary_topics_and_review_words.sql), and [the confused word pairs migration](supabase/migrations/20261228000200_vocabulary_confusions.sql) in that order through the SQL editor or the Supabase CLI. For an existing database, apply only the migrations it is missing.
 3. Copy `.env.example` to `.env.local`. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the Supabase project settings. Set `NEXT_PUBLIC_SITE_URL=http://localhost:3000` locally.
 4. In Supabase Auth URL configuration, add `http://localhost:3000/auth/callback` and the production callback URL as allowed redirect URLs. Email/password authentication must be enabled.
 5. Run `npm run dev` and open `http://localhost:3000`.
@@ -54,16 +54,20 @@ Set `SUPABASE_SECRET_KEY` (or the legacy `SUPABASE_SERVICE_ROLE_KEY`) in **local
 ## Learning flow
 
 - A signed-in learner chooses a topic and studies up to 10 unseen words at a time. Each topic has a stable ID in its URL. Learners can revisit studied words in separate flashcard and quiz modes.
+- To reveal a flashcard, pull one of its four corners toward the center. The torn edge follows the paper as the meaning below is exposed. Clicking **Xé vé xem nghĩa** or activating it with the keyboard also reveals the meaning. Try it on `/demo` without signing in.
+- The library searches English headwords and Vietnamese meanings, including Vietnamese queries without accents. Each word profile shows its meaning, available examples and collocations, and the learner’s progress.
 - The quiz asks for the Vietnamese meaning using distractors from the imported set. With only one distinct meaning available, it switches to self-check mode. Feedback appears immediately; answers are sent together at the end of the round. Leaving before finishing discards that round's unsaved answers. If the save fails, the result screen offers a retry using the same attempt IDs.
-- Correct answers schedule reviews after 1, 3, 7, 14, 30, 60, then 90 days. Incorrect answers return in 10 minutes. The schedule is implemented atomically in the `submit_review` database function, including an idempotent attempt ID.
+- In new-word sessions and scheduled review, correct answers schedule reviews after 1, 3, 7, 14, 30, 60, then 90 days. Incorrect answers return in 10 minutes. The schedule is implemented atomically in the `submit_review` database function, including an idempotent attempt ID.
 - The review page separates scheduled review (up to 20 due words per session) from the learner's list of difficult words. Wrong quiz answers join the list automatically. Learners can also bookmark a word from its card or quiz. A correct answer from the list clears the wrong-answer entry and keeps any bookmark until the learner removes it.
-- Review rounds shuffle the questions and answer positions. At the results screen, learners can repeat the same set of words in a new shuffled round. The review page also offers practice with previously studied words. Extra quizzes can update the difficult-word list while leaving saved learning progress and scheduled review dates intact.
+- Review rounds shuffle the questions and answer positions. At the results screen, learners can repeat the same set of words in a new shuffled round. The review calendar shows 14 days in Vietnam time and includes overdue words in today’s total.
+- Quick practice offers up to 5 or 10 questions from learned words, difficult words, or the learned words in one topic. Extra quizzes can add words to the difficult-word list while leaving saved learning progress and scheduled review dates intact.
+- The review page offers two-choice practice for word pairs confused at least twice. It counts wrong choices from rounds completed after the confused word pairs migration when the selected meaning identifies a single published word.
 
 All learner records are scoped by Supabase Row Level Security. The browser receives only the publishable key; no service role key is needed at runtime.
 
 ## Deploy to Vercel
 
-Import the repository into Vercel. Set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and `NEXT_PUBLIC_SITE_URL` (your production URL) in project environment variables. Add `https://your-domain/auth/callback` to Supabase allowed redirect URLs and set the Supabase Site URL to your production site. Apply the SQL migration and import content separately. Keep the Supabase import key in your local environment.
+Import the repository into Vercel. Set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and `NEXT_PUBLIC_SITE_URL` (your production URL) in project environment variables. Add `https://your-domain/auth/callback` to Supabase allowed redirect URLs and set the Supabase Site URL to your production site. Apply the SQL migrations and import content separately. Keep the Supabase import key in your local environment.
 
 ## Commands
 

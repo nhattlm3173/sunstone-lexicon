@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { FocusedStudyView } from "@/components/focused-study-view";
 import { TopicOverview } from "./components/topic-overview";
-import { getTopicModel } from "./lib/get-topic-model";
+import { getTopicModel, getTopicWordList } from "./lib/get-topic-model";
 import { getProgress, getReviewWords, getVocabulary, requireUser } from "@/lib/data";
 import { createQuizSeed } from "@/lib/quiz-shuffle";
 
@@ -47,5 +47,13 @@ export default async function LearnPage({ params, searchParams }: {
     );
   }
 
-  return <TopicOverview email={user.email} title={topic.topic} studiedCount={studiedWords.length} totalCount={topicWords.length} topicHref={topicHref} />;
+  return (
+    <TopicOverview
+      email={user.email}
+      title={topic.topic}
+      studiedCount={studiedWords.length}
+      words={getTopicWordList(topicWords, progress)}
+      topicHref={topicHref}
+    />
+  );
 }

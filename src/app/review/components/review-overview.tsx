@@ -1,39 +1,82 @@
+import { ArrowRight, CalendarDays, Zap } from "lucide-react";
+import { ActionLink } from "@/components/action-link";
 import { AppLink as Link } from "@/components/app-link";
-import { ArrowRight } from "lucide-react";
-import { SiteHeader } from "@/components/site-header";
-import { PageReady } from "@/components/page-ready";
+import { PaperHeading, PaperHero } from "@/components/paper";
+import { SignedInPage } from "@/components/signed-in-page";
+import { Layout } from "@/components/ui/layout";
+import { Text } from "@/components/ui/typography";
 import type { ReviewWordReason, Vocabulary } from "@/lib/types";
+import type { getConfusionPairModel } from "../lib/get-confusion-pair-model";
+import type { getReviewCalendar } from "../lib/get-review-calendar";
+import { ConfusionPairs } from "./confusion-pairs";
+import { ReviewCalendar } from "./review-calendar";
+import { ReviewPanel } from "./review-panel";
+import { ReviewQueue } from "./review-queue";
+import styles from "./review-overview.module.css";
 
-type Props = { email?: string; wordCount: number; learnedCount: number; dueCount: number; queuedWords: Vocabulary[]; reasonsByWord: Map<string, Set<ReviewWordReason>> };
+type Props = {
+  email?: string;
+  wordCount: number;
+  learnedCount: number;
+  dueCount: number;
+  queuedWords: Vocabulary[];
+  reasonsByWord: Map<string, Set<ReviewWordReason>>;
+  calendar: ReturnType<typeof getReviewCalendar>;
+  pairs: ReturnType<typeof getConfusionPairModel>;
+  pairsAvailable: boolean;
+};
 
-export function ReviewOverview({ email, wordCount, learnedCount, dueCount, queuedWords, reasonsByWord }: Props) {
-  const hasReview = dueCount > 0 || queuedWords.length > 0;
-  return <>
-    <SiteHeader email={email} current="review" />
-    <main className="container page-main" id="main-content">
-      <PageReady navigationKey="/review" />
-      <div className="page-heading"><h1>Ôn tập</h1></div>
-      <div className="review-overview">
-        <section className="review-panel" aria-labelledby="scheduled-review-title">
-          <div className="review-panel-heading"><div>
-            <h2 id="scheduled-review-title">Ôn theo lịch</h2>
-            <p>{dueCount ? `${dueCount} từ đã tới thời điểm ôn.` : "Chưa có từ đến hạn ôn."}</p>
-          </div>{dueCount > 0 && <Link href="/review?mode=scheduled" className="button button-primary">Bắt đầu ôn <ArrowRight size={17} aria-hidden="true" /></Link>}</div>
-        </section>
-        <section className="review-panel" aria-labelledby="review-queue-title">
-          <div className="review-panel-heading"><div>
-            <h2 id="review-queue-title">Từ cần ôn lại</h2>
-            <p>{queuedWords.length ? `${queuedWords.length} từ làm sai hoặc được đánh dấu khó.` : "Từ làm sai và từ bạn đánh dấu khó sẽ xuất hiện ở đây."}</p>
-          </div>{queuedWords.length > 0 && <Link href="/review?mode=queue" className={`button ${dueCount ? "button-secondary" : "button-primary"}`}>Ôn danh sách này <ArrowRight size={17} aria-hidden="true" /></Link>}</div>
-          {queuedWords.length > 0 && <ul className="review-word-list">{queuedWords.map((word) => {
-            const reasons = reasonsByWord.get(word.id);
-            return <li key={word.id}><div className="review-word-label"><strong lang="en">{word.term}</strong><small>{word.topic}</small></div>
-              <div className="review-word-reasons">{reasons?.has("incorrect") && <span>Trả lời sai</span>}{reasons?.has("manual") && <span>Đã đánh dấu</span>}</div></li>;
-          })}</ul>}
-        </section>
-        {learnedCount > 0 ? <Link href="/review?mode=practice" className={hasReview ? "text-link" : "button button-primary"}>Ôn các từ đã học <ArrowRight size={17} aria-hidden="true" /></Link>
-          : wordCount > 0 && !hasReview && <Link href="/library" className="button button-primary">Học từ mới <ArrowRight size={17} aria-hidden="true" /></Link>}
-      </div>
-    </main>
-  </>;
+export function ReviewOverview({ email, wordCount, learnedCount, dueCount, queuedWords, reasonsByWord, calendar, pairs, pairsAvailable }: Props) {
+  return (
+    <SignedInPage current="review" email={email} navigationKey="/review" className={styles.main}>
+      <ReviewHero dueCount={dueCount} calendar={calendar} />
+      <Layout className={styles.stack}>
+        <ReviewQueue words={queuedWords} reasonsByWord={reasonsByWord} />
+        <ConfusionPairs pairs={pairs} available={pairsAvailable} />
+      </Layout>
+      <ReviewPractice learnedCount={learnedCount} wordCount={wordCount} />
+    </SignedInPage>
+  );
+}
+
+function ReviewHero({ dueCount, calendar }: Pick<Props, "dueCount" | "calendar">) {
+  return (
+    <PaperHero labelledBy="review-title" tone="plum" className={styles.hero}>
+      <Layout as="header" className={styles.heroHeader}>
+        <Layout className={styles.heroCopy}>
+          <Layout className={styles.heroKicker}>
+            <CalendarDays size={17} aria-hidden="true" /> <Text>Ôn tập</Text>
+          </Layout>
+          <PaperHeading as="h1" id="review-title">Lịch ghim 14 ngày tới</PaperHeading>
+          <Text as="p">{dueCount ? `${dueCount} từ đã tới thời điểm ôn.` : "Chưa có từ đến hạn ôn."}</Text>
+        </Layout>
+        {dueCount > 0 && (
+          <ActionLink href="/review?mode=scheduled" className="paper-button-lime">
+            Bắt đầu ôn <ArrowRight aria-hidden="true" />
+          </ActionLink>
+        )}
+      </Layout>
+      <ReviewCalendar {...calendar} />
+    </PaperHero>
+  );
+}
+
+function ReviewPractice({ learnedCount, wordCount }: { learnedCount: number; wordCount: number }) {
+  const action = (
+    <Layout className={styles.practiceActions}>
+      <ActionLink href="/practice">Chọn lượt luyện <ArrowRight aria-hidden="true" /></ActionLink>
+      {learnedCount > 0
+        ? <Link href="/review?mode=practice" className="text-link">Ôn các từ đã học</Link>
+        : wordCount > 0 && <Link href="/library" className="text-link">Học từ mới</Link>}
+    </Layout>
+  );
+
+  return (
+    <ReviewPanel
+      id="review-practice-title" title="Luyện nhanh" tone="blue" action={action}
+      description="Chọn nhóm từ và số câu cho một lượt trắc nghiệm."
+      icon={<Zap size={21} aria-hidden="true" />}
+      className={styles.practicePanel}
+    />
+  );
 }

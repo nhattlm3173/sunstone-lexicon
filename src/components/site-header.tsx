@@ -1,27 +1,54 @@
+import { Layout } from "@/components/ui/layout";
+import { Text } from "@/components/ui/typography";
 import { AppLink as Link } from "@/components/app-link";
-import { BrandMark } from "@/components/brand-mark";
+import { PaperStapler } from "@/components/paper-stapler";
 import { SignOutForm } from "@/components/sign-out-form";
+import type { SiteSection } from "@/components/workspace-navigation";
+import { BookOpen, LayoutGrid, RotateCcw, Zap } from "lucide-react";
+import styles from "./workspace-shell.module.css";
 
-type Section = "home" | "library" | "review";
+const sections = [
+  { key: "home", href: "/", label: "Tổng quan", Icon: LayoutGrid },
+  { key: "library", href: "/library", label: "Bộ từ", Icon: BookOpen },
+  { key: "practice", href: "/practice", label: "Luyện", Icon: Zap },
+  { key: "review", href: "/review", label: "Ôn tập", Icon: RotateCcw },
+] as const;
 
-export function SiteHeader({ email, current }: { email?: string; current: Section }) {
+function SiteTabs({ current, mobile }: { current?: SiteSection; mobile?: boolean }) {
   return (
-    <header className="site-header">
-      <div className="header-inner">
-        <div className="brand">
-          <BrandMark />
-          <span>Từ vựng TOEIC</span>
-        </div>
-        <nav className="main-nav" aria-label="Điều hướng chính">
-          <Link href="/" aria-current={current === "home" ? "page" : undefined}>Tổng quan</Link>
-          <Link href="/library" aria-current={current === "library" ? "page" : undefined}>Bộ từ</Link>
-          <Link href="/review" aria-current={current === "review" ? "page" : undefined}>Ôn tập</Link>
-        </nav>
-        <div className="header-account">
-          {email && <span className="account-email" title={email}>{email}</span>}
+    <Layout as="nav" className={mobile ? styles.mobileTabs : `main-nav ${styles.desktopTabs}`} aria-label="Điều hướng chính">
+      {sections.map(({ key, href, label, Icon }) => (
+        <Link key={key} href={href} aria-current={current === key ? "page" : undefined}>
+          <Icon size={18} aria-hidden="true" />
+          <Text>{label}</Text>
+        </Link>
+      ))}
+    </Layout>
+  );
+}
+
+export function SiteHeader({ email, current }: { email?: string; current?: SiteSection }) {
+  return (
+    <Layout as="header" className={`site-header ${styles.header}`} data-workspace-header="">
+      <Layout className={`header-inner ${styles.headerInner}`}>
+        <Layout className={styles.brand}>
+          <PaperStapler />
+          <Text>Từ vựng TOEIC</Text>
+        </Layout>
+        <SiteTabs current={current} />
+        <Layout className={styles.account}>
+          {email && <Text className={styles.email} title={email}>{email}</Text>}
           <SignOutForm />
-        </div>
-      </div>
-    </header>
+        </Layout>
+      </Layout>
+    </Layout>
+  );
+}
+
+export function SiteFooter({ current }: { current?: SiteSection }) {
+  return (
+    <Layout as="footer" className={styles.footer} data-workspace-footer="">
+      <SiteTabs current={current} mobile />
+    </Layout>
   );
 }

@@ -1,0 +1,98 @@
+.indicator {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.book {
+  display: block;
+  position: relative;
+  width: 60px;
+  height: 44px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--paper-plum);
+  perspective: 140px;
+}
+
+.leftPage, .rightPage, .movingPage {
+  display: block;
+  position: absolute;
+  top: 4px;
+  bottom: 5px;
+  background: var(--paper-white);
+}
+
+.leftPage {
+  right: 50%;
+  left: 4px;
+  border-radius: 5px 2px 2px 5px;
+}
+
+.rightPage, .movingPage {
+  right: 4px;
+  left: 50%;
+  border-radius: 2px 5px 5px 2px;
+}
+
+.leftPage::after, .rightPage::after, .movingPage::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 5px;
+  left: 5px;
+  height: 18px;
+  background: repeating-linear-gradient(to bottom, #68496169 0 1px, transparent 1px 6px);
+}
+
+.movingPage {
+  border-inline-start: 1px solid #29112744;
+  background: var(--paper-lilac);
+  transform-origin: left center;
+}
+
+.fallback {
+  display: grid;
+  place-items: center;
+  min-height: 65dvh;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(41 17 39 / 50%);
+  opacity: 0;
+  pointer-events: none;
+  animation: revealOverlay 100ms ease 100ms forwards;
+}
+
+.overlayCard {
+  padding: 17px 21px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+@keyframes revealOverlay {
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .movingPage {
+    display: none;
+  }
+
+  .overlay {
+    animation-duration: 0ms;
+  }
+}

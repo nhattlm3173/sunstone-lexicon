@@ -2,17 +2,26 @@
 
 import Link, { type LinkProps } from "next/link";
 import type { ComponentProps } from "react";
-import { useNavigationActions } from "@/components/navigation-loading-provider";
+import { useNavigationActions } from "@/components/navigation-loading-context";
+import { getWorkspaceDestination } from "@/components/workspace-navigation";
 
 export function AppLink({ children, onNavigate, href, ...props }: ComponentProps<typeof Link>) {
   const { start } = useNavigationActions();
   const handleNavigate: NonNullable<LinkProps["onNavigate"]> = (event) => {
-    onNavigate?.(event);
+    let cancelled = false;
+    onNavigate?.({ preventDefault: () => { cancelled = true; event.preventDefault(); } });
+    if (cancelled) return;
     if (typeof href === "string") {
       const target = new URL(href, window.location.href);
       if (target.pathname === window.location.pathname && target.search === window.location.search) return;
+      const section = getWorkspaceDestination(target);
+      const fromWorkspace = document.querySelector("[data-workspace-page], [data-navigation-loading='inline']");
+      if (section && fromWorkspace) {
+        start({ presentation: "inline", section });
+        return;
+      }
     }
-    start();
+    start({ presentation: "overlay" });
   };
   return <Link {...props} href={href} onNavigate={handleNavigate}>{children}</Link>;
 }

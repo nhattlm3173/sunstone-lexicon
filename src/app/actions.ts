@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { createClient, isConfigured } from "@/lib/supabase/server";
 import type { ReviewWordReason, StudyAnswer } from "@/lib/types";
+import { recordVocabularyConfusions } from "@/lib/vocabulary-confusions";
 
 const uuidPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
@@ -33,7 +34,8 @@ export async function signOutAction() {
 export async function submitAnswersAction(answers: StudyAnswer[], mode: "learn" | "review" | "practice" | "queue") {
   if (!Array.isArray(answers) || answers.length < 1 || answers.length > 500 ||
     !["learn", "review", "practice", "queue"].includes(mode) ||
-    answers.some((answer) => !answer || !uuidPattern.test(answer.wordId) || !uuidPattern.test(answer.attemptId) ||
+    answers.some((answer) => !answer || typeof answer.wordId !== "string" || !uuidPattern.test(answer.wordId) ||
+      typeof answer.attemptId !== "string" || !uuidPattern.test(answer.attemptId) ||
       typeof answer.selectedMeaning !== "string" || !answer.selectedMeaning || answer.selectedMeaning.length > 300) ||
     new Set(answers.map((answer) => answer.wordId)).size !== answers.length ||
     new Set(answers.map((answer) => answer.attemptId)).size !== answers.length) {
@@ -57,7 +59,12 @@ export async function submitAnswersAction(answers: StudyAnswer[], mode: "learn" 
       return Boolean(data[0].correct);
     }));
     if (results.some((result) => result.status === "rejected")) throw new Error("Chưa lưu được lượt học. Hãy thử lại.");
-    return { correctCount: results.filter((result) => result.status === "fulfilled" && result.value).length };
+    const incorrect = answers.filter((_, index) => {
+      const result = results[index];
+      return result.status === "fulfilled" && !result.value;
+    });
+    await recordVocabularyConfusions(supabase, incorrect);
+    return { correctCount: answers.length - incorrect.length };
   }
 
   // Extra practice must leave the spaced-repetition schedule untouched.
@@ -76,6 +83,7 @@ export async function submitAnswersAction(answers: StudyAnswer[], mode: "learn" 
     .delete().eq("user_id", user.id).eq("reason", "incorrect").in("word_id", correct.map((answer) => answer.wordId)));
   const updateResults = await Promise.all(updates);
   if (updateResults.some((result) => result.error)) throw new Error("Chưa cập nhật được từ cần ôn. Hãy thử lại.");
+  await recordVocabularyConfusions(supabase, incorrect);
   return { correctCount: correct.length };
 }
 
