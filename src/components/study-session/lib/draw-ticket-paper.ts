@@ -22,13 +22,12 @@ function paperSurface(fold: TicketFold) {
     const y = (offset - u) * n.y + v * n.x;
     const nearEdge = Math.exp(-Math.abs(y) / 18);
     const curl = nearEdge * Math.min(1, u / 22);
-    const x = (offset - u) * n.x - v * n.y;
-    const pinch = fold.strain * nearEdge * Math.exp(-Math.abs(x - fold.pin) / 11);
+    const pinch = fold.strain * nearEdge * Math.exp(-u / 24);
     const bow = t < 1 ? Math.sin(Math.PI * t) : -Math.tanh(Math.PI * (t - 1));
     const rise = radius * Math.sin(angle);
     const z = (rise + lift * (bow * 31 + 18 * Math.tanh(t) + curl * 12)) * (1 - pinch * 0.46);
     const along = (radius * (1 - Math.cos(angle)) + Math.max(0, u - arc)) * scale;
-    const q = offset + along + lift * bow * (curl * 3 + 4 * Math.sin(v / 65)) - 0.14 * Math.min(u, 20) * pinch;
+    const q = offset + along + lift * bow * (curl * 3 + 4 * Math.sin(v / 65)) - 0.38 * u * pinch;
     const perspective = 1 / (1 - z / 920);
     return {
       x: tip.x + (q * n.x - v * n.y - tip.x) * perspective,
@@ -158,7 +157,7 @@ function shadeLip(ctx: CanvasRenderingContext2D, fold: TicketFold) {
     if (b.x > fold.width - notch) continue;
     const height = Math.max(0, (a.z + b.z) / 2);
     if (height < 0.1) continue;
-    const light = ctx.createLinearGradient(0, -11, 0, Math.max(5, a.y, b.y));
+    const light = ctx.createLinearGradient(0, -11, 0, 5);
     light.addColorStop(0, "rgba(231,207,181,0)");
     light.addColorStop(0.58, `rgba(231,207,181,${height * 0.038})`);
     light.addColorStop(1, `rgba(255,254,248,${height * 0.075})`);
@@ -185,48 +184,27 @@ function drawStrands(ctx: CanvasRenderingContext2D, fold: TicketFold, { local, v
   ctx.lineWidth = 1.3;
   ctx.strokeStyle = "#fffdf7";
   ctx.stroke();
-  if (fold.torn >= fold.width || !fold.strain) return;
-  // Peel a bundle apart from the free side. Its roots stay embedded in
-  // the two paper edges as the middle narrows and straightens under load.
-  const strands = new Path2D();
-  const roots = new Path2D();
+  if (fold.torn >= fold.width) return;
+  ctx.beginPath();
   for (let i = fold.teeth.length - 2; i > 0; i--) {
     const p = fold.teeth[i];
-    const order = (p.x - fold.pin + 4) / 9;
-    if (order < 0) break;
-    if (order > 1 || fold.damage + 0.36 * fold.strain > 0.16 + order * 1.2) continue;
+    if (fold.torn - p.x > 32) break;
     if (p.x < notch || p.x > fold.width - notch) continue;
     const { u, v } = local(p);
     if (u <= 0) continue;
     const end = vertex(u, v);
     const start = fold.lip[i];
     const gap = Math.hypot(end.x - start.x, end.y - start.y, end.z - start.z);
-    if (gap < 1 || gap > 36) continue;
-    const slack = (1 - fold.strain) * (1 + 0.45 * p.y);
-    strands.moveTo(start.x, start.y);
-    strands.quadraticCurveTo((start.x + end.x) / 2, (start.y + end.y) / 2 + slack, end.x, end.y);
-    for (const [from, to] of [[start, end], [end, start]]) {
-      const dx = to.x - from.x;
-      const dy = to.y - from.y;
-      const spread = (2.1 + 0.24 * p.y) / gap;
-      const taper = 0.47 - 0.15 * fold.strain;
-      roots.moveTo(from.x - dy * spread, from.y + dx * spread);
-      roots.quadraticCurveTo(from.x + dx * 0.09, from.y + dy * 0.09, from.x + dx * taper, from.y + dy * taper);
-      roots.quadraticCurveTo(from.x + dx * 0.14, from.y + dy * 0.14, from.x + dy * spread, from.y - dx * spread);
-      roots.closePath();
-    }
+    const bridge = Math.abs(p.x - fold.anchor) < 3;
+    const connected = bridge ? fold.strain > 0 : p.x > fold.anchor && gap <= 4 + 3.5 * p.y;
+    if (!connected) continue;
+    ctx.moveTo(start.x, start.y);
+    const slack = 1.8 * (1 - fold.strain);
+    ctx.quadraticCurveTo((start.x + end.x) / 2, (start.y + end.y) / 2 + slack, end.x, end.y);
   }
-  ctx.save();
-  ctx.globalAlpha = Math.min(1, fold.strain * 3);
-  ctx.fillStyle = "#fffaf1";
-  ctx.fill(roots);
-  ctx.lineWidth = 1.45;
-  ctx.strokeStyle = "#b78d6938";
-  ctx.stroke(strands);
-  ctx.lineWidth = 1 - fold.strain * 0.47;
-  ctx.strokeStyle = "#fffefa";
-  ctx.stroke(strands);
-  ctx.restore();
+  ctx.lineWidth = 0.85;
+  ctx.strokeStyle = "#fffcf5";
+  ctx.stroke();
 }
 
 export function drawTicketPaper(canvas: HTMLCanvasElement, fold: TicketFold) {
