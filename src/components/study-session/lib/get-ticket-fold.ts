@@ -48,7 +48,7 @@ export function getTicketFold({ width, height, grab, seamAtBottom }: TicketSheet
   const grip = Math.min(1, Math.hypot(x, y) / 14);
   const tip = { x: Math.max(0, x + grab.x * grip), y: Math.max(0, y + grab.y * grip) };
   const length = Math.hypot(tip.x, tip.y);
-  if (length < 0.25) return { cover: "none", fold: emptyClip, tornPercent: 0 };
+  if (length < 0.25) return { cover: "none", fold: emptyClip, seam: emptyClip, tornPercent: 0 };
 
   // The fold is the perpendicular bisector between the original corner and its new tip.
   const normal = { x: tip.x / length, y: tip.y / length };
@@ -67,7 +67,7 @@ export function getTicketFold({ width, height, grab, seamAtBottom }: TicketSheet
   const tearWidth = Math.min(detachedWidth, pulledWidth);
   const seamEdge = getTornEdge({ x: 0, y: 0 }, { x: tearWidth, y: 0 }, { x: 0, y: -1 }, length).map((point) => {
     const taper = Math.min(1, point.x / 5, (tearWidth - point.x) / 5);
-    const depth = point.y * 1.4 + 2.4 * taper;
+    const depth = point.y + 1.25 * taper;
     const room = seamAtBottom || normal.y === 0
       ? height
       : -signedDistance({ x: point.x, y: seamY }) / normal.y;
@@ -78,6 +78,7 @@ export function getTicketFold({ width, height, grab, seamAtBottom }: TicketSheet
     x: point.x,
     y: seamAtBottom ? height - point.y : point.y,
   }));
+  const seam = clipPath([{ x: 0, y: 0 }, { x: tearWidth, y: 0 }, ...seamEdge.slice().reverse()], width);
 
   const corners = [{ x: 0, y: 0 }, { x: width, y: 0 }, { x: width, y: height }, { x: 0, y: height }];
   const distances = corners.map(signedDistance);
@@ -111,5 +112,5 @@ export function getTicketFold({ width, height, grab, seamAtBottom }: TicketSheet
     flat.push(...edge.reverse());
   }
 
-  return { cover: clipPath(flat), fold: clipPath(folded), tornPercent: 100 * tearWidth / Math.max(1, width) };
+  return { cover: clipPath(flat), fold: clipPath(folded), seam, tornPercent: 100 * tearWidth / Math.max(1, width) };
 }

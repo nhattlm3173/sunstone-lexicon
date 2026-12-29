@@ -238,6 +238,12 @@
 
 .perforation { border-top: 2px dashed #cbaebf; }
 
+.tornSeam {
+  position: absolute;
+  inset: 0;
+  background: #fbf6f0;
+}
+
 .definition {
   margin: 0;
   font-size: clamp(1.25rem, 4.2vw, 1.85rem);
