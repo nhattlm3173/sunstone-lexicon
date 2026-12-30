@@ -1,0 +1,56 @@
+name: Cloudflare Preview Status
+
+on:
+  push:
+    branches: [cloudflare-preview]
+
+permissions:
+  checks: read
+
+jobs:
+  cloudflare-preview:
+    name: Wait for Cloudflare Workers Builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Mirror the Cloudflare check for this commit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          check_name='Workers Builds: sunstone-lexicon-preview'
+          check_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}/checks"
+
+          for attempt in {1..48}; do
+            if result=$(gh api --method GET "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/check-runs" \
+              -f "check_name=${check_name}" -f filter=latest \
+              --jq '[.check_runs[] | select(.app.slug == "cloudflare-workers-and-pages")]
+                | max_by(.id) // empty
+                | [.status, (.conclusion // "pending"), (.details_url // "-")] | @tsv'); then
+              if [[ -n "$result" ]]; then
+                IFS=$'\t' read -r status conclusion details_url <<< "$result"
+                if [[ "$details_url" != "-" ]]; then
+                  check_url="$details_url"
+                fi
+                if [[ "$status" == "completed" ]]; then
+                  printf 'Cloudflare Workers Builds: **%s**. [Build details](%s)\n' \
+                    "$conclusion" "$check_url" >> "$GITHUB_STEP_SUMMARY"
+                  if [[ "$conclusion" == "success" ]]; then
+                    exit 0
+                  fi
+                  echo "::error::Cloudflare Workers Builds finished with status: $conclusion"
+                  exit 1
+                fi
+                echo "[$attempt/48] Cloudflare Workers Builds: $status"
+              else
+                echo "[$attempt/48] Waiting for Cloudflare to report its check."
+              fi
+            else
+              echo "[$attempt/48] Could not read GitHub checks; retrying."
+            fi
+            sleep 15
+          done
+
+          printf 'Timed out waiting for Cloudflare. [Build details](%s)\n' "$check_url" >> "$GITHUB_STEP_SUMMARY"
+          echo "::error::Cloudflare did not report a completed check within 12 minutes."
+          exit 1

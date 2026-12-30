@@ -106,6 +106,8 @@ In Cloudflare Workers Builds, connect the GitHub repository to the existing `sun
 
 Set `BETTER_AUTH_SECRET` in the Worker's runtime secrets. Apply D1 migrations separately when the schema changes so the build only publishes the application.
 
+The **Cloudflare Preview Status** workflow mirrors the Workers Builds result for each push to `cloudflare-preview` in GitHub Actions. Open the workflow summary for the Cloudflare build log link. Cloudflare runs the build and deploy commands.
+
 ## Commands
 
 - `npm run dev` — local development
