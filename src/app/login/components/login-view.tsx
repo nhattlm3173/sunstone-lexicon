@@ -1,3 +1,4 @@
+import { appRoutes } from "@/lib/app-config";
 import { Heading, Text } from "@/components/ui/typography";
 import { Layout } from "@/components/ui/layout";
 import { AppLink as Link } from "@/components/app-link";
@@ -25,15 +26,15 @@ function LoginCard({ configured, error, checkEmail }: LoginViewProps) {
         {error && <LoginNotice variant="destructive">{error}</LoginNotice>}
         <LoginForm />
       </> : <LoginNotice>Tính năng đăng nhập chưa được thiết lập.</LoginNotice>}
-      <Link className="auth-demo-link" href="/demo">Xem thử bài học <ArrowRight size={16} aria-hidden="true" /></Link>
+      <Link className="auth-demo-link" href={appRoutes.demo}>Xem thử bài học <ArrowRight size={16} aria-hidden="true" /></Link>
     </PaperPanel>
   );
 }
 
 export function LoginView(props: LoginViewProps) {
   return (
-    <PageMain layout="container" className="auth-desk" navigationKey="/login">
-      <BackLink href="/">Về trang chủ</BackLink>
+    <PageMain layout="container" className="auth-desk" navigationKey={appRoutes.login}>
+      <BackLink href={appRoutes.home}>Về trang chủ</BackLink>
       <PaperHero labelledBy="login-title" className="auth-desk-panel">
         <Layout className="auth-desk-copy">
           <Text as="p" className="paper-heading">Học tiếp từ đã lưu</Text>

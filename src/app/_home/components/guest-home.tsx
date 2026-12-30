@@ -1,3 +1,4 @@
+import { appRoutes } from "@/lib/app-config";
 import { Layout } from "@/components/ui/layout";
 import { Text } from "@/components/ui/typography";
 import { ArrowRight } from "lucide-react";
@@ -24,13 +25,13 @@ function GuestHero({ configured }: { configured: boolean }) {
     <PaperHero labelledBy="welcome-title" className="guest-hero">
       <Layout as="header" className="guest-topbar">
         <AppBrand />
-        {configured && <AppLink className="guest-login" href="/login">Đăng nhập</AppLink>}
+        {configured && <AppLink className="guest-login" href={appRoutes.login}>Đăng nhập</AppLink>}
       </Layout>
       <Layout className="guest-hero-grid">
         <Layout className="guest-hero-copy">
           <PaperHeading as="h1" id="welcome-title">Ghim từ TOEIC vào đầu</PaperHeading>
           <Text as="p">Xé vé để mở nghĩa, tự kiểm tra và ôn lại từ theo lịch. Học qua những bối cảnh quen thuộc như email, chuyến đi và đơn hàng.</Text>
-          <ActionLink className="button paper-button-lime" href="/demo">Học thử {demoWords.length} từ <ArrowRight aria-hidden="true" /></ActionLink>
+          <ActionLink className="button paper-button-lime" href={appRoutes.demo}>Học thử {demoWords.length} từ <ArrowRight aria-hidden="true" /></ActionLink>
           <Text className="guest-demo-note">Không cần tài khoản</Text>
         </Layout>
         <DeskPapers
@@ -44,7 +45,7 @@ function GuestHero({ configured }: { configured: boolean }) {
 
 export function GuestHome({ configured }: { configured: boolean }) {
   return (
-    <PageMain layout="container" className="guest-desk" navigationKey="/">
+    <PageMain layout="container" className="guest-desk" navigationKey={appRoutes.home}>
       <GuestHero configured={configured} />
       <TopicPreviewSection topics={sampleTopics} />
     </PageMain>

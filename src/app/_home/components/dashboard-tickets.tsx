@@ -1,3 +1,5 @@
+import { appRoutes, locales } from "@/lib/app-config";
+import { topicHref } from "@/lib/vocabulary-path";
 import { ArrowRight } from "lucide-react";
 import { AppLink } from "@/components/app-link";
 import { ContentSection } from "@/components/content-section";
@@ -17,10 +19,10 @@ function StudyTicket({ ticket, index }: { ticket: TopicTicket; index: number }) 
 
   return (
     <MotionListItem className={styles.ticketItem} index={index}>
-      <PaperLink className={[styles.ticket, styles[detail]].filter(Boolean).join(" ")} tone={tone} href={`/learn/${ticket.id}`}>
+      <PaperLink className={[styles.ticket, styles[detail]].filter(Boolean).join(" ")} tone={tone} href={topicHref(ticket.id)}>
         <Layout className={styles.ticketBody}>
           <Heading as="h3" className={styles.topic}>{ticket.name}</Heading>
-          <Text as="strong" className={styles.term} lang="en">{ticket.term}</Text>
+          <Text as="strong" className={styles.term} lang={locales.english}>{ticket.term}</Text>
           <Text as="p" className={styles.meaning}>{ticket.meaning}</Text>
         </Layout>
         <Layout className={styles.stub}>
@@ -37,7 +39,7 @@ export function DashboardTickets({ tickets }: { tickets: TopicTicket[] }) {
     <ContentSection
       id="desk-topics-title"
       title="Mở ngăn học tiếp"
-      action={<AppLink className="text-link" href="/library">Xem cả bộ từ <ArrowRight size={16} aria-hidden="true" /></AppLink>}
+      action={<AppLink className="text-link" href={appRoutes.library}>Xem cả bộ từ <ArrowRight size={16} aria-hidden="true" /></AppLink>}
     >
       <List className={styles.tickets} role="list">
         {tickets.map((ticket, index) => <StudyTicket key={ticket.id} ticket={ticket} index={index} />)}

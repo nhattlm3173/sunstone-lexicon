@@ -1,3 +1,4 @@
+import { appRoutes } from "@/lib/app-config";
 import { Layout } from "@/components/ui/layout";
 import { Text } from "@/components/ui/typography";
 import { ArrowLeft } from "lucide-react";
@@ -13,7 +14,7 @@ export function NotFoundView() {
         <Layout>
           <PaperHeading as="h1" id="not-found-title">Trang này nghỉ phép rồi</PaperHeading>
           <Text as="p">Địa chỉ không tồn tại hoặc đã đổi chỗ.</Text>
-          <ActionLink variant="outline" href="/"><ArrowLeft aria-hidden="true" /> Về trang chủ</ActionLink>
+          <ActionLink variant="outline" href={appRoutes.home}><ArrowLeft aria-hidden="true" /> Về trang chủ</ActionLink>
         </Layout>
         <PaperStapler />
       </PaperHero>

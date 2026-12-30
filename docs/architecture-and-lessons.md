@@ -8,6 +8,8 @@ Use `SignedInPage` for screens with the shared workspace header and `PageMain` f
 
 Standard controls come from shadcn/ui, installed through its CLI into `src/components/ui/`. Feature markup also uses the local `Heading`, `Text`, `Layout`, `List`, and `ListItem` primitives from that directory. Their `as` props preserve the native element and accept its accessibility attributes. The design remains source-owned. Custom controls such as the password input and data table are separate. Do not copy a shadcn core file from either reference admin project. The custom RHF `Form`, `FormField`, `FormItem`, `FormControl`, and related primitives were adapted from BonVoye's `src/components/ui/form.tsx`. See the login form and `use-login-form` for usage.
 
+Define form validation in feature Zod schemas and pass them to React Hook Form through `zodResolver`, as in the login form. Validate study mutations with their Zod schema in the Server Action before using the parsed values.
+
 The flashcard uses `Button` with the ticket styles. Paper surfaces use `Card` where a standard container fits, paper labels use `Badge`, and linked rows use `Item` with `AppLink`. Semantic panels keep their `section` or `aside` element. Search and password inputs use `InputGroup` for their icons and controls.
 
 On narrow screens, the exit and demo mode controls sit immediately above the centered study content in `SessionTopbar`. Topic and word-detail views put `BackLink` inside their paper headers. The word-detail header uses the topic link as its label and returns to `/learn/<topic-id>`. Keeping these controls in the shared components gives related screens the same target size and placement.
@@ -22,7 +24,7 @@ After authentication, the overview and library use the same SWR key. The library
 
 Let SWR refresh mounted data on entry, focus and reconnect. Refresh the study keys after saving a round or marking a difficult word. Sign-out must also discard in-flight responses and deduplication markers. Focused rounds still choose their words on the server and keep that selection for the entire round.
 
-The server keeps a single snapshot of published vocabulary per process. Signed-in users share the same published rows under the current database policies. If access becomes user-specific, partition or remove this cache first. Reads after five minutes schedule a background refresh. At ten minutes a read must wait for fresh data. A cold process still makes a full, paginated read. Progress, review reasons and confusion pairs stay out of this shared cache.
+The Worker reads vocabulary directly from D1. Overview and search use narrow projections, topic and word pages filter by their IDs, and review reads the learner's studied and difficult words. Focused quizzes query the related senses and a bounded sample of distractors. Use the user ID from the server-side Better Auth session in every learner query.
 
 React Compiler is enabled in `next.config.ts`. Localize state to the feature that owns it and keep components' render paths pure. Avoid adding `memo` and `useMemo` everywhere without profiling: they add dependencies and can obscure stale data bugs. Page components need not become client components just to use a shared interactive child.
 
@@ -56,13 +58,13 @@ A short pull or canceled gesture restores the cover and perforation. Clicking or
 
 ## Study answers and persistence
 
-Earlier, each quiz answer awaited a Server Action before showing feedback. That made every question feel slow. The session hook now computes feedback from the server-provided vocabulary immediately and buffers answers. At the end of a quiz round it calls `submitAnswersAction` once from the browser. The action authenticates the user and validates the whole payload. For new learning and scheduled review, the server calls the idempotent `submit_review` database function per word. Extra practice and difficult-word sessions can record difficult words and confused pairs while leaving the spaced-repetition schedule intact. Flashcard-only rounds skip quiz submission.
+The session hook computes feedback from the server-provided vocabulary and buffers answers. At the end of a quiz round it calls `submitAnswersAction` once from the browser. The action authenticates the user and validates the payload. For new learning and scheduled review, a D1 batch inserts attempts and the `apply_review_attempt` trigger updates progress. Extra practice and difficult-word sessions can record difficult words and confused pairs while leaving the spaced-repetition schedule intact. Flashcard-only rounds skip quiz submission.
 
-This is **one browser-to-server action**, not one atomic database transaction. Some words may persist before another fails. Each answer keeps its UUID attempt ID for retry, so repeating a partially saved batch does not double-count saved review attempts. The results screen blocks its continue buttons until the batch succeeds and offers retry on failure. Leaving before completion discards that round's unsaved answers; this tradeoff is explained in the session UI and README. If that becomes unacceptable, add a deliberate partial-save flow rather than silently returning to per-answer blocking requests.
+The D1 write batch runs in one transaction. Each answer keeps its UUID attempt ID for retry, and the progress trigger runs only on an inserted attempt. The results screen offers retry until the batch succeeds. Leaving before completion discards that round's unsaved answers.
 
 ## Media and loading
 
-The site icon was generated for this project and converted to `public/brand-icon.webp`. Next's special `icon` file convention does not accept WebP, so `src/app/layout.tsx` references the asset through metadata.
+The Sunstone Lexicon icon is stored at `public/sunstone-lexicon-icon.webp`. Next's special `icon` file convention does not accept WebP, so `src/app/layout.tsx` references the asset through metadata.
 
 `StudyLoadingContent` renders a compact page-turn animation with the bundled Motion runtime. Loading starts without waiting for a separate animation download. It gives reduced-motion users a static illustration and the same status text.
 
@@ -73,6 +75,8 @@ Keep the dashboard page and `loading.tsx` together in `src/app/(home)` so the da
 Keep headings, navigation and independent controls outside SWR loading branches. Pass a layout-matched skeleton to `WorkspaceDataStatus` for each missing region. It announces one status for screen readers and offers a local retry when loading fails. Reserve the animated book for navigation. Keep existing content visible during background updates. Topic headers can read the cached overview without requesting it, and word pages use the vocabulary already resolved by the server while progress loads.
 
 ## Working on this Next.js version
+
+Keep shared app settings in `src/lib/app-config.ts`. Server-side environment variables and Cloudflare bindings are read through `src/lib/server-env.ts`. Next.js route segment declarations use literal values so the compiler can analyze them statically.
 
 Read the relevant installed guide in `node_modules/next/dist/docs/` before changing Next code. This app uses Server Components for page data, Client Components for interaction, and Server Actions for authenticated mutations. Server Actions are dispatched sequentially per client in this Next release; `Promise.all` in the browser does not parallelize them. The batch action performs independent database work on the server instead. Validate and authorize every Server Action independently of page gating.
 

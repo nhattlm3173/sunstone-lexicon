@@ -1,5 +1,7 @@
+import { locales } from "@/lib/app-config";
 import type { Progress, Vocabulary } from "@/lib/types";
 import { dayDuration, vietnamDateKey } from "@/lib/vietnam-date";
+import { topicHref } from "@/lib/vocabulary-path";
 
 function decodeTopicParam(value: string) {
   try { return decodeURIComponent(value); } catch { return value; }
@@ -16,7 +18,7 @@ export function getTopicModel(words: Vocabulary[], progress: Progress[], topicPa
   const topicWords = words.filter((word) => word.topic_id === topic.topic_id);
   const learned = new Set(progress.map((item) => item.word_id));
   const studiedWords = topicWords.filter((word) => learned.has(word.id));
-  return { topic, topicHref: `/learn/${topic.topic_id}`, topicWords, learned, studiedWords };
+  return { topic, topicHref: topicHref(topic.topic_id), topicWords, learned, studiedWords };
 }
 
 function getWordStatus(progress: Progress | undefined, now: Date, today: number) {
@@ -35,5 +37,5 @@ export function getTopicWordList(words: Vocabulary[], progress: Progress[], now 
   return words.map(({ id, headword_id, term, part_of_speech, meaning_vi }) => ({
     id, headword_id, term, part_of_speech, meaning_vi, studied: progressById.has(id), status: getWordStatus(progressById.get(id), now, today),
   }))
-    .sort((a, b) => a.term.localeCompare(b.term, "en"));
+    .sort((a, b) => a.term.localeCompare(b.term, locales.english));
 }

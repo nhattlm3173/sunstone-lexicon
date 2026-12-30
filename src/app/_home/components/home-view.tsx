@@ -1,5 +1,6 @@
 "use client";
 
+import { appRoutes, httpStatus } from "@/lib/app-config";
 import { useWorkspaceData, type Viewer } from "@/components/workspace-data/use-workspace-data";
 import { WorkspaceDataStatus } from "@/components/workspace-data/workspace-data-view";
 import { Heading } from "@/components/ui/typography";
@@ -15,10 +16,10 @@ import { DashboardTickets } from "./dashboard-tickets";
 
 export function HomeView({ userId, email }: Partial<Viewer>) {
   const { data, error, mutate } = useWorkspaceData(userId ?? "", "overview");
-  const stats = error?.status === 401 ? undefined : data;
+  const stats = error?.status === httpStatus.unauthorized ? undefined : data;
 
   return (
-    <SignedInPage email={email} current="home" navigationKey="/" layout="container" className="home-main dashboard-desk">
+    <SignedInPage email={email} current="home" navigationKey={appRoutes.home} layout="container" className="home-main dashboard-desk">
       <Heading as="h1" variant="kicker">Tổng quan</Heading>
       {stats ? <Dashboard {...stats} /> : (
         <WorkspaceDataStatus error={error} retry={() => void mutate()} label="Đang tải tiến độ học…" fallback={<DashboardSkeleton />} />
@@ -31,7 +32,7 @@ export function HomeView({ userId, email }: Partial<Viewer>) {
 function Dashboard({ tickets, ...stats }: ReturnType<typeof getHomeStats>) {
   if (stats.wordCount === 0) {
     return (
-      <EmptyState title="Chưa có từ vựng để học" action={<ActionLink href="/demo">Xem thử bài học <ArrowRight aria-hidden="true" /></ActionLink>}>
+      <EmptyState title="Chưa có từ vựng để học" action={<ActionLink href={appRoutes.demo}>Xem thử bài học <ArrowRight aria-hidden="true" /></ActionLink>}>
         Bạn có thể luyện với từ mẫu trong khi chờ bộ từ.
       </EmptyState>
     );

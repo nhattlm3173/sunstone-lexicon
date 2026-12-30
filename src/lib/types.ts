@@ -1,3 +1,7 @@
+import type { ReviewWordReason } from "@/lib/study-schema";
+
+export type { ReviewWordReason, StudyAnswer } from "@/lib/study-schema";
+
 export type Level = "basic" | "intermediate" | "advanced" | "unrated";
 
 export type Vocabulary = {
@@ -31,18 +35,10 @@ export type Progress = {
   last_reviewed_at: string | null;
 };
 
-export type ReviewWordReason = "manual" | "incorrect";
-
 export type ReviewWord = {
   word_id: string;
   reason: ReviewWordReason;
   added_at: string;
-};
-
-export type StudyAnswer = {
-  wordId: string;
-  selectedMeaning: string;
-  attemptId: string;
 };
 
 export const levelLabel: Record<Level, string> = {

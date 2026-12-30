@@ -1,3 +1,4 @@
+import { locales } from "@/lib/app-config";
 import { getHeadwordKey } from "@/components/study-session/lib/quiz-question";
 import type { Vocabulary } from "@/lib/types";
 
@@ -23,5 +24,5 @@ export function searchLibrary(index: ReturnType<typeof indexLibraryWords>, searc
     if (matches.has(headword) || (!term.includes(search) && !meaning.includes(search))) continue;
     matches.set(headword, word);
   }
-  return [...matches.values()].sort((a, b) => a.term.localeCompare(b.term, "en"));
+  return [...matches.values()].sort((a, b) => a.term.localeCompare(b.term, locales.english));
 }

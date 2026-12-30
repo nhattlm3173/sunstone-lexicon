@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sunstone-lexicon-preview",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "BETTER_AUTH_URL": "https://sunstone-lexicon-preview.toeic-learning.workers.dev",
+    "BETTER_AUTH_PREVIEW": "true"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sunstone-lexicon-preview",
+      "database_id": "6ed9d4de-c37e-4259-a859-2eec4d14567c",
+      "migrations_dir": "d1/migrations"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { appRoutes } from "@/lib/app-config";
 import { PaperHero, PaperPanel } from "@/components/paper";
 import { SignedInPage } from "@/components/signed-in-page";
 import { Layout } from "@/components/ui/layout";
@@ -8,7 +9,7 @@ import styles from "./word-profile.module.css";
 
 export function WordProfileSkeleton() {
   return (
-    <SignedInPage current="library" className={styles.main} navigationKey="/words">
+    <SignedInPage current="library" className={styles.main} navigationKey={appRoutes.words}>
       <WorkspaceSkeleton label="Đang mở thông tin từ vựng…">
         <PaperHero labelledBy="word-title" tone="mint" className={styles.receipt}>
           <Layout className={styles.receiptHeader}>

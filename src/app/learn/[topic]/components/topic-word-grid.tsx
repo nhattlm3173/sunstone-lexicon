@@ -1,5 +1,6 @@
 "use client";
 
+import { locales } from "@/lib/app-config";
 import { ArrowUpRight } from "lucide-react";
 import { useId } from "react";
 import { ContentSection } from "@/components/content-section";
@@ -41,9 +42,9 @@ export function TopicWordGridSkeleton() {
 function WordTile({ word }: { word: TopicWord }) {
   return (
     <PaperLink href={wordProfileHref(word)} className={styles.wordCard}>
-      <Text as="strong" className={styles.term} lang="en">{word.term}</Text>
+      <Text as="strong" className={styles.term} lang={locales.english}>{word.term}</Text>
       <ArrowUpRight className={styles.arrow} aria-hidden="true" size={16} />
-      <Text as="small" className={styles.partOfSpeech} lang="en">{word.part_of_speech}</Text>
+      <Text as="small" className={styles.partOfSpeech} lang={locales.english}>{word.part_of_speech}</Text>
       <Text as="p" className={styles.meaning}>{word.meaning_vi}</Text>
       <PaperTag className={styles[word.status.tone]}>{word.status.label}</PaperTag>
     </PaperLink>

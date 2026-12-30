@@ -1,3 +1,4 @@
+import { locales } from "@/lib/app-config";
 import { ArrowRight } from "lucide-react";
 import { AppLink } from "@/components/app-link";
 import { PaperPanel, PaperTag } from "@/components/paper";
@@ -23,8 +24,8 @@ export function VocabularyList({ words }: { words: VocabularyListItem[] }) {
             <Item asChild className={styles.row}>
               <AppLink href={wordProfileHref(word)}>
                 <ItemContent className={styles.word}>
-                  <Text as="strong" lang="en">{word.term}</Text>
-                  {word.part_of_speech && <Text lang="en">{word.part_of_speech}</Text>}
+                  <Text as="strong" lang={locales.english}>{word.term}</Text>
+                  {word.part_of_speech && <Text lang={locales.english}>{word.part_of_speech}</Text>}
                   <ItemDescription className="line-clamp-none">{word.meaning_vi}</ItemDescription>
                 </ItemContent>
                 <PaperTag className={word.highlightTag ? styles.highlightedTag : undefined}>{word.tag}</PaperTag>

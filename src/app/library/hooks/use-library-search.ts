@@ -2,11 +2,12 @@
 
 import { useRef, useState } from "react";
 import { useWorkspaceData } from "@/components/workspace-data/use-workspace-data";
+import { workspaceConfig } from "@/lib/app-config";
 import { indexLibraryWords, normalizeSearch, searchLibrary } from "../lib/library-search";
 
 export function useLibrarySearch(userId: string) {
   const [query, setQuery] = useState("");
-  const [visibleCount, setVisibleCount] = useState(30);
+  const [visibleCount, setVisibleCount] = useState<number>(workspaceConfig.librarySearchPageSize);
   const inputRef = useRef<HTMLInputElement>(null);
   const search = normalizeSearch(query);
   const isSearching = Boolean(search);
@@ -17,7 +18,7 @@ export function useLibrarySearch(userId: string) {
 
   function changeQuery(value: string) {
     setQuery(value);
-    setVisibleCount(30);
+    setVisibleCount(workspaceConfig.librarySearchPageSize);
   }
 
   function clearQuery() {
@@ -28,6 +29,7 @@ export function useLibrarySearch(userId: string) {
   return {
     query, changeQuery, clearQuery, inputRef, isSearching,
     loading: isSearching && !data && !failed, failed, retry: () => void mutate(),
-    results: results.slice(0, visibleCount), total: results.length, showMore: () => setVisibleCount((count) => count + 30),
+    results: results.slice(0, visibleCount), total: results.length,
+    showMore: () => setVisibleCount((count) => count + workspaceConfig.librarySearchPageSize),
   };
 }

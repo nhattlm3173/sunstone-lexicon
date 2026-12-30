@@ -1,3 +1,4 @@
+import { locales } from "@/lib/app-config";
 import { Scissors } from "lucide-react";
 import { div as MotionLayout } from "motion/react-m";
 import { useId } from "react";
@@ -26,12 +27,12 @@ function TicketMeaning({ word, meaningVisible, focusAfterChange }: Omit<Props, "
       <Heading as="h3" className={styles.definition} tabIndex={-1} ref={meaningVisible ? focusAfterChange : undefined}>{word.meaning_vi}</Heading>
       {(word.example_en || word.example_vi) && (
         <Text as="p" className={styles.example}>
-          {word.example_en && <Text lang="en">{word.example_en}</Text>}
+          {word.example_en && <Text lang={locales.english}>{word.example_en}</Text>}
           {word.example_vi && <Text as="small" className={styles.translation}>{word.example_vi}</Text>}
         </Text>
       )}
       {word.collocation && (
-        <Text as="p" className={styles.collocation}>Cụm từ: <Text as="strong" lang="en">{word.collocation}</Text></Text>
+        <Text as="p" className={styles.collocation}>Cụm từ: <Text as="strong" lang={locales.english}>{word.collocation}</Text></Text>
       )}
     </Layout>
   );
@@ -46,10 +47,10 @@ export function FlashTicket({ word, meaningVisible, onTear, focusAfterChange }: 
       <Layout className={styles.upper}>
         <Layout className={styles.metadata}>
           {word.level !== "unrated" && <Badge variant="secondary">{levelLabel[word.level]}</Badge>}
-          <Badge variant="outline" lang="en">{word.part_of_speech}</Badge>
+          <Badge variant="outline" lang={locales.english}>{word.part_of_speech}</Badge>
         </Layout>
         <Layout className={styles.prompt}>
-          <Heading className={styles.term} lang="en">{word.term}</Heading>
+          <Heading className={styles.term} lang={locales.english}>{word.term}</Heading>
           {word.ipa && <Text as="p" className={styles.ipa}>{word.ipa}</Text>}
         </Layout>
       </Layout>

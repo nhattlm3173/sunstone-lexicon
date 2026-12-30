@@ -1,3 +1,4 @@
+import { locales } from "@/lib/app-config";
 import { dueWordIds } from "@/lib/data";
 import type { Progress, ReviewWord, ReviewWordReason, Vocabulary } from "@/lib/types";
 
@@ -12,6 +13,6 @@ export function getReviewModel(words: Vocabulary[], progress: Progress[], review
     reasons.add(row.reason);
     reasonsByWord.set(row.word_id, reasons);
   }
-  const queuedWords = words.filter((word) => reasonsByWord.has(word.id)).sort((a, b) => a.term.localeCompare(b.term, "en"));
+  const queuedWords = words.filter((word) => reasonsByWord.has(word.id)).sort((a, b) => a.term.localeCompare(b.term, locales.english));
   return { lastReviewed, learnedWords, dueWords, reasonsByWord, queuedWords };
 }

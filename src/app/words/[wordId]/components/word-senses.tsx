@@ -1,3 +1,4 @@
+import { locales } from "@/lib/app-config";
 import { ArrowRight } from "lucide-react";
 import { ActionLink } from "@/components/action-link";
 import { AppLink } from "@/components/app-link";
@@ -39,7 +40,7 @@ export function WordSenses({ active, senses }: { active: Vocabulary; senses: rea
                   <AppLink href={wordProfileHref(sense)} aria-current={sense.id === active.id ? "page" : undefined}>
                     <ItemContent>
                       <Text as="strong">{sense.meaning_vi}</Text>
-                      {sense.example_en && <ItemDescription lang="en">{sense.example_en}</ItemDescription>}
+                      {sense.example_en && <ItemDescription lang={locales.english}>{sense.example_en}</ItemDescription>}
                     </ItemContent>
                     <ArrowRight size={16} aria-hidden="true" />
                   </AppLink>

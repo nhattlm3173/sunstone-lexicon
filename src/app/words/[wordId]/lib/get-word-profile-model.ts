@@ -1,11 +1,12 @@
+import { locales } from "@/lib/app-config";
 import { getHeadwordKey } from "@/components/study-session/lib/quiz-question";
 import { dueWordIds } from "@/lib/data";
 import type { Progress, ReviewWord, Vocabulary } from "@/lib/types";
 
-const vietnamDateTime = new Intl.DateTimeFormat("vi-VN", {
+const vietnamDateTime = new Intl.DateTimeFormat(locales.vietnameseFormat, {
   dateStyle: "medium",
   timeStyle: "short",
-  timeZone: "Asia/Ho_Chi_Minh",
+  timeZone: locales.learnerTimeZone,
 });
 
 function getSourceLink(value: string | null) {

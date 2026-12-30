@@ -4,12 +4,11 @@ import { PaperHeading, PaperPanel } from "@/components/paper";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Text } from "@/components/ui/typography";
+import { studyConfig, type PracticeRoundCount } from "@/lib/app-config";
 import styles from "./practice-view.module.css";
 
-const roundCounts = [{ id: "practice-five", value: 5 }, { id: "practice-ten", value: 10 }];
-
 export function PracticeRoundOptions({ count, actualCount, startHref, onSelect }: {
-  count: 5 | 10;
+  count: PracticeRoundCount;
   actualCount: number;
   startHref: string;
   onSelect: (value: string) => void;
@@ -27,11 +26,14 @@ export function PracticeRoundOptions({ count, actualCount, startHref, onSelect }
         className={styles.counts} value={String(count)} onValueChange={onSelect}
         aria-labelledby="practice-count-title" orientation="horizontal"
       >
-        {roundCounts.map(({ id, value }) => (
-          <Label key={id} htmlFor={id} className={styles.count}>
-            <RadioGroupItem id={id} value={String(value)} /> {value} câu
-          </Label>
-        ))}
+        {studyConfig.practiceRoundCounts.map((value) => {
+          const id = `practice-count-${value}`;
+          return (
+            <Label key={id} htmlFor={id} className={styles.count}>
+              <RadioGroupItem id={id} value={String(value)} /> {value} câu
+            </Label>
+          );
+        })}
       </RadioGroup>
       <Text as="p" aria-live="polite">{summary}</Text>
       {actualCount > 0 && (

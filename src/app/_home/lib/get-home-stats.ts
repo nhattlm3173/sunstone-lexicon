@@ -1,10 +1,11 @@
-import { dueWordIds, getTopicSummaries } from "@/lib/data";
-import type { Progress, Vocabulary } from "@/lib/types";
+import { locales } from "@/lib/app-config";
+import { dueWordIds, getTopicSummaries, type VocabularyPreview } from "@/lib/data";
+import type { Progress } from "@/lib/types";
 
-function getTopicTickets(words: Vocabulary[], progress: Progress[], due: ReadonlySet<string>) {
+function getTopicTickets(words: VocabularyPreview[], progress: Progress[], due: ReadonlySet<string>) {
   const topics = getTopicSummaries(words, progress);
   const progressById = new Map(progress.map((item) => [item.word_id, item]));
-  const previews = new Map<string, { word: Vocabulary; priority: number; lastReviewed: number }>();
+  const previews = new Map<string, { word: VocabularyPreview; priority: number; lastReviewed: number }>();
 
   for (const word of words) {
     const reviewedAt = progressById.get(word.id)?.last_reviewed_at;
@@ -20,10 +21,10 @@ function getTopicTickets(words: Vocabulary[], progress: Progress[], due: Readonl
     const preview = previews.get(topic.id);
     if (!preview) return [];
     return [{ ...topic, term: preview.word.term, meaning: preview.word.meaning_vi, priority: preview.priority, lastReviewed: preview.lastReviewed }];
-  }).sort((a, b) => b.priority - a.priority || b.lastReviewed - a.lastReviewed || a.name.localeCompare(b.name, "vi"));
+  }).sort((a, b) => b.priority - a.priority || b.lastReviewed - a.lastReviewed || a.name.localeCompare(b.name, locales.vietnamese));
 }
 
-export function getHomeStats(words: Vocabulary[], progress: Progress[]) {
+export function getHomeStats(words: VocabularyPreview[], progress: Progress[]) {
   const publishedIds = new Set(words.map((word) => word.id));
   const publishedProgress = progress.filter((item) => publishedIds.has(item.word_id));
   const learnedCount = new Set(publishedProgress.map((item) => item.word_id)).size;

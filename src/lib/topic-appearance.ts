@@ -1,3 +1,4 @@
+import { locales } from "@/lib/app-config";
 const topicStyles = {
   "văn phòng và lịch họp": { tone: "lime", detail: "fold" },
   "tuyển dụng và nhân sự": { tone: "blue", detail: "tabs" },
@@ -9,7 +10,7 @@ const topicStyles = {
 const fallbackTones = ["lilac", "mint", "blue", "lime"] as const;
 
 export function getTopicAppearance(name: string) {
-  const key = name.trim().toLocaleLowerCase("vi").replace(/\s*&\s*/g, " và ");
+  const key = name.trim().toLocaleLowerCase(locales.vietnamese).replace(/\s*&\s*/g, " và ");
   if (Object.hasOwn(topicStyles, key)) return topicStyles[key as keyof typeof topicStyles];
 
   const colorIndex = Array.from(key).reduce((value, letter) => (value * 31 + letter.charCodeAt(0)) % fallbackTones.length, 0);

@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { appRoutes, parsePracticeRoundCount, type PracticeRoundCount } from "@/lib/app-config";
 import type { PracticeScope } from "../lib/get-practice-model";
 
-export function usePracticeSetup(scopes: PracticeScope[], initialScope: string, initialCount: 5 | 10) {
+export function usePracticeSetup(scopes: PracticeScope[], initialScope: string, initialCount: PracticeRoundCount) {
   const [scope, setScope] = useState(initialScope);
   const [count, setCount] = useState(initialCount);
   const available = scopes.find(({ id }) => id === scope)?.count ?? 0;
@@ -15,8 +16,9 @@ export function usePracticeSetup(scopes: PracticeScope[], initialScope: string, 
   }
 
   function selectCount(value: string) {
-    if (value === "5" || value === "10") setCount(value === "5" ? 5 : 10);
+    const nextCount = parsePracticeRoundCount(value);
+    if (nextCount !== undefined) setCount(nextCount);
   }
 
-  return { scope, count, actualCount, selectScope, selectCount, startHref: `/practice?${query}` };
+  return { scope, count, actualCount, selectScope, selectCount, startHref: `${appRoutes.practice}?${query}` };
 }

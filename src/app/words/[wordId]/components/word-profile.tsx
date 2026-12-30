@@ -1,5 +1,6 @@
 "use client";
 
+import { httpStatus } from "@/lib/app-config";
 import { NotFoundView } from "@/app/_not-found/components/not-found-view";
 import { useWorkspaceData, type Viewer } from "@/components/workspace-data/use-workspace-data";
 import { WorkspaceDataStatus } from "@/components/workspace-data/workspace-data-view";
@@ -15,8 +16,8 @@ import styles from "./word-profile.module.css";
 
 export function CachedWord({ userId, email, initial }: Viewer & { initial: ReturnType<typeof getWordDetails> }) {
   const { data, error, mutate } = useWorkspaceData(userId, "word", initial.word.id);
-  if (error?.status === 404) return <NotFoundView />;
-  if (error?.status === 401) return null;
+  if (error?.status === httpStatus.notFound) return <NotFoundView />;
+  if (error?.status === httpStatus.unauthorized) return null;
   const { word, senses, sourceLink } = data ?? initial;
 
   return (

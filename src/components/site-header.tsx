@@ -4,14 +4,15 @@ import { AppLink as Link } from "@/components/app-link";
 import { PaperStapler } from "@/components/paper-stapler";
 import { SignOutForm } from "@/components/sign-out-form";
 import type { SiteSection } from "@/components/workspace-navigation";
+import { appRoutes, siteConfig } from "@/lib/app-config";
 import { BookOpen, LayoutGrid, RotateCcw, Zap } from "lucide-react";
 import styles from "./workspace-shell.module.css";
 
 const sections = [
-  { key: "home", href: "/", label: "Tổng quan", Icon: LayoutGrid },
-  { key: "library", href: "/library", label: "Bộ từ", Icon: BookOpen },
-  { key: "practice", href: "/practice", label: "Luyện", Icon: Zap },
-  { key: "review", href: "/review", label: "Ôn tập", Icon: RotateCcw },
+  { key: "home", href: appRoutes.home, label: "Tổng quan", Icon: LayoutGrid },
+  { key: "library", href: appRoutes.library, label: "Bộ từ", Icon: BookOpen },
+  { key: "practice", href: appRoutes.practice, label: "Luyện", Icon: Zap },
+  { key: "review", href: appRoutes.review, label: "Ôn tập", Icon: RotateCcw },
 ] as const;
 
 function SiteTabs({ current, mobile }: { current?: SiteSection; mobile?: boolean }) {
@@ -33,7 +34,7 @@ export function SiteHeader({ email, current }: { email?: string; current?: SiteS
       <Layout className={`header-inner ${styles.headerInner}`}>
         <Layout className={styles.brand}>
           <PaperStapler />
-          <Text>Từ vựng TOEIC</Text>
+          <Text>{siteConfig.title}</Text>
         </Layout>
         <SiteTabs current={current} />
         <Layout className={styles.account}>

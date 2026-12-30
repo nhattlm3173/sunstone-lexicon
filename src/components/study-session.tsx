@@ -1,5 +1,6 @@
 "use client";
 
+import { appRoutes } from "@/lib/app-config";
 import { Layout } from "@/components/ui/layout";
 import { Text } from "@/components/ui/typography";
 import { FlashTicket } from "./study-session/components/flash-ticket";
@@ -24,9 +25,9 @@ export function StudySession(props: Props) {
     : !savesProgress && !cardsOnly && <Text as="p" className="demo-note">Luyện thêm · Không đổi lịch ôn</Text>;
 
   if (!word || !question) {
-    const exitHref = returnHref ?? (initialMode === "review" ? "/library" : "/");
+    const exitHref = returnHref ?? (initialMode === "review" ? appRoutes.library : appRoutes.home);
     const exitLabel = returnLabel ?? (returnHref
-      ? (returnHref === "/review" ? "Về mục Ôn tập" : "Về chủ đề")
+      ? (returnHref === appRoutes.review ? "Về mục Ôn tập" : "Về chủ đề")
       : (initialMode === "review" ? "Học từ mới" : "Về tổng quan"));
     const exit = !demo && (returnHref || initialMode !== "practice")
       ? { href: exitHref, label: exitLabel }

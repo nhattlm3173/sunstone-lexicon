@@ -1,10 +1,7 @@
 import "server-only";
 
-import type { createClient } from "@/lib/supabase/server";
-import type { StudyAnswer } from "@/lib/types";
-
-type Supabase = Awaited<ReturnType<typeof createClient>>;
-const missingRpcCode = "PGRST202";
+import type { D1Database } from "@cloudflare/workers-types";
+import { studyConfig } from "@/lib/app-config";
 
 export type VocabularyConfusion = {
   first_word_id: string;
@@ -13,23 +10,24 @@ export type VocabularyConfusion = {
   last_confused_at: string;
 };
 
-export async function recordVocabularyConfusions(supabase: Supabase, answers: StudyAnswer[]) {
-  if (!answers.length) return;
-
-  const { error } = await supabase.rpc("record_vocabulary_confusions", { p_answers: answers });
-  if (error && error.code !== missingRpcCode) {
-    throw new Error("Chưa lưu được các cặp từ dễ nhầm. Hãy thử lại.");
-  }
-}
-
-export async function getVocabularyConfusions(
-  supabase: Supabase,
-): Promise<{ pairs: VocabularyConfusion[]; available: boolean }> {
-  const { data, error } = await supabase.rpc("list_vocabulary_confusions");
-  if (error) {
-    if (error.code !== missingRpcCode) console.error("Không tải được các cặp từ dễ nhầm.", error.code);
+export async function getVocabularyConfusions(db: D1Database, userId: string) {
+  try {
+    const { results } = await db.prepare(`
+      SELECT min(a.prompt_word_id, a.chosen_word_id) AS first_word_id,
+             max(a.prompt_word_id, a.chosen_word_id) AS second_word_id,
+             count(*) AS times_chosen, max(a.confused_at) AS last_confused_at
+      FROM vocabulary_confusion_attempts a
+      JOIN vocabulary prompt ON prompt.id = a.prompt_word_id AND prompt.is_published = 1
+      JOIN vocabulary chosen ON chosen.id = a.chosen_word_id AND chosen.is_published = 1
+      WHERE a.user_id = ?
+      GROUP BY first_word_id, second_word_id
+      HAVING count(*) >= ?
+      ORDER BY times_chosen DESC, last_confused_at DESC, first_word_id, second_word_id
+      LIMIT ?
+    `).bind(userId, studyConfig.minConfusionCount, studyConfig.confusionQueryLimit).all<VocabularyConfusion>();
+    return { pairs: results, available: true };
+  } catch (error) {
+    console.error("Không tải được các cặp từ dễ nhầm.", error);
     return { pairs: [], available: false };
   }
-
-  return { pairs: (data ?? []) as VocabularyConfusion[], available: true };
 }

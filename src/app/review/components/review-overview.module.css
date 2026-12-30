@@ -184,7 +184,7 @@
 .practiceActions { display: flex; flex-wrap: wrap; align-items: center; gap: .42rem 1rem; }
 
 @media (min-width: 720px) {
-  .days { grid-template-columns: repeat(14, minmax(0, 1fr)); gap: .45rem; }
+  .days { grid-template-columns: repeat(var(--review-calendar-days), minmax(0, 1fr)); gap: .45rem; }
   .day { padding: .38rem; }
   .stack { gap: 1.55rem; }
 }

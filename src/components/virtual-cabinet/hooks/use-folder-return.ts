@@ -1,3 +1,4 @@
+import { appRoutes } from "@/lib/app-config";
 import type { VirtualItem } from "@tanstack/react-virtual";
 import { useEffect, useLayoutEffect, useState, type MouseEvent } from "react";
 
@@ -15,7 +16,7 @@ let returning: FolderPosition | undefined;
 
 export function useExpireFolderReturn(pathname: string) {
   useEffect(() => {
-    if (returning && pathname !== "/library" && pathname !== returning.topicPath) returning = undefined;
+    if (returning && pathname !== appRoutes.library && pathname !== returning.topicPath) returning = undefined;
   }, [pathname]);
 }
 
@@ -34,7 +35,7 @@ export function useFolderReturn(account: string | undefined, viewport: HTMLDivEl
   function remember(event: MouseEvent<HTMLDivElement>, loadedCount: number, takeSnapshot: () => VirtualItem<string>[]) {
     if (!account || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>("a[href]");
-    if (!link || !link.pathname.startsWith("/learn/")) return;
+    if (!link || !link.pathname.startsWith(`${appRoutes.learn}/`)) return;
     returning = {
       account,
       topicPath: link.pathname,

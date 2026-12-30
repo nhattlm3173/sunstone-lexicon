@@ -1,3 +1,5 @@
+import { locales } from "@/lib/app-config";
+import { topicHref } from "@/lib/vocabulary-path";
 import { BackLink } from "@/components/back-link";
 import { PaperHeading, PaperHero, PaperTag } from "@/components/paper";
 import { Layout } from "@/components/ui/layout";
@@ -12,12 +14,12 @@ export function WordProfileHero({ word }: { word: Vocabulary }) {
   return (
     <PaperHero labelledBy="word-title" tone="mint" className={styles.receipt}>
       <Layout as="header" className={styles.receiptHeader}>
-        <BackLink href={`/learn/${word.topic_id}`}>{word.topic}</BackLink>
+        <BackLink href={topicHref(word.topic_id)}>{word.topic}</BackLink>
         {word.level !== "unrated" && <PaperTag className={styles.receiptLevel}>{levelLabel[word.level]}</PaperTag>}
       </Layout>
-      <PaperHeading as="h1" id="word-title" lang="en" className={styles.term}>{word.term}</PaperHeading>
+      <PaperHeading as="h1" id="word-title" lang={locales.english} className={styles.term}>{word.term}</PaperHeading>
       <Text as="p" className={styles.pronunciation}>
-        <Text lang="en">{word.part_of_speech}</Text>
+        <Text lang={locales.english}>{word.part_of_speech}</Text>
         {word.ipa && <Text>{word.ipa}</Text>}
       </Text>
       {frequencies.length > 0 && <Layout className={styles.tags}>

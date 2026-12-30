@@ -1,10 +1,11 @@
 "use client";
 
+import { locales } from "@/lib/app-config";
 import { useMemo, useState, type ReactNode } from "react";
 
 type SortValue = string | number | null;
 export type DataTableColumn<T> = { id: string; label: string; cell: (row: T) => ReactNode; sortValue?: (row: T) => SortValue };
-const collator = new Intl.Collator("vi", { numeric: true, sensitivity: "base" });
+const collator = new Intl.Collator(locales.vietnamese, { numeric: true, sensitivity: "base" });
 
 export function useDataTable<T>(rows: readonly T[], columns: readonly DataTableColumn<T>[], pageSize: number) {
   const [sorting, setSorting] = useState<{ id: string; descending: boolean } | null>(null);

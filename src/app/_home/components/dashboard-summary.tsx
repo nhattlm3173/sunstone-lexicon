@@ -1,3 +1,4 @@
+import { appRoutes, reviewHref } from "@/lib/app-config";
 import { Layout } from "@/components/ui/layout";
 import { Heading, Text } from "@/components/ui/typography";
 import { ArrowRight } from "lucide-react";
@@ -17,7 +18,7 @@ function NextStudy({ dueCount, featuredWord, supportingWord }: Pick<HomeStats, "
       <Layout className="dashboard-hero-copy">
         <PaperHeading id="dashboard-next-title">{dueCount ? `${dueCount} từ đang chờ trên bàn` : "Tiếp tục học từ vựng"}</PaperHeading>
         <Text as="p">{dueCount ? "Những từ này đã đến hạn ôn." : "Chọn bộ từ để học tiếp, hoặc làm một lượt luyện nhanh."}</Text>
-        <ActionLink className="button paper-button-lime" href={dueCount ? "/review?mode=scheduled" : "/library"}>
+        <ActionLink className="button paper-button-lime" href={dueCount ? reviewHref("scheduled") : appRoutes.library}>
           {dueCount ? "Bắt đầu ôn" : "Mở bộ từ"} <ArrowRight aria-hidden="true" />
         </ActionLink>
       </Layout>

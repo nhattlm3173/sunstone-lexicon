@@ -1,13 +1,14 @@
 "use client";
 
+import { appRoutes, httpStatus, workspaceConfig } from "@/lib/app-config";
 import { useSyncExternalStore } from "react";
 import useSWR, { mutate, unload } from "swr";
 import type { WorkspaceData } from "@/app/api/workspace/readers";
 
 type View = keyof WorkspaceData;
 export type Viewer = { userId: string; email?: string };
-type Key = readonly ["workspace", string, View, string];
-const storagePrefix = "toeic:workspace:v1:";
+type Key = readonly [typeof workspaceConfig.cacheKey, string, View, string];
+const { storagePrefix } = workspaceConfig;
 const subscribe = () => () => {};
 const serverSnapshot = () => null;
 
@@ -49,7 +50,7 @@ export function refreshStudyData() {
   clearSnapshots();
   // Discard requests started before the write, but keep the previous UI until
   // the next response. Inactive views revalidate on their next mount.
-  void mutate((key) => Array.isArray(key) && key[0] === "workspace" && key[2] !== "search",
+  void mutate((key) => Array.isArray(key) && key[0] === workspaceConfig.cacheKey && key[2] !== "search",
     (previous: unknown) => previous, { revalidate: true });
 }
 
@@ -63,7 +64,7 @@ async function fetchWorkspace<T>([, userId, view, id]: Key): Promise<T> {
   const query = new URLSearchParams({ view });
   if (id) query.set("id", id);
   const response = await fetch("/api/workspace?" + query, {
-    cache: "no-store", headers: { "X-Workspace-User": userId },
+    cache: workspaceConfig.requestCacheMode, headers: { [workspaceConfig.userHeader]: userId },
   });
   if (!response.ok) throw new WorkspaceError(response.status);
   return response.json();
@@ -78,33 +79,33 @@ function useSnapshot<V extends View>(userId: string, view: V, id: string) {
 // Read the folder already shown to this learner without starting another query.
 export function useCachedOverview(userId: string) {
   const { fallbackData } = useSnapshot(userId, "overview", "");
-  const key: Key = ["workspace", userId, "overview", ""];
+  const key: Key = [workspaceConfig.cacheKey, userId, "overview", ""];
   return useSWR<WorkspaceData["overview"]>(key, null, { fallbackData }).data;
 }
 
 export function useWorkspaceData<V extends View>(userId: string, view: V, id = "", enabled = true) {
   const { slot, fallbackData } = useSnapshot(userId, view, id);
-  const key: Key | null = enabled && userId ? ["workspace", userId, view, id] : null;
+  const key: Key | null = enabled && userId ? [workspaceConfig.cacheKey, userId, view, id] : null;
   const result = useSWR<WorkspaceData[V], WorkspaceError>(key, fetchWorkspace<WorkspaceData[V]>, {
     fallbackData,
-    dedupingInterval: view === "search" ? 300_000 : 1000,
+    dedupingInterval: view === "search" ? workspaceConfig.searchDedupingIntervalMs : workspaceConfig.dedupingIntervalMs,
     revalidateOnMount: true,
-    errorRetryCount: 2,
-    shouldRetryOnError: (error) => !error.status || error.status >= 500,
+    errorRetryCount: workspaceConfig.errorRetryCount,
+    shouldRetryOnError: (error) => !error.status || error.status >= httpStatus.internalServerError,
     onSuccess(data) {
       if (!slot) return;
       try {
-        const value = JSON.stringify({ userId, id, expires: Date.now() + 30 * 60_000, data });
-        if (value.length < 500_000) sessionStorage.setItem(slot, value);
+        const value = JSON.stringify({ userId, id, expires: Date.now() + workspaceConfig.snapshotLifetimeMs, data });
+        if (value.length < workspaceConfig.snapshotMaxLength) sessionStorage.setItem(slot, value);
       } catch {
         // SWR still caches in memory if the browser denies storage.
       }
     },
     onError(error) {
-      if (error.status === 401) {
+      if (error.status === httpStatus.unauthorized) {
         clearWorkspaceData();
-        window.location.replace("/login");
-      } else if (error.status === 404 && slot) {
+        window.location.replace(appRoutes.login);
+      } else if (error.status === httpStatus.notFound && slot) {
         clearSnapshots();
       }
     },
