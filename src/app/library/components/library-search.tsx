@@ -4,17 +4,21 @@ import type { ReactNode } from "react";
 import { Search, X } from "lucide-react";
 import { ContentSection } from "@/components/content-section";
 import { EmptyState } from "@/components/empty-state";
+import { WorkspaceSkeleton } from "@/components/workspace-data/workspace-data-view";
+import { SearchResultsSkeleton } from "./library-skeletons";
 import { PaperHeading } from "@/components/paper";
+import { Button } from "@/components/ui/button";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
 import { Label } from "@/components/ui/label";
 import { Layout } from "@/components/ui/layout";
 import { Text } from "@/components/ui/typography";
 import { VocabularyList } from "@/components/vocabulary-list";
-import { useLibrarySearch, type LibrarySearchWord } from "../hooks/use-library-search";
+import { useLibrarySearch } from "../hooks/use-library-search";
 import styles from "./library-search.module.css";
 
-export function LibrarySearch({ words, children }: { words: LibrarySearchWord[]; children: ReactNode }) {
-  const { query, setQuery, clearQuery, inputRef, isSearching, results } = useLibrarySearch(words);
+export function LibrarySearch({ userId, children }: { userId?: string; children: ReactNode }) {
+  const { query, changeQuery, clearQuery, inputRef, isSearching, loading, failed, retry, results, total, showMore } = useLibrarySearch(userId ?? "");
+  const ready = isSearching && !loading && !failed;
 
   return <>
     <Layout as="section" className={styles.intro} aria-labelledby="library-title">
@@ -27,11 +31,12 @@ export function LibrarySearch({ words, children }: { words: LibrarySearchWord[];
           </InputGroupAddon>
           <InputGroupInput
             id="library-search"
+            disabled={!userId}
             className={styles.searchInput}
             type="search"
             ref={inputRef}
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => changeQuery(event.target.value)}
             inputMode="search"
             autoComplete="off"
             placeholder="Ví dụ: deadline, hạn chót"
@@ -47,12 +52,19 @@ export function LibrarySearch({ words, children }: { words: LibrarySearchWord[];
       </Layout>
     </Layout>
 
-    <Text as="p" className="sr-only" role="status">{isSearching ? `Tìm thấy ${results.length} từ` : ""}</Text>
+    <Text as="p" className="sr-only" role="status">{ready ? `Tìm thấy ${total} từ` : ""}</Text>
     {isSearching ? (
-      <ContentSection id="library-results" title="Kết quả tìm kiếm" meta={`${results.length} từ`}>
-        {results.length ? (
+      <ContentSection id="library-results" title="Kết quả tìm kiếm" meta={ready ? `${total} từ` : undefined}>
+        {loading ? (
+          <WorkspaceSkeleton label="Đang tải danh sách từ…"><SearchResultsSkeleton /></WorkspaceSkeleton>
+        ) : failed ? (
+          <EmptyState title="Chưa tải được danh sách từ" action={<Button type="button" onClick={retry}>Thử lại</Button>}>
+            <Text role="alert">Kiểm tra kết nối rồi thử lại.</Text>
+          </EmptyState>
+        ) : results.length ? (
           <VocabularyList words={results.map((word) => ({ ...word, tag: word.topic }))} />
         ) : <EmptyState title="Không tìm thấy từ phù hợp">Thử một từ hoặc cụm từ khác.</EmptyState>}
+        {total > results.length && <Button type="button" variant="outline" className="mt-4" onClick={showMore}>Xem thêm</Button>}
       </ContentSection>
     ) : children}
   </>;

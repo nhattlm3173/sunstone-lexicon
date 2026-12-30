@@ -1,0 +1,9 @@
+.placeholder { min-width: 0; }
+
+.placeholder [data-slot="skeleton"] {
+  background-color: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .placeholder [data-slot="skeleton"] { animation: none; }
+}

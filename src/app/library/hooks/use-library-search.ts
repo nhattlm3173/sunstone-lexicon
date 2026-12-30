@@ -1,27 +1,33 @@
 "use client";
 
 import { useRef, useState } from "react";
-import type { Vocabulary } from "@/lib/types";
+import { useWorkspaceData } from "@/components/workspace-data/use-workspace-data";
+import { indexLibraryWords, normalizeSearch, searchLibrary } from "../lib/library-search";
 
-export type LibrarySearchWord = Pick<Vocabulary, "id" | "term" | "meaning_vi" | "topic">;
-
-function normalizeSearch(value: string) {
-  return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replaceAll("đ", "d").trim().replace(/\s+/g, " ");
-}
-
-export function useLibrarySearch(words: LibrarySearchWord[]) {
+export function useLibrarySearch(userId: string) {
   const [query, setQuery] = useState("");
+  const [visibleCount, setVisibleCount] = useState(30);
   const inputRef = useRef<HTMLInputElement>(null);
   const search = normalizeSearch(query);
-  const results = search
-    ? words.filter(({ term, meaning_vi }) => normalizeSearch(term).includes(search) || normalizeSearch(meaning_vi).includes(search))
-      .sort((a, b) => a.term.localeCompare(b.term, "en"))
-    : [];
+  const isSearching = Boolean(search);
+  const { data, error, isValidating, mutate } = useWorkspaceData(userId, "search", undefined, isSearching);
+  const index = data ? indexLibraryWords(data) : [];
+  const results = searchLibrary(index, search);
+  const failed = isSearching && !data && Boolean(error) && !isValidating;
+
+  function changeQuery(value: string) {
+    setQuery(value);
+    setVisibleCount(30);
+  }
 
   function clearQuery() {
-    setQuery("");
+    changeQuery("");
     inputRef.current?.focus();
   }
 
-  return { query, setQuery, clearQuery, inputRef, isSearching: Boolean(search), results };
+  return {
+    query, changeQuery, clearQuery, inputRef, isSearching,
+    loading: isSearching && !data && !failed, failed, retry: () => void mutate(),
+    results: results.slice(0, visibleCount), total: results.length, showMore: () => setVisibleCount((count) => count + 30),
+  };
 }

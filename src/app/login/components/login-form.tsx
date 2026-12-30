@@ -2,6 +2,7 @@
 
 import { Layout } from "@/components/ui/layout";
 import { ArrowRight } from "lucide-react";
+import { authAction } from "@/app/actions";
 import { PasswordInput } from "@/components/password-input";
 import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
@@ -12,7 +13,7 @@ import { useLoginForm } from "../hooks/use-login-form";
 export function LoginForm() {
   const { form, isPending, chooseMode, onSubmit } = useLoginForm();
   return (
-    <Form form={form} onSubmit={onSubmit} className="auth-form">
+    <Form form={form} action={authAction} onSubmit={onSubmit} className="auth-form">
       <FieldGroup>
         <FormField control={form.control} name="email" rules={{ required: "Vui lòng nhập email.", pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: "Email chưa đúng định dạng." } }} render={({ field }) => (
           <FormItem><FormLabel>Email</FormLabel><FormControl><Input {...field} type="email" autoComplete="email" placeholder="ban@email.com" /></FormControl><FormMessage /></FormItem>

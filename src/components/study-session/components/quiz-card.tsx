@@ -7,12 +7,14 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Layout } from "@/components/ui/layout";
 import { Heading, Text } from "@/components/ui/typography";
 import type { Vocabulary } from "@/lib/types";
+import type { QuizQuestion } from "../lib/quiz-question";
+import styles from "./quiz-card.module.css";
 
 type Feedback = { correct: boolean; selected: string };
 
 type Props = {
   word: Vocabulary;
-  options: string[];
+  question: QuizQuestion;
   feedback: Feedback | null;
   revealed: boolean;
   demo: boolean;
@@ -23,10 +25,9 @@ type Props = {
   focusAfterChange: (element: HTMLElement | null) => void;
 };
 
-function MeaningChoices({ options, meaning, feedback, onSubmit }: Pick<Props, "options" | "feedback" | "onSubmit"> & { meaning: string }) {
+function MeaningChoices({ options, meaning, feedback, onSubmit }: Pick<Props, "feedback" | "onSubmit"> & { options: string[]; meaning: string }) {
   return (
     <Layout className="choices">
-      <Heading as="h3">Chọn nghĩa đúng</Heading>
       <Layout className="choice-grid">
         {options.map((option) => {
           const isCorrect = feedback && option === meaning;
@@ -55,7 +56,6 @@ function MeaningSelfCheck({ meaning, revealed, answered, onSubmit, onReveal, foc
   Pick<Props, "revealed" | "onSubmit" | "onReveal" | "focusAfterChange"> & { meaning: string; answered: boolean }) {
   return (
     <Layout className="self-check">
-      <Heading as="h3">Tự nhớ nghĩa của từ</Heading>
       {!revealed ? <Button onClick={onReveal}>Xem nghĩa</Button> : (
         <>
           <Layout className="revealed-meaning" tabIndex={-1} ref={focusAfterChange}>{meaning}</Layout>
@@ -69,9 +69,10 @@ function MeaningSelfCheck({ meaning, revealed, answered, onSubmit, onReveal, foc
   );
 }
 
-function AnswerFeedback({ word, correct, demo, savesProgress, sourceUrl, focusAfterChange }:
-  Pick<Props, "word" | "demo" | "savesProgress" | "sourceUrl" | "focusAfterChange"> & { correct: boolean }) {
+function AnswerFeedback({ word, correct, contextual, demo, savesProgress, sourceUrl, focusAfterChange }:
+  Pick<Props, "word" | "demo" | "savesProgress" | "sourceUrl" | "focusAfterChange"> & { correct: boolean; contextual: boolean }) {
   const reduceMotion = useReducedMotion();
+  const englishExample = contextual ? null : word.example_en;
 
   return (
     <m.div
@@ -82,10 +83,10 @@ function AnswerFeedback({ word, correct, demo, savesProgress, sourceUrl, focusAf
     >
       <Text as="strong" tabIndex={-1} ref={focusAfterChange}>{correct ? "Đúng" : "Chưa đúng"}</Text>
       <Text>Nghĩa: {word.meaning_vi}</Text>
-      {word.example_en && (
+      {(englishExample || word.example_vi) && (
         <Text as="p">
-          <Text lang="en">{word.example_en}</Text>
-          {word.example_vi && <Text as="small">{word.example_vi}</Text>}
+          {englishExample && <Text lang="en">{englishExample}</Text>}
+          {word.example_vi && <Text as="small" lang="vi">{word.example_vi}</Text>}
         </Text>
       )}
       {word.collocation && <Text as="small">Cụm từ: <Text lang="en">{word.collocation}</Text></Text>}
@@ -104,13 +105,18 @@ function AnswerFeedback({ word, correct, demo, savesProgress, sourceUrl, focusAf
   );
 }
 
-export function QuizCard({ word, options, feedback, revealed, demo, savesProgress, sourceUrl, onSubmit, onReveal, focusAfterChange }: Props) {
+export function QuizCard({ word, question, feedback, revealed, demo, savesProgress, sourceUrl, onSubmit, onReveal, focusAfterChange }: Props) {
+  const { prompt, example, options } = question;
   return (
     <Card className="session-card">
       <CardContent>
         <Layout className="word-prompt">
           <Heading key={word.id} lang="en" tabIndex={-1} ref={focusAfterChange}>{word.term}</Heading>
           <Layout className="word-meta"><Text lang="en">{word.part_of_speech}</Text>{word.ipa && <Text>{word.ipa}</Text>}</Layout>
+        </Layout>
+        <Layout className={styles.question}>
+          <Heading as="h3">{prompt}</Heading>
+          {example && <Text as="p" lang="en" className={styles.context}>{example}</Text>}
         </Layout>
         {options.length > 1 ? (
           <MeaningChoices options={options} meaning={word.meaning_vi} feedback={feedback} onSubmit={onSubmit} />
@@ -129,6 +135,7 @@ export function QuizCard({ word, options, feedback, revealed, demo, savesProgres
             <AnswerFeedback
               word={word}
               correct={feedback.correct}
+              contextual={Boolean(example)}
               demo={demo}
               savesProgress={savesProgress}
               sourceUrl={sourceUrl}

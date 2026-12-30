@@ -1,25 +1,38 @@
+"use client";
+
 import { EmptyState } from "@/components/empty-state";
 import { SignedInPage } from "@/components/signed-in-page";
 import { TopicSection } from "@/components/topic-cards";
-import type { getTopicSummaries } from "@/lib/data";
-import type { LibrarySearchWord } from "../hooks/use-library-search";
+import { useWorkspaceData, type Viewer } from "@/components/workspace-data/use-workspace-data";
+import { WorkspaceDataStatus } from "@/components/workspace-data/workspace-data-view";
 import { LibrarySearch } from "./library-search";
+import { FolderSkeleton } from "./library-skeletons";
 
-export function LibraryView({ email, topics, words }: {
-  email?: string;
-  topics: ReturnType<typeof getTopicSummaries>;
-  words: LibrarySearchWord[];
-}) {
+export function LibraryView({ userId, email }: Partial<Viewer>) {
   return (
     <SignedInPage email={email} current="library" navigationKey="/library">
-      <LibrarySearch words={words}>
-        <TopicSection
-          id="library-topics"
-          topics={topics}
-          meta={topics.length > 0 ? `${topics.length} chủ đề` : undefined}
-          emptyState={<EmptyState title="Chưa có chủ đề để học">Chủ đề sẽ xuất hiện ở đây khi bộ từ được bổ sung.</EmptyState>}
-        />
+      <LibrarySearch userId={userId}>
+        <LibraryTopics userId={userId} />
       </LibrarySearch>
     </SignedInPage>
+  );
+}
+
+function LibraryTopics({ userId }: { userId?: string }) {
+  const { data, error, mutate } = useWorkspaceData(userId ?? "", "overview");
+  const topics = data && error?.status !== 401
+    ? [...data.tickets].sort((a, b) => a.name.localeCompare(b.name, "vi"))
+    : undefined;
+
+  return (
+    <TopicSection
+      id="library-topics"
+      restorationKey={userId}
+      topics={topics ?? []}
+      meta={topics?.length ? `${topics.length} chủ đề` : undefined}
+      emptyState={topics
+        ? <EmptyState title="Chưa có chủ đề để học">Chủ đề sẽ xuất hiện ở đây khi bộ từ được bổ sung.</EmptyState>
+        : <WorkspaceDataStatus label="Đang xếp bộ từ vựng…" fallback={<FolderSkeleton />} error={error} retry={() => void mutate()} />}
+    />
   );
 }

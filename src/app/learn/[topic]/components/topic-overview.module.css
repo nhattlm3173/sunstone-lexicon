@@ -21,18 +21,69 @@
 .filters .filter:hover { background: #e2d2e5; }
 .filters .filter:has([aria-checked="true"]) { background: var(--paper-plum); color: #fff; }
 .filter:has(:focus-visible) { outline: 3px solid var(--brand); outline-offset: 2px; }
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.55rem, 1.75vw, 1.1rem); padding: 0; margin: 0; list-style: none; }
-.grid > li { min-width: 0; }
-.grid .wordCard { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; align-items: start; align-content: start; gap: .22rem; min-height: 8.5rem; height: 100%; padding: clamp(.65rem, 2.2vw, 1.15rem); border-radius: 1rem; }
-.wordCard:hover { border-color: var(--paper-cherry); }
-.term { padding-right: 1rem; font-size: clamp(.98rem, 2.9vw, 1.45rem); font-weight: 850; line-height: 1.2; letter-spacing: -.034em; overflow-wrap: anywhere; }
-.arrow { position: absolute; top: clamp(.65rem, 2.2vw, 1.15rem); right: clamp(.58rem, 2.2vw, 1.05rem); color: var(--paper-cherry); }
-.partOfSpeech { color: var(--text-muted); font-size: .68rem; overflow-wrap: anywhere; }
-.meaning { margin: 0 0 .48rem; color: var(--text-muted); font-size: clamp(.77rem, 2.2vw, .93rem); line-height: 1.35; overflow-wrap: anywhere; }
-.wordCard [data-slot="badge"] { align-self: end; font-size: .66rem; }
-.wordCard .studied { background: var(--paper-lime); }
-.wordCard .due { background: #ffd2e0; }
-.wordCard .new { background: #eee5f8; }
+.words .wordCard {
+  --inset: clamp(.6rem, 2.8vw, 1.25rem);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  align-items: start;
+  gap: .2rem;
+  min-height: 9.5rem;
+  height: 100%;
+  padding: var(--inset) var(--inset) 1.55rem;
+  border: 0;
+  border-radius: .55rem;
+  background: transparent;
+}
+
+/* Only the blank paper extends behind the next measured row. */
+.wordCard::before, .wordCard::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.wordCard::before {
+  z-index: -2;
+  inset: -4px 4px 0 3px;
+  background: #f7d9a1;
+  transform: rotate(-.35deg);
+  box-shadow: 0 0 0 1.5px var(--cabinet-ink), 0 calc(-4px - var(--lift, 0px) * .5) #39184021;
+}
+.wordCard::after {
+  z-index: -1;
+  inset: 0 0 -1rem;
+  background: #fffbee;
+  box-shadow: 0 0 0 1.5px var(--cabinet-ink);
+}
+.wordCard:hover .term { color: var(--paper-cherry); }
+.words .wordCard:focus-visible { outline: 2px solid var(--paper-cherry); outline-offset: -3px; }
+.term {
+  margin-inline: calc(-1 * var(--inset));
+  padding: 0 calc(1.1rem + var(--inset)) .38rem var(--inset);
+  border-bottom: 1px solid #ca446c66;
+  font-size: clamp(1rem, 2.9vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+.arrow { position: absolute; top: calc(var(--inset) + .1rem); right: var(--inset); color: var(--paper-cherry); }
+.partOfSpeech { color: var(--text-muted); font-size: .73rem; font-style: italic; }
+.meaning { margin: 0 0 .45rem; font-size: clamp(.8rem, 2.2vw, .96rem); line-height: 1.4; }
+.wordCard [data-slot="badge"] {
+  align-self: end;
+  justify-self: start;
+  padding: .2rem .42rem;
+  border-radius: .18rem;
+  font-size: .7rem;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.wordCard .studied { background: #e1ef98; }
+.wordCard .due { background: #ffd2d8; }
+.wordCard .new { background: #e7dff5; }
 
 @media (max-width: 600px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: .4rem; }

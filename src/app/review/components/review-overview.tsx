@@ -1,45 +1,77 @@
-import { ArrowRight, CalendarDays, Zap } from "lucide-react";
+"use client";
+
+import { useWorkspaceData, type Viewer } from "@/components/workspace-data/use-workspace-data";
+import { WorkspaceDataStatus } from "@/components/workspace-data/workspace-data-view";
+import { ArrowRight, Bookmark, CalendarDays, Repeat2, Zap } from "lucide-react";
 import { ActionLink } from "@/components/action-link";
 import { AppLink as Link } from "@/components/app-link";
 import { PaperHeading, PaperHero } from "@/components/paper";
 import { SignedInPage } from "@/components/signed-in-page";
 import { Layout } from "@/components/ui/layout";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Text } from "@/components/ui/typography";
-import type { ReviewWordReason, Vocabulary } from "@/lib/types";
-import type { getConfusionPairModel } from "../lib/get-confusion-pair-model";
-import type { getReviewCalendar } from "../lib/get-review-calendar";
+import type { WorkspaceData } from "@/app/api/workspace/readers";
 import { ConfusionPairs } from "./confusion-pairs";
 import { ReviewCalendar } from "./review-calendar";
 import { ReviewPanel } from "./review-panel";
 import { ReviewQueue } from "./review-queue";
 import styles from "./review-overview.module.css";
 
-type Props = {
-  email?: string;
-  wordCount: number;
-  learnedCount: number;
-  dueCount: number;
-  queuedWords: Vocabulary[];
-  reasonsByWord: Map<string, Set<ReviewWordReason>>;
-  calendar: ReturnType<typeof getReviewCalendar>;
-  pairs: ReturnType<typeof getConfusionPairModel>;
-  pairsAvailable: boolean;
-};
+type Review = WorkspaceData["review"];
 
-export function ReviewOverview({ email, wordCount, learnedCount, dueCount, queuedWords, reasonsByWord, calendar, pairs, pairsAvailable }: Props) {
+export function CachedReview({ userId, email }: Partial<Viewer>) {
+  const { data, error, mutate } = useWorkspaceData(userId ?? "", "review");
+  const review = error?.status === 401 ? undefined : data;
+
   return (
     <SignedInPage current="review" email={email} navigationKey="/review" className={styles.main}>
-      <ReviewHero dueCount={dueCount} calendar={calendar} />
-      <Layout className={styles.stack}>
-        <ReviewQueue words={queuedWords} reasonsByWord={reasonsByWord} />
-        <ConfusionPairs pairs={pairs} available={pairsAvailable} />
-      </Layout>
-      <ReviewPractice learnedCount={learnedCount} wordCount={wordCount} />
+      <ReviewHero dueCount={review?.dueCount} calendar={review?.calendar} loading={!review && (!error || error.status === 401)} />
+      {review ? (
+        <Layout className={styles.stack}>
+          <ReviewQueue words={review.queuedWords} reasonsByWord={new Map(review.reasons.map(([id, values]) => [id, new Set(values)]))} />
+          <ConfusionPairs pairs={review.pairs} available={review.pairsAvailable} />
+        </Layout>
+      ) : (
+        <WorkspaceDataStatus error={error} retry={() => void mutate()} label="Đang tải lịch và danh sách ôn…" fallback={<ReviewSkeleton />} />
+      )}
+      <ReviewPractice learnedCount={review?.learnedCount} wordCount={review?.wordCount} />
     </SignedInPage>
   );
 }
 
-function ReviewHero({ dueCount, calendar }: Pick<Props, "dueCount" | "calendar">) {
+function ReviewSkeleton() {
+  return (
+    <Layout className={styles.stack}>
+      <ReviewPanel id="review-queue-loading" title="Từ cần ôn lại" icon={<Bookmark size={21} />} className={styles.queueDrawer}>
+        <Skeleton className="mt-2 h-4 w-3/4 max-w-80" />
+        <Skeleton className="mt-4 h-12" />
+      </ReviewPanel>
+      <ReviewPanel id="confusion-pairs-loading" title="Cặp từ hay nhầm" tone="orange" icon={<Repeat2 size={21} />} className={styles.confusionFolder}>
+        <Skeleton className="mt-2 h-4 w-4/5 max-w-96" />
+        <Skeleton className="mt-4 h-12" />
+      </ReviewPanel>
+    </Layout>
+  );
+}
+
+function CalendarSkeleton() {
+  return (
+    <Layout className={styles.calendar} aria-hidden="true">
+      <Layout className={styles.days}>
+        {Array.from({ length: 14 }, (_, index) => (
+          <Layout className={styles.day} key={index}>
+            <Skeleton className="h-3 w-3 bg-white/20 motion-reduce:animate-none" />
+            <Layout className={styles.staples} />
+            <Skeleton className="h-7 w-5 bg-white/20 motion-reduce:animate-none" />
+          </Layout>
+        ))}
+      </Layout>
+      <Skeleton className="mt-3 h-4 w-3/4 max-w-60 bg-white/20 motion-reduce:animate-none" />
+    </Layout>
+  );
+}
+
+function ReviewHero({ dueCount, calendar, loading }: Partial<Pick<Review, "dueCount" | "calendar">> & { loading: boolean }) {
   return (
     <PaperHero labelledBy="review-title" tone="plum" className={styles.hero}>
       <Layout as="header" className={styles.heroHeader}>
@@ -48,20 +80,22 @@ function ReviewHero({ dueCount, calendar }: Pick<Props, "dueCount" | "calendar">
             <CalendarDays size={17} aria-hidden="true" /> <Text>Ôn tập</Text>
           </Layout>
           <PaperHeading as="h1" id="review-title">Lịch ghim 14 ngày tới</PaperHeading>
-          <Text as="p">{dueCount ? `${dueCount} từ đã tới thời điểm ôn.` : "Chưa có từ đến hạn ôn."}</Text>
+          {loading && <Skeleton className="h-5 w-44 bg-white/20 motion-reduce:animate-none" aria-hidden="true" />}
+          {dueCount !== undefined && <Text as="p">{dueCount ? `${dueCount} từ đã tới thời điểm ôn.` : "Chưa có từ đến hạn ôn."}</Text>}
         </Layout>
-        {dueCount > 0 && (
+        {dueCount !== undefined && dueCount > 0 && (
           <ActionLink href="/review?mode=scheduled" className="paper-button-lime">
             Bắt đầu ôn <ArrowRight aria-hidden="true" />
           </ActionLink>
         )}
       </Layout>
-      <ReviewCalendar {...calendar} />
+      {calendar && <ReviewCalendar {...calendar} />}
+      {loading && <CalendarSkeleton />}
     </PaperHero>
   );
 }
 
-function ReviewPractice({ learnedCount, wordCount }: { learnedCount: number; wordCount: number }) {
+function ReviewPractice({ learnedCount = 0, wordCount = 0 }: Partial<Pick<Review, "learnedCount" | "wordCount">>) {
   const action = (
     <Layout className={styles.practiceActions}>
       <ActionLink href="/practice">Chọn lượt luyện <ArrowRight aria-hidden="true" /></ActionLink>

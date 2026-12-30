@@ -5,6 +5,9 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  --scroll-track: #51324e16;
+  --scroll-thumb: #917694;
+  --scroll-thumb-hover: #725572;
   --surface: #fffafb;
   --surface-strong: #ffffff;
   --ink: #2b252b;
@@ -52,6 +55,45 @@
 }
 
 * { box-sizing: border-box; }
+
+/* A narrow painted rail inside a wider native drag target. */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+  background: transparent;
+}
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 1rem;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-track {
+  margin: 1rem;
+  background-color: var(--scroll-track);
+}
+::-webkit-scrollbar-thumb {
+  min-width: 2rem;
+  min-height: 2rem;
+  background-color: var(--scroll-thumb);
+}
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--scroll-thumb-hover);
+}
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+  }
+}
+
 html { scroll-behavior: auto; }
 body { margin: 0; min-height: 100dvh; color: var(--ink); font-family: var(--app-font), Arial, sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 button, input { font: inherit; }

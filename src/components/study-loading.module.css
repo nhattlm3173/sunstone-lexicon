@@ -69,18 +69,53 @@
   display: grid;
   place-items: center;
   padding: 20px;
-  background: rgb(41 17 39 / 50%);
+  background: radial-gradient(ellipse at center, #291127b8, #37204085 72%);
+  backdrop-filter: blur(6px);
   opacity: 0;
   pointer-events: none;
-  animation: revealOverlay 100ms ease 100ms forwards;
+  animation: revealOverlay 140ms ease 160ms forwards;
 }
 
-.overlayCard {
-  padding: 17px 21px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--surface);
-  box-shadow: var(--shadow);
+.overlayIndicator {
+  position: relative;
+  gap: 24px;
+  color: var(--paper-white);
+  font-size: 1rem;
+  text-shadow: 0 2px 6px #2911279e;
+}
+
+.overlayIndicator .book {
+  transform: rotate(-6deg) scale(1.35);
+  box-shadow: 0 2px var(--paper-lilac), 0 5px var(--paper-plum), 0 10px 14px #29112752;
+}
+
+.overlayIndicator .book::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 16px;
+  right: 11px;
+  top: 3px;
+  background: var(--paper-cherry);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 73%, 0 100%);
+}
+
+.overlayIndicator::before, .overlayIndicator::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 67px);
+  top: 9px;
+  width: 16px;
+  aspect-ratio: 1;
+  background: var(--paper-lime);
+  clip-path: polygon(50% 0, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%, 0 50%, 35% 35%);
+}
+
+.overlayIndicator::after {
+  left: calc(50% + 52px);
+  top: -14px;
+  width: 22px;
+  background: var(--paper-apricot);
 }
 
 @keyframes revealOverlay {

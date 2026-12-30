@@ -14,6 +14,7 @@ export function getWorkspaceDestination(target: URL): SiteSection | undefined {
   const mode = query.get("mode");
 
   if (target.pathname.startsWith("/learn/") && (mode === "new" || mode === "cards" || mode === "quiz")) return;
+  if (target.pathname.startsWith("/words/") && mode === "quiz") return;
   if (section === "review" && (mode === "scheduled" || mode === "queue" || mode === "practice")) return;
   if (section === "practice") {
     const count = query.get("count");

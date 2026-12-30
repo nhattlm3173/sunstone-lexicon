@@ -2,27 +2,10 @@
 
 import { useCallback, useMemo, useRef, useState } from "react";
 import { setReviewWordAction, submitAnswersAction } from "@/app/actions";
+import { refreshStudyData } from "@/components/workspace-data/use-workspace-data";
 import { createQuizSeed, shuffleWithSeed } from "@/lib/quiz-shuffle";
 import type { StudyAnswer, Vocabulary } from "@/lib/types";
-
-function score(text: string) {
-  let value = 0;
-  for (let i = 0; i < text.length; i++) value = ((value << 5) - value + text.charCodeAt(i)) | 0;
-  return value >>> 0;
-}
-
-function choicesFor(word: Vocabulary, meanings: string[], seed: number) {
-  const closest: { meaning: string; rank: number }[] = [];
-  for (const meaning of meanings) {
-    if (meaning === word.meaning_vi) continue;
-    const rank = score(word.id + meaning);
-    const position = closest.findIndex((item) => item.rank > rank);
-    if (position === -1) closest.push({ meaning, rank });
-    else closest.splice(position, 0, { meaning, rank });
-    if (closest.length > 3) closest.pop();
-  }
-  return shuffleWithSeed([word.meaning_vi, ...closest.map((item) => item.meaning)], seed ^ score(word.id));
-}
+import { getQuizQuestion, type QuizSenseCandidate } from "../lib/quiz-question";
 
 function safeSourceUrl(value: string | null) {
   if (!value) return null;
@@ -38,6 +21,7 @@ export type Props = {
   title: string;
   words: Vocabulary[];
   meanings: string[];
+  senseCandidates?: readonly QuizSenseCandidate[];
   shuffleSeed: number;
   demo?: boolean;
   mode?: SessionMode;
@@ -57,6 +41,7 @@ function createRound(words: Vocabulary[], mode: SessionMode, seed: number) {
 export function useStudySession({
   words: initialWords,
   meanings,
+  senseCandidates = initialWords,
   shuffleSeed,
   demo = false,
   mode: initialMode = "learn",
@@ -90,7 +75,7 @@ export function useStudySession({
   }, []);
   const word = words[index];
   const marked = word ? markedIds.has(word.id) : false;
-  const options = useMemo(() => word ? choicesFor(word, meanings, seed) : [], [word, meanings, seed]);
+  const question = useMemo(() => word ? getQuizQuestion(word, meanings, senseCandidates, seed) : undefined, [word, meanings, senseCandidates, seed]);
 
   async function toggleDifficultWord() {
     if (!word || demo || markingRef.current) return;
@@ -100,6 +85,7 @@ export function useStudySession({
     setMarkError(false);
     try {
       const { enabled } = await setReviewWordAction(wordId, "manual", !marked);
+      refreshStudyData();
       setMarkedIds((ids) => {
         const nextIds = new Set(ids);
         if (enabled) nextIds.add(wordId);
@@ -134,6 +120,7 @@ export function useStudySession({
     setSaveError(null);
     try {
       const result = await submitAnswersAction(answersRef.current, mode);
+      refreshStudyData();
       setCorrectCount(result.correctCount);
       answersRef.current = [];
       setSaved(true);
@@ -175,7 +162,7 @@ export function useStudySession({
   return {
     words, mode, cardsOnly, savesProgress, index, phase, ticketRevealed, feedback, revealed,
     correctCount, savePending, saveError, saved, markPending, markError, focusAfterChange,
-    word, marked, options, toggleDifficultWord, submit, reset, advance, revealTicket,
+    word, marked, question, toggleDifficultWord, submit, reset, advance, revealTicket,
     revealMeaning, showQuiz, retrySave: saveAnswers,
     sourceUrl: word ? safeSourceUrl(word.source_url) : null,
   };

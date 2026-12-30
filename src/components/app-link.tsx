@@ -6,16 +6,20 @@ import { useNavigationActions } from "@/components/navigation-loading-context";
 import { getWorkspaceDestination } from "@/components/workspace-navigation";
 
 export function AppLink({ children, onNavigate, href, ...props }: ComponentProps<typeof Link>) {
-  const { start } = useNavigationActions();
+  const { start, cancel } = useNavigationActions();
   const handleNavigate: NonNullable<LinkProps["onNavigate"]> = (event) => {
     let cancelled = false;
     onNavigate?.({ preventDefault: () => { cancelled = true; event.preventDefault(); } });
     if (cancelled) return;
     if (typeof href === "string") {
       const target = new URL(href, window.location.href);
-      if (target.pathname === window.location.pathname && target.search === window.location.search) return;
+      if (target.pathname === window.location.pathname && target.search === window.location.search) {
+        // Returning to the mounted page may never trigger PageReady again.
+        cancel();
+        return;
+      }
       const section = getWorkspaceDestination(target);
-      const fromWorkspace = document.querySelector("[data-workspace-page], [data-navigation-loading='inline']");
+      const fromWorkspace = document.querySelector("[data-workspace-page], [data-inline-pending]");
       if (section && fromWorkspace) {
         start({ presentation: "inline", section });
         return;

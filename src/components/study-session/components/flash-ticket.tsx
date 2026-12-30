@@ -45,7 +45,7 @@ export function FlashTicket({ word, meaningVisible, onTear, focusAfterChange }: 
     <Layout className={styles.ticket} data-study-ticket>
       <Layout className={styles.upper}>
         <Layout className={styles.metadata}>
-          <Badge variant="secondary">{levelLabel[word.level]}</Badge>
+          {word.level !== "unrated" && <Badge variant="secondary">{levelLabel[word.level]}</Badge>}
           <Badge variant="outline" lang="en">{word.part_of_speech}</Badge>
         </Layout>
         <Layout className={styles.prompt}>

@@ -1,0 +1,111 @@
+.cabinet {
+  --cabinet-ink: #492e49;
+  --rim: clamp(.42rem, 1.3vw, .75rem);
+  position: relative;
+  width: 100%;
+  padding: var(--rim) var(--rim) 2.1rem;
+  border: 2px solid var(--cabinet-ink);
+  border-radius: calc(var(--rim) + .8rem);
+  background: #ceb6ef;
+  box-shadow: inset 0 3px #fff5, 0 3px var(--cabinet-ink);
+}
+
+/* The drawer front stays put while the files move behind it. */
+.cabinet::before, .cabinet::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+.cabinet::before {
+  inset: auto -2px -2px;
+  height: 2.35rem;
+  border: 2px solid var(--cabinet-ink);
+  border-radius: .45rem .45rem calc(var(--rim) + .8rem) calc(var(--rim) + .8rem);
+  background: #ceb6ef;
+  box-shadow: inset 0 3px #fff5;
+}
+.cabinet::after {
+  width: clamp(5rem, 24%, 8rem);
+  height: .9rem;
+  bottom: .61rem;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 2px solid var(--cabinet-ink);
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at .46rem 50%, var(--cabinet-ink) 1.4px, transparent 1.7px),
+    radial-gradient(circle at calc(100% - .46rem) 50%, var(--cabinet-ink) 1.4px, transparent 1.7px),
+    #ffe3a4;
+  box-shadow: 0 2px var(--cabinet-ink);
+}
+
+.scroller {
+  --scroll-track: #654e70;
+  --scroll-thumb: #bca5cd;
+  --scroll-thumb-hover: #e4d3f2;
+  position: relative;
+  min-width: 0;
+  max-block-size: clamp(13rem, 58svh, 37rem);
+  padding-block: .95rem 1.4rem;
+  overflow: hidden auto;
+  overscroll-behavior-y: contain;
+  border: 2px solid var(--cabinet-ink);
+  border-radius: .8rem;
+  background: #806888;
+  box-shadow: inset 0 5px #644f70;
+}
+
+.scroller:focus-visible {
+  outline: 2px solid #fffaf4;
+  outline-offset: 1px;
+}
+
+@media (max-width: 720px) {
+  /* Leave the drawer pull above the fixed workspace tabs on phone screens. */
+  .cabinet[data-variant="folders"] .scroller {
+    max-block-size: clamp(14rem, 100svh - 23.25rem - var(--workspace-footer-space, 68px), 37rem);
+  }
+}
+
+.list {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.placeholder {
+  overflow: clip;
+  filter: saturate(.68);
+}
+
+.row {
+  position: absolute;
+  inset-inline: 0;
+  margin: 0;
+}
+
+.row, .placeholder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-inline: clamp(.55rem, 1.6vw, 1.1rem);
+  column-gap: clamp(.55rem, 1.4vw, .95rem);
+}
+
+.cabinet[data-columns="2"] :is(.row, .placeholder) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Only the paper moves. The virtualizer always measures the untransformed row. */
+.cell {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  transform-origin: 50% 90%;
+  transform: perspective(950px)
+    translateY(calc(var(--drift, 0px) - var(--lift, 0px)))
+    rotateX(var(--pitch, 0deg))
+    rotate(var(--rock, 0deg));
+}
+
+.end { height: 1px; }

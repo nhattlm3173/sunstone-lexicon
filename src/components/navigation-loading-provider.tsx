@@ -11,24 +11,25 @@ export function NavigationLoadingProvider({ children }: { children: ReactNode })
   const [pending, setPending] = useState<PendingNavigation | null>(null);
   const [workspace, setWorkspace] = useState<WorkspacePage>();
   const start = useCallback((navigation: PendingNavigation) => setPending(navigation), []);
+  const cancel = useCallback(() => setPending(null), []);
   const finish = useCallback((nextWorkspace?: WorkspacePage) => {
     setWorkspace(nextWorkspace);
     setPending(null);
   }, []);
-  const actions = useMemo(() => ({ start, finish }), [start, finish]);
+  const actions = useMemo(() => ({ start, cancel, finish }), [start, cancel, finish]);
 
   useEffect(() => {
     if (!pending) return;
-    const timeout = window.setTimeout(() => setPending(null), 20_000);
+    const timeout = window.setTimeout(cancel, 20_000);
     return () => window.clearTimeout(timeout);
-  }, [pending]);
+  }, [pending, cancel]);
 
   return <NavigationActionsContext.Provider value={actions}>
-    <NavigationStateContext.Provider value={pending !== null}>
+    <NavigationStateContext.Provider value={pending}>
       <WorkspaceShell workspace={workspace} pending={pending}>{children}</WorkspaceShell>
-      {pending?.presentation === "overlay" && (
+      {pending && (
         <Layout className={styles.overlay} data-navigation-loading="overlay">
-          <StudyLoadingContent label="Đang mở trang…" className={styles.overlayCard} />
+          <StudyLoadingContent label="Đang mở trang…" className={styles.overlayIndicator} />
         </Layout>
       )}
     </NavigationStateContext.Provider>

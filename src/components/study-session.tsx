@@ -14,7 +14,7 @@ export function StudySession(props: Props) {
   const {
     words, mode, cardsOnly, savesProgress, index, phase, ticketRevealed, feedback, revealed,
     correctCount, savePending, saveError, saved, markPending, markError, focusAfterChange,
-    word, marked, options, toggleDifficultWord, submit, reset, advance, revealTicket,
+    word, marked, question, toggleDifficultWord, submit, reset, advance, revealTicket,
     revealMeaning, showQuiz, retrySave, sourceUrl,
   } = useStudySession(props);
 
@@ -23,7 +23,7 @@ export function StudySession(props: Props) {
     ? <Text as="p" className="demo-note">{wordCount} từ minh họa · Không lưu tiến độ</Text>
     : !savesProgress && !cardsOnly && <Text as="p" className="demo-note">Luyện thêm · Không đổi lịch ôn</Text>;
 
-  if (!word) {
+  if (!word || !question) {
     const exitHref = returnHref ?? (initialMode === "review" ? "/library" : "/");
     const exitLabel = returnLabel ?? (returnHref
       ? (returnHref === "/review" ? "Về mục Ôn tập" : "Về chủ đề")
@@ -73,7 +73,7 @@ export function StudySession(props: Props) {
       ) : (
         <QuizCard
           word={word}
-          options={options}
+          question={question}
           feedback={feedback}
           revealed={revealed}
           demo={demo}

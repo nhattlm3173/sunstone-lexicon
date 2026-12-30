@@ -105,6 +105,14 @@
   color: var(--text-muted);
 }
 
+.sensesHeading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.senseGroup { margin-top: .7rem; }
+.senseGroup h3 { margin: 0 0 .3rem; color: var(--text-muted); font-size: .82rem; }
+.senseList { margin: 0; padding: 0; list-style: none; }
+.senseItem { min-height: 44px; }
+.senseItem:hover { background: var(--muted); }
+.senseItem [data-slot="item-content"] { min-width: 0; }
+
 .source {
   display: inline-flex;
   align-items: center;
@@ -128,7 +136,7 @@
   margin: 14px 0 0;
 }
 
-.stats div {
+.stats > div {
   display: flex;
   justify-content: space-between;
   gap: 8px;

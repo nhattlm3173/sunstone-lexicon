@@ -8,11 +8,13 @@ export type PendingNavigation = { presentation: "inline"; section: SiteSection }
 
 type NavigationActions = {
   start: (pending: PendingNavigation) => void;
+  cancel: () => void;
   finish: (workspace?: WorkspacePage) => void;
 };
 
 export const NavigationActionsContext = createContext<NavigationActions | null>(null);
-export const NavigationStateContext = createContext(false);
+export const NavigationStateContext = createContext<PendingNavigation | null>(null);
+export const RoutePreviewContext = createContext(false);
 
 export function useNavigationActions() {
   const actions = useContext(NavigationActionsContext);

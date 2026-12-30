@@ -1,3 +1,7 @@
+"use client";
+
+import { useWorkspaceData, type Viewer } from "@/components/workspace-data/use-workspace-data";
+import { WorkspaceDataStatus } from "@/components/workspace-data/workspace-data-view";
 import { Heading } from "@/components/ui/typography";
 import { ArrowRight } from "lucide-react";
 import { ActionLink } from "@/components/action-link";
@@ -5,31 +9,35 @@ import { EmptyState } from "@/components/empty-state";
 import { SignedInPage } from "@/components/signed-in-page";
 import type { getHomeStats } from "../lib/get-home-stats";
 import { DashboardShortcuts } from "./dashboard-shortcuts";
+import { DashboardSkeleton } from "./dashboard-skeleton";
 import { DashboardSummary } from "./dashboard-summary";
 import { DashboardTickets } from "./dashboard-tickets";
-import { GuestHome } from "./guest-home";
 
-type Props = {
-  email?: string;
-  loggedIn: boolean;
-  configured: boolean;
-} & ReturnType<typeof getHomeStats>;
-
-export function HomeView({ email, loggedIn, configured, tickets, ...stats }: Props) {
-  if (!loggedIn) return <GuestHome configured={configured} />;
+export function HomeView({ userId, email }: Partial<Viewer>) {
+  const { data, error, mutate } = useWorkspaceData(userId ?? "", "overview");
+  const stats = error?.status === 401 ? undefined : data;
 
   return (
     <SignedInPage email={email} current="home" navigationKey="/" layout="container" className="home-main dashboard-desk">
       <Heading as="h1" variant="kicker">Tổng quan</Heading>
-      {stats.wordCount === 0 ? (
-        <EmptyState title="Chưa có từ vựng để học" action={<ActionLink href="/demo">Xem thử bài học <ArrowRight aria-hidden="true" /></ActionLink>}>
-          Bạn có thể luyện với từ mẫu trong khi chờ bộ từ.
-        </EmptyState>
-      ) : <>
-        <DashboardSummary {...stats} topicCount={tickets.length} />
-        <DashboardTickets tickets={tickets.slice(0, 5)} />
-        <DashboardShortcuts />
-      </>}
+      {stats ? <Dashboard {...stats} /> : (
+        <WorkspaceDataStatus error={error} retry={() => void mutate()} label="Đang tải tiến độ học…" fallback={<DashboardSkeleton />} />
+      )}
+      {stats?.wordCount !== 0 && <DashboardShortcuts />}
     </SignedInPage>
   );
+}
+
+function Dashboard({ tickets, ...stats }: ReturnType<typeof getHomeStats>) {
+  if (stats.wordCount === 0) {
+    return (
+      <EmptyState title="Chưa có từ vựng để học" action={<ActionLink href="/demo">Xem thử bài học <ArrowRight aria-hidden="true" /></ActionLink>}>
+        Bạn có thể luyện với từ mẫu trong khi chờ bộ từ.
+      </EmptyState>
+    );
+  }
+  return <>
+    <DashboardSummary {...stats} topicCount={tickets.length} />
+    <DashboardTickets tickets={tickets.slice(0, 5)} />
+  </>;
 }

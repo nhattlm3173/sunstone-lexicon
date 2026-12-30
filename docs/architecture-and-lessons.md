@@ -12,6 +12,18 @@ The flashcard uses `Button` with the ticket styles. Paper surfaces use `Card` wh
 
 On narrow screens, the exit and demo mode controls sit immediately above the centered study content in `SessionTopbar`. Topic and word-detail views put `BackLink` inside their paper headers. The word-detail header uses the topic link as its label and returns to `/learn/<topic-id>`. Keeping these controls in the shared components gives related screens the same target size and placement.
 
+`VirtualCabinet` provides the scroll region for the library's topic folders and the two-column word grid. It appends pages from the current list near the bottom of the cabinet and virtualizes rows using that inner viewport. Keep row measurement independent of entry motion, and use persistent IDs for list keys. Reset the cabinet when the word filter changes so the new results start at the top.
+
+Keep the current workspace visible while the next tab opens so the virtual list can measure its rows. A folder click saves the loaded range, measured heights and both scroll offsets for one return from that topic in the same account. The scroll animation moves the cells while the measured rows stay stationary.
+
+## Workspace data and cache lifetime
+
+After authentication, the overview and library use the same SWR key. The library sorts a copy of the tickets by name and fetches the search index on the first query. Topic, word, practice setup and review views have separate keys. Each key includes the authenticated user ID. The workspace API verifies that ID against the current session and sends private, non-cacheable HTTP responses. The two reload snapshots in session storage contain the overview and last topic, expire after 30 minutes and are discarded on sign-out or a study write.
+
+Let SWR refresh mounted data on entry, focus and reconnect. Refresh the study keys after saving a round or marking a difficult word. Sign-out must also discard in-flight responses and deduplication markers. Focused rounds still choose their words on the server and keep that selection for the entire round.
+
+The server keeps a single snapshot of published vocabulary per process. Signed-in users share the same published rows under the current database policies. If access becomes user-specific, partition or remove this cache first. Reads after five minutes schedule a background refresh. At ten minutes a read must wait for fresh data. A cold process still makes a full, paginated read. Progress, review reasons and confusion pairs stay out of this shared cache.
+
 React Compiler is enabled in `next.config.ts`. Localize state to the feature that owns it and keep components' render paths pure. Avoid adding `memo` and `useMemo` everywhere without profiling: they add dependencies and can obscure stale data bugs. Page components need not become client components just to use a shared interactive child.
 
 ## Vocabulary scope and navigation
@@ -19,6 +31,12 @@ React Compiler is enabled in `next.config.ts`. Localize state to the feature tha
 The app teaches words and phrases through flashcards and short meaning quizzes. Practice for commonly confused pairs fits this scope because each question tests a word's meaning. Keep TOEIC exam sections and passage-completion activities out of the learning flow. Topic and word URLs use stable database IDs. Existing topic links that use a name resolve to the canonical ID URL so renaming a topic does not break its current URL.
 
 Topic pages offer separate flashcard and quiz actions for studied words. Scheduled reviews use due dates, while the difficult-word list supports both automatic additions after incorrect answers and manual bookmarks. New learning preserves the topic sequence and follows each card with a meaning quiz. Review and practice shuffle word order per round. Quiz choices also shuffle per round. Keep the order fixed while a round is active and clear the selected answer, reveal state, and feedback when advancing to a new word.
+
+### Headwords and senses
+
+`vocabulary_headwords` owns the stable headword ID. Each `vocabulary` row represents one sense and references that headword. The migration backfills the relation and the trigger resolves it from normalized spelling for both old and new CSV files. Sense IDs remain the keys for progress, review attempts, and bookmarks. A headword profile groups these senses by part of speech. The old sense URLs still open the selected meaning.
+
+The quiz uses an English example to distinguish senses and shows its Vietnamese translation after the answer. If the part of speech identifies one sense, it can ask directly about that part of speech. If several senses share a part of speech and there is no useful context, self-check avoids grading a valid alternate meaning as wrong. Corpus frequency belongs to the headword and each ranking retains its source and version.
 
 ## Ticket interaction
 
@@ -48,7 +66,11 @@ The site icon was generated for this project and converted to `public/brand-icon
 
 `StudyLoadingContent` renders a compact page-turn animation with the bundled Motion runtime. Loading starts without waiting for a separate animation download. It gives reduced-motion users a static illustration and the same status text.
 
-`AppLink` starts one loader in the root navigation provider. Navigation within the workspace keeps the persistent `WorkspaceShell` header and mobile navigation mounted and shows the loader inside the content area. Full-page transitions use a translucent overlay over the previous view when available. Route fallbacks provide a compact loader for direct visits and yield to the root loader during an app-link transition. `PageReady` publishes the destination's shell state and ends the pending transition. The root layout stays free of authentication reads so route fallbacks can stream.
+`AppLink` marks the destination tab in the persistent `WorkspaceShell`. A translucent book overlay appears after 160 ms on any pending internal navigation, including tab changes. Tab previews skip requests while the server checks the session. Only the destination's `PageReady` publishes the shell state and dismisses the overlay, leaving local skeletons visible for any data still loading. Direct visits use a compact loader during the session check.
+
+Keep the dashboard page and `loading.tsx` together in `src/app/(home)` so the dashboard skeleton appears only at `/`. A root-level fallback can flash during navigation to any tab.
+
+Keep headings, navigation and independent controls outside SWR loading branches. Pass a layout-matched skeleton to `WorkspaceDataStatus` for each missing region. It announces one status for screen readers and offers a local retry when loading fails. Reserve the animated book for navigation. Keep existing content visible during background updates. Topic headers can read the cached overview without requesting it, and word pages use the vocabulary already resolved by the server while progress loads.
 
 ## Working on this Next.js version
 

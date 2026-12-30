@@ -1,20 +1,40 @@
+"use client";
+
+import { NotFoundView } from "@/app/_not-found/components/not-found-view";
+import { useWorkspaceData, type Viewer } from "@/components/workspace-data/use-workspace-data";
+import { WorkspaceDataStatus } from "@/components/workspace-data/workspace-data-view";
 import { SignedInPage } from "@/components/signed-in-page";
 import { Layout } from "@/components/ui/layout";
-import type { getWordProfileModel } from "../lib/get-word-profile-model";
+import { wordProfileHref } from "@/lib/vocabulary-path";
+import type { getWordDetails } from "../lib/get-word-profile-model";
 import { WordDetails } from "./word-details";
 import { WordProfileHero } from "./word-profile-hero";
-import { WordProgress } from "./word-progress";
+import { WordProgress, WordProgressPanel, WordProgressSkeleton } from "./word-progress";
+import { WordSenses } from "./word-senses";
 import styles from "./word-profile.module.css";
 
-export function WordProfile({ email, model }: { email?: string; model: ReturnType<typeof getWordProfileModel> }) {
-  const { word, sourceLink } = model;
+export function CachedWord({ userId, email, initial }: Viewer & { initial: ReturnType<typeof getWordDetails> }) {
+  const { data, error, mutate } = useWorkspaceData(userId, "word", initial.word.id);
+  if (error?.status === 404) return <NotFoundView />;
+  if (error?.status === 401) return null;
+  const { word, senses, sourceLink } = data ?? initial;
 
   return (
-    <SignedInPage email={email} current="library" className={styles.main} navigationKey={`/words/${word.id}`}>
+    <SignedInPage email={email} current="library" className={styles.main} navigationKey={wordProfileHref(word)}>
       <WordProfileHero word={word} />
       <Layout className={styles.profileGrid}>
-        <WordDetails word={word} sourceLink={sourceLink} />
-        <WordProgress model={model} />
+        <Layout className={styles.details}>
+          {senses.length > 1 && <WordSenses active={word} senses={senses} />}
+          <WordDetails word={word} sourceLink={sourceLink} />
+        </Layout>
+        <WordProgressPanel multiple={senses.length > 1}>
+          {data ? <WordProgress model={data} /> : (
+            <WorkspaceDataStatus
+              error={error} retry={() => void mutate()} label="Đang tải tiến độ học…"
+              fallback={<WordProgressSkeleton />}
+            />
+          )}
+        </WordProgressPanel>
       </Layout>
     </SignedInPage>
   );

@@ -1,0 +1,48 @@
+"use client";
+
+import { EmptyState } from "@/components/empty-state";
+import { RoutePreviewContext } from "@/components/navigation-loading-context";
+import { Button } from "@/components/ui/button";
+import { Layout } from "@/components/ui/layout";
+import { Text } from "@/components/ui/typography";
+import { useWorkspaceData } from "./use-workspace-data";
+import type { WorkspaceData } from "@/app/api/workspace/readers";
+import { useContext, type ReactNode } from "react";
+import styles from "./workspace-data-view.module.css";
+
+export function WorkspaceSkeleton({ label, children }: { label: string; children: ReactNode }) {
+  const preview = useContext(RoutePreviewContext);
+  return (
+    <Layout className={styles.placeholder} role={preview ? undefined : "status"} data-workspace-skeleton="">
+      {!preview && <Text className="sr-only">{label}</Text>}
+      <Layout aria-hidden="true">{children}</Layout>
+    </Layout>
+  );
+}
+
+export function WorkspaceDataStatus({ error, retry, label = "Đang tải dữ liệu…", fallback }: {
+  error?: { status?: number };
+  retry: () => void;
+  label?: string;
+  fallback: ReactNode;
+}) {
+  if (!error || error.status === 401) return <WorkspaceSkeleton label={label}>{fallback}</WorkspaceSkeleton>;
+  return (
+    <EmptyState title="Chưa tải được dữ liệu" action={<Button onClick={retry}>Thử lại</Button>}>
+      Kiểm tra kết nối rồi thử lại nhé.
+    </EmptyState>
+  );
+}
+
+export function WorkspaceDataView<V extends keyof WorkspaceData>({ userId, view, id, children, label, fallback }: {
+  userId?: string;
+  view: V;
+  id?: string;
+  label?: string;
+  fallback: ReactNode;
+  children: (data: WorkspaceData[V]) => ReactNode;
+}) {
+  const { data, error, mutate } = useWorkspaceData(userId ?? "", view, id);
+  if (data && error?.status !== 401) return children(data);
+  return <WorkspaceDataStatus error={error} retry={() => void mutate()} label={label} fallback={fallback} />;
+}

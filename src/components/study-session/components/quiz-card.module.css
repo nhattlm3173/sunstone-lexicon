@@ -1,0 +1,22 @@
+.question {
+  display: grid;
+  gap: .5rem;
+  margin-block-end: .8rem;
+}
+
+.question h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.context {
+  margin: 0;
+  padding: .65rem .8rem;
+  border-inline-start: 3px solid var(--paper-line);
+  border-radius: 0 .65rem .65rem 0;
+  background: var(--paper-white);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}

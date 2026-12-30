@@ -1,9 +1,10 @@
 import { notFound, redirect } from "next/navigation";
 import { FocusedStudyView } from "@/components/focused-study-view";
-import { TopicOverview } from "./components/topic-overview";
-import { getTopicModel, getTopicWordList } from "./lib/get-topic-model";
+import { getQuizSessionOptions } from "@/components/study-session/lib/get-quiz-session-options";
+import { CachedTopic } from "./components/topic-overview";
+import { getTopicModel } from "./lib/get-topic-model";
 import { getProgress, getReviewWords, getVocabulary, requireUser } from "@/lib/data";
-import { createQuizSeed } from "@/lib/quiz-shuffle";
+import { createQuizSeed, shuffleWithSeed } from "@/lib/quiz-shuffle";
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +17,9 @@ export default async function LearnPage({ params, searchParams }: {
   const [{ topic: topicParam }, { mode: modeParam }] = await Promise.all([params, searchParams]);
   const mode = modeParam === "new" || modeParam === "cards" || modeParam === "quiz" ? modeParam : undefined;
   const { supabase, user } = await requireUser();
+  if (modeParam === undefined && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(topicParam)) {
+    return <CachedTopic userId={user.id} email={user.email} topicId={topicParam} />;
+  }
   const [words, progress] = await Promise.all([getVocabulary(supabase), getProgress(supabase, user.id)]);
 
   const topicModel = getTopicModel(words, progress, topicParam);
@@ -25,7 +29,9 @@ export default async function LearnPage({ params, searchParams }: {
   if (modeParam !== undefined && !mode) redirect(topicHref);
 
   if (mode) {
-    const sessionWords = mode === "new" ? topicWords.filter((word) => !learned.has(word.id)).slice(0, 10) : studiedWords;
+    const seed = createQuizSeed();
+    const sessionWords = mode === "new" ? topicWords.filter((word) => !learned.has(word.id)).slice(0, 10) :
+      mode === "quiz" && studiedWords.length > 500 ? shuffleWithSeed(studiedWords, seed).slice(0, 500) : studiedWords;
     if (!sessionWords.length) redirect(topicHref);
     const sessionWordIds = new Set(sessionWords.map((word) => word.id));
     const reviewWords = await getReviewWords(supabase, user.id);
@@ -38,8 +44,7 @@ export default async function LearnPage({ params, searchParams }: {
           key={`${topic.topic_id}:${mode}`}
           title={topic.topic}
           words={sessionWords}
-          meanings={[...new Set(words.map((word) => word.meaning_vi))]}
-          shuffleSeed={createQuizSeed()}
+          {...getQuizSessionOptions(words, sessionWords, seed)}
           mode={sessionModes[mode]}
           markedWordIds={markedWordIds}
           returnHref={topicHref}
@@ -47,13 +52,5 @@ export default async function LearnPage({ params, searchParams }: {
     );
   }
 
-  return (
-    <TopicOverview
-      email={user.email}
-      title={topic.topic}
-      studiedCount={studiedWords.length}
-      words={getTopicWordList(topicWords, progress)}
-      topicHref={topicHref}
-    />
-  );
+  return <CachedTopic userId={user.id} email={user.email} topicId={topic.topic_id} />;
 }

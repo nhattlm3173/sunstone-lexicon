@@ -16,7 +16,7 @@ function LoadingBook() {
       <Text className={styles.rightPage} />
       <m.span
         className={styles.movingPage}
-        initial={false}
+        initial={{ rotateY: 0, opacity: 1 }}
         animate={reducedMotion ? undefined : { rotateY: [0, -165, -180], opacity: [1, 1, 0] }}
         transition={{ duration: 1.1, repeat: Infinity, repeatDelay: 0.28, ease: "easeInOut" }}
       />

@@ -18,7 +18,7 @@ function SiteTabs({ current, mobile }: { current?: SiteSection; mobile?: boolean
   return (
     <Layout as="nav" className={mobile ? styles.mobileTabs : `main-nav ${styles.desktopTabs}`} aria-label="Điều hướng chính">
       {sections.map(({ key, href, label, Icon }) => (
-        <Link key={key} href={href} aria-current={current === key ? "page" : undefined}>
+        <Link key={key} href={href} prefetch={true} aria-current={current === key ? "page" : undefined}>
           <Icon size={18} aria-hidden="true" />
           <Text>{label}</Text>
         </Link>

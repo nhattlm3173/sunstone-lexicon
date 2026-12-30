@@ -1,4 +1,4 @@
-.main { display: grid; gap: clamp(.95rem, 2.5vw, 1.65rem); }
+.main { display: grid; align-content: start; gap: clamp(.95rem, 2.5vw, 1.65rem); }
 .intro { display: grid; gap: .5rem; }
 .intro h1 { margin: 0; font-size: clamp(2.65rem, 8.2vw, 5.1rem); letter-spacing: -.075em; }
 .intro p { max-width: 45ch; margin: 0; color: var(--text-muted); }

@@ -5,9 +5,10 @@ import { Item, ItemContent, ItemDescription } from "@/components/ui/item";
 import { List, ListItem } from "@/components/ui/layout";
 import { Text } from "@/components/ui/typography";
 import type { Vocabulary } from "@/lib/types";
+import { wordProfileHref } from "@/lib/vocabulary-path";
 import styles from "./vocabulary-list.module.css";
 
-type VocabularyListItem = Pick<Vocabulary, "id" | "term" | "meaning_vi"> & {
+type VocabularyListItem = Pick<Vocabulary, "id" | "headword_id" | "term" | "meaning_vi"> & {
   part_of_speech?: string;
   tag: string;
   highlightTag?: boolean;
@@ -20,7 +21,7 @@ export function VocabularyList({ words }: { words: VocabularyListItem[] }) {
         {words.map((word) => (
           <ListItem key={word.id}>
             <Item asChild className={styles.row}>
-              <AppLink href={`/words/${word.id}`}>
+              <AppLink href={wordProfileHref(word)}>
                 <ItemContent className={styles.word}>
                   <Text as="strong" lang="en">{word.term}</Text>
                   {word.part_of_speech && <Text lang="en">{word.part_of_speech}</Text>}

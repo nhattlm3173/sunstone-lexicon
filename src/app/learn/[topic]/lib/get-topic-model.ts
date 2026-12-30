@@ -32,8 +32,8 @@ function getWordStatus(progress: Progress | undefined, now: Date, today: number)
 export function getTopicWordList(words: Vocabulary[], progress: Progress[], now = new Date()) {
   const progressById = new Map(progress.map((row) => [row.word_id, row]));
   const today = Date.parse(vietnamDateKey(now));
-  return words.map(({ id, term, part_of_speech, meaning_vi }) => ({
-    id, term, part_of_speech, meaning_vi, studied: progressById.has(id), status: getWordStatus(progressById.get(id), now, today),
+  return words.map(({ id, headword_id, term, part_of_speech, meaning_vi }) => ({
+    id, headword_id, term, part_of_speech, meaning_vi, studied: progressById.has(id), status: getWordStatus(progressById.get(id), now, today),
   }))
     .sort((a, b) => a.term.localeCompare(b.term, "en"));
 }
