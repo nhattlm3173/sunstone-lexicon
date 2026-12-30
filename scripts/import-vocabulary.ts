@@ -18,9 +18,9 @@ const wordSchema = z.object({
   ipa: optionalText,
   collocation: optionalText,
   topic: z.string().trim().min(1).max(80),
-  level: z.enum(["basic", "intermediate", "advanced"]),
+  level: z.enum(["basic", "intermediate", "advanced", "unrated"]),
   source_title: optionalText,
-  source_url: z.union([z.url().refine((value) => ["http:", "https:"].includes(new URL(value).protocol), "URL phải dùng http hoặc https"), z.literal(""), z.null()]).optional().transform((value) => value || null),
+  source_url: z.union([z.literal(""), z.null(), z.url({ protocol: /^https?$/ })]).optional().transform((value) => value || null),
   source_license: optionalText,
 }).strict();
 

@@ -1,9 +1,10 @@
-export type Level = "basic" | "intermediate" | "advanced";
+export type Level = "basic" | "intermediate" | "advanced" | "unrated";
 
 export type Vocabulary = {
   id: string;
   key: string;
   term: string;
+  headword_id?: string;
   part_of_speech: string;
   meaning_vi: string;
   example_en: string | null;
@@ -48,4 +49,5 @@ export const levelLabel: Record<Level, string> = {
   basic: "Cơ bản",
   intermediate: "Trung cấp",
   advanced: "Nâng cao",
+  unrated: "Chưa phân mức",
 };

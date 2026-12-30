@@ -9,7 +9,7 @@ Loading screens use a compact page-turn animation built with Motion. Switching t
 ## Local setup
 
 1. Install dependencies: `npm install`.
-2. Create a Supabase project. Apply [the initial migration](supabase/migrations/20261228000000_initial.sql), [the topic and review list migration](supabase/migrations/20261228000100_vocabulary_topics_and_review_words.sql), and [the confused word pairs migration](supabase/migrations/20261228000200_vocabulary_confusions.sql) in that order through the SQL editor or the Supabase CLI. For an existing database, apply only the migrations it is missing.
+2. Create a Supabase project. Apply [the initial migration](supabase/migrations/20261228000000_initial.sql), [the topic and review list migration](supabase/migrations/20261228000100_vocabulary_topics_and_review_words.sql), [the confused word pairs migration](supabase/migrations/20261228000200_vocabulary_confusions.sql), and [the headword migration](supabase/migrations/20261228000300_vocabulary_headwords.sql) in that order through the SQL editor or the Supabase CLI. For an existing database, apply only the migrations it is missing.
 3. Copy `.env.example` to `.env.local`. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the Supabase project settings. Set `NEXT_PUBLIC_SITE_URL=http://localhost:3000` locally.
 4. In Supabase Auth URL configuration, add `http://localhost:3000/auth/callback` and the production callback URL as allowed redirect URLs. Email/password authentication must be enabled.
 5. Run `npm run dev` and open `http://localhost:3000`.
@@ -27,6 +27,19 @@ npm run validate:vocab -- data/toeic-starter-50.csv
 npm run import:vocab -- data/toeic-starter-50.csv
 ```
 
+### General English and multiple meanings
+
+[`data/vocabulary-context-starter.csv`](data/vocabulary-context-starter.csv) contains original bilingual examples for multiple senses of common words. The [Vietnamese Wiktionary expansion](data/vocabulary-viwiktionary.md) combines general, TOEIC, and business headwords with Vietnamese definitions. Its entries are filtered from dictionary data and the contextual starter is written for practice. The [frequency registry](data/vocabulary-frequency.md) keeps each headword's rank in each source.
+
+After applying the headword migration, validate and import the additional sets. Repeat the same commands to retry a partial import. Each file uses stable sense keys.
+
+```sh
+npm run validate:vocab -- data/vocabulary-context-starter.csv
+npm run validate:vocab -- data/vocabulary-viwiktionary.csv
+npm run import:vocab -- data/vocabulary-context-starter.csv
+npm run import:vocab -- data/vocabulary-viwiktionary.csv
+```
+
 ## Import your own vocabulary
 
 The operator imports from their local machine; there is no public upload endpoint. Copy [`data/vocabulary-template.csv`](data/vocabulary-template.csv) and add rows, or use a JSON array with the same field names. Required fields:
@@ -38,7 +51,7 @@ The operator imports from their local machine; there is no public upload endpoin
 | `part_of_speech` | Part of speech, e.g. `noun` |
 | `meaning_vi` | Vietnamese meaning in the intended context |
 | `topic` | Topic shown in the library |
-| `level` | `basic`, `intermediate`, or `advanced` |
+| `level` | `basic`, `intermediate`, `advanced`, or `unrated` |
 
 Optional columns: `example_en`, `example_vi`, `ipa`, `collocation`, `source_title`, `source_url` (http/https), and `source_license`. Keep the CSV header exactly as in the template. Quote values containing commas or line breaks using normal CSV quoting. Record attribution and license details for content copied from open sources.
 
@@ -56,6 +69,7 @@ Set `SUPABASE_SECRET_KEY` (or the legacy `SUPABASE_SERVICE_ROLE_KEY`) in **local
 - A signed-in learner chooses a topic and studies up to 10 unseen words at a time. Each topic has a stable ID in its URL. Learners can revisit studied words in separate flashcard and quiz modes.
 - To reveal a flashcard, pull one of its four corners toward the center. The torn edge follows the paper as the meaning below is exposed. Clicking **Xé vé xem nghĩa** or activating it with the keyboard also reveals the meaning. Try it on `/demo` without signing in.
 - The library searches English headwords and Vietnamese meanings, including Vietnamese queries without accents. Each word profile shows its meaning, available examples and collocations, and the learner’s progress.
+- Multiple meanings live under one headword and are grouped by part of speech. Use **Luyện các nghĩa** to practice that word. Context questions show the English example first and reveal the Vietnamese translation with feedback. Progress and bookmarks belong to the individual meaning.
 - The quiz asks for the Vietnamese meaning using distractors from the imported set. With only one distinct meaning available, it switches to self-check mode. Feedback appears immediately; answers are sent together at the end of the round. Leaving before finishing discards that round's unsaved answers. If the save fails, the result screen offers a retry using the same attempt IDs.
 - In new-word sessions and scheduled review, correct answers schedule reviews after 1, 3, 7, 14, 30, 60, then 90 days. Incorrect answers return in 10 minutes. The schedule is implemented atomically in the `submit_review` database function, including an idempotent attempt ID.
 - The review page separates scheduled review (up to 20 due words per session) from the learner's list of difficult words. Wrong quiz answers join the list automatically. Learners can also bookmark a word from its card or quiz. A correct answer from the list clears the wrong-answer entry and keeps any bookmark until the learner removes it.
