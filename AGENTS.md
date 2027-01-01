@@ -16,6 +16,15 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
+## Git and release workflow
+
+- Start changes on a topic branch from the latest `dev`. Open a pull request into `dev`. Both `dev` and `main` require pull requests and block force pushes and deletion.
+- Follow the **Only owner can merge** ruleset on both protected branches. Use merge access through pull requests. The separate branch rulesets still enforce their checks.
+- Keep pull requests into `dev` up to date with `dev`. Wait for **Lint and build** to pass, then use **Squash** or **Rebase** to preserve linear history.
+- Release through a pull request from `dev` in this repository into `main`. Wait for **Lint and build** and **Release source** to pass, then use **Merge** to create a merge commit. GitHub requires zero approving reviews on both branches.
+- Cloudflare Workers Builds deploys the preview Worker from `dev` and production from `main` after merge. **Cloudflare Build Status** reports those results in GitHub Actions.
+- `dev` is the default branch. GitHub automatically deletes eligible pull request source branches after merge. See the [GitHub workflow in the README](README.md#github-workflow) for the rulesets and check names.
+
 ## Project conventions
 
 Read `docs/architecture-and-lessons.md` for the reasoning and tradeoffs behind these rules.
