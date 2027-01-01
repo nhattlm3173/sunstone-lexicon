@@ -1,6 +1,7 @@
 "use client";
 
 import { Layout } from "@/components/ui/layout";
+import { DataState } from "@/components/data-state";
 import { Text } from "@/components/ui/typography";
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -35,7 +36,7 @@ export function DataTable<T>({ rows, columns, getRowId, caption, emptyMessage = 
       <TableBody>
         {loading ? Array.from({ length: 3 }, (_, index) => <TableRow key={index}>{columns.map((column) => <TableCell key={column.id}><Skeleton className="h-4 w-4/5" /></TableCell>)}</TableRow>)
           : visibleRows.length ? visibleRows.map((row) => <TableRow key={getRowId(row)}>{columns.map((column) => <TableCell key={column.id}>{column.cell(row)}</TableCell>)}</TableRow>)
-            : <TableRow><TableCell colSpan={Math.max(1, columns.length)} className="data-table-empty">{emptyMessage}</TableCell></TableRow>}
+            : <TableRow><TableCell colSpan={Math.max(1, columns.length)} className="whitespace-normal"><DataState title={emptyMessage} /></TableCell></TableRow>}
       </TableBody>
     </Table>
     {!loading && pageCount > 1 && <Layout as="nav" className="data-table-pages" aria-label="Phân trang bảng dữ liệu">

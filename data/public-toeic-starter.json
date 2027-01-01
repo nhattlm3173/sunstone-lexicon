@@ -2,6 +2,7 @@
   "tsl-memo": {
     "term": "memo",
     "topic": "Văn phòng & lịch họp",
+    "level": "basic",
     "ipa": "",
     "part": "noun",
     "meaning": "thông báo nội bộ ngắn",
@@ -17,6 +18,7 @@
   "tsl-workshop": {
     "term": "workshop",
     "topic": "Văn phòng & lịch họp",
+    "level": "basic",
     "ipa": "",
     "part": "noun",
     "meaning": "buổi học thực hành",
@@ -32,6 +34,7 @@
   "tsl-deadline": {
     "term": "deadline",
     "topic": "Văn phòng & lịch họp",
+    "level": "basic",
     "ipa": "",
     "part": "noun",
     "meaning": "hạn chót",
@@ -47,6 +50,7 @@
   "tsl-seminar": {
     "term": "seminar",
     "topic": "Văn phòng & lịch họp",
+    "level": "intermediate",
     "ipa": "",
     "part": "noun",
     "meaning": "buổi hội thảo chuyên đề",
@@ -62,6 +66,7 @@
   "tsl-notify": {
     "term": "notify",
     "topic": "Văn phòng & lịch họp",
+    "level": "intermediate",
     "ipa": "",
     "part": "verb",
     "meaning": "thông báo cho ai biết",
@@ -77,6 +82,7 @@
   "tsl-postpone": {
     "term": "postpone",
     "topic": "Văn phòng & lịch họp",
+    "level": "intermediate",
     "ipa": "",
     "part": "verb",
     "meaning": "hoãn sang thời điểm muộn hơn",
@@ -92,6 +98,7 @@
   "tsl-reschedule": {
     "term": "reschedule",
     "topic": "Văn phòng & lịch họp",
+    "level": "intermediate",
     "ipa": "",
     "part": "verb",
     "meaning": "đổi lịch đã hẹn",
@@ -107,6 +114,7 @@
   "tsl-attendee": {
     "term": "attendee",
     "topic": "Văn phòng & lịch họp",
+    "level": "intermediate",
     "ipa": "",
     "part": "noun",
     "meaning": "người tham dự sự kiện",
@@ -122,6 +130,7 @@
   "tsl-venue": {
     "term": "venue",
     "topic": "Văn phòng & lịch họp",
+    "level": "intermediate",
     "ipa": "",
     "part": "noun",
     "meaning": "địa điểm tổ chức sự kiện",
@@ -137,6 +146,7 @@
   "tsl-correspondence": {
     "term": "correspondence",
     "topic": "Văn phòng & lịch họp",
+    "level": "advanced",
     "ipa": "",
     "part": "noun",
     "meaning": "thư từ trao đổi",
@@ -152,6 +162,7 @@
   "tsl-supervisor": {
     "term": "supervisor",
     "topic": "Tuyển dụng & nhân sự",
+    "level": "basic",
     "ipa": "",
     "part": "noun",
     "meaning": "người quản lý trực tiếp",
@@ -167,6 +178,7 @@
   "tsl-resume-noun": {
     "term": "résumé",
     "topic": "Tuyển dụng & nhân sự",
+    "level": "basic",
     "ipa": "",
     "part": "noun",
     "meaning": "bản tóm tắt kinh nghiệm và kỹ năng để xin việc",
@@ -182,6 +194,7 @@
   "tsl-applicant": {
     "term": "applicant",
     "topic": "Tuyển dụng & nhân sự",
+    "level": "basic",
     "ipa": "",
     "part": "noun",
     "meaning": "người nộp đơn ứng tuyển",
@@ -197,6 +210,7 @@
   "tsl-eligible": {
     "term": "eligible",
     "topic": "Tuyển dụng & nhân sự",
+    "level": "intermediate",
     "ipa": "",
     "part": "adjective",
     "meaning": "đủ điều kiện",
@@ -212,6 +226,7 @@
   "tsl-overtime": {
     "term": "overtime",
     "topic": "Tuyển dụng & nhân sự",
+    "level": "basic",
     "ipa": "",
     "part": "noun",
     "meaning": "thời gian làm thêm ngoài giờ",
@@ -227,6 +242,7 @@
   "tsl-trainee": {
     "term": "trainee",
     "topic": "Tuyển dụng & nhân sự",
+    "level": "intermediate",
     "ipa": "",
     "part": "noun",
     "meaning": "người đang được đào tạo để làm việc",
@@ -242,6 +258,7 @@
   "tsl-intern": {
     "term": "intern",
     "topic": "Tuyển dụng & nhân sự",
+    "level": "basic",
     "ipa": "",
     "part": "noun",
     "meaning": "thực tập sinh",
@@ -257,6 +274,7 @@
   "tsl-vacancy": {
     "term": "vacancy",
     "topic": "Tuyển dụng & nhân sự",
+    "level": "intermediate",
     "ipa": "",
     "part": "noun",
     "meaning": "vị trí việc làm còn trống",
@@ -272,6 +290,7 @@
   "tsl-orientation": {
     "term": "orientation",
     "topic": "Tuyển dụng & nhân sự",
+    "level": "intermediate",
     "ipa": "",
     "part": "noun",
     "meaning": "buổi giới thiệu và hướng dẫn cho nhân viên mới",
@@ -287,6 +306,7 @@
   "tsl-recruitment": {
     "term": "recruitment",
     "topic": "Tuyển dụng & nhân sự",
+    "level": "intermediate",
     "ipa": "",
     "part": "noun",
     "meaning": "việc tuyển dụng nhân sự",
@@ -302,6 +322,7 @@
   "tsl-refund": {
     "term": "refund",
     "topic": "Đơn hàng & vận chuyển",
+    "level": "basic",
     "ipa": "",
     "part": "noun",
     "meaning": "khoản tiền được hoàn lại",
@@ -317,6 +338,7 @@
   "tsl-goods": {
     "term": "goods",
     "topic": "Đơn hàng & vận chuyển",
+    "level": "basic",
     "ipa": "",
     "part": "plural noun",
     "meaning": "hàng hóa",
@@ -332,6 +354,7 @@
   "tsl-shipment": {
     "term": "shipment",
     "topic": "Đơn hàng & vận chuyển",
+    "level": "intermediate",
     "ipa": "",
     "part": "noun",
     "meaning": "lô hàng được gửi đi",
@@ -347,6 +370,7 @@
   "tsl-warranty": {
     "term": "warranty",
     "topic": "Đơn hàng & vận chuyển",
+    "level": "intermediate",
     "ipa": "",
     "part": "noun",
     "meaning": "chế độ bảo hành",
@@ -362,6 +386,7 @@
   "tsl-inventory": {
     "term": "inventory",
     "topic": "Đơn hàng & vận chuyển",
+    "level": "intermediate",
     "ipa": "",
     "part": "noun",
     "meaning": "lượng hàng tồn kho",
@@ -377,6 +402,7 @@
   "tsl-warehouse": {
     "term": "warehouse",
     "topic": "Đơn hàng & vận chuyển",
+    "level": "basic",
     "ipa": "",
     "part": "noun",
     "meaning": "nhà kho",
@@ -392,6 +418,7 @@
   "tsl-defective": {
     "term": "defective",
     "topic": "Đơn hàng & vận chuyển",
+    "level": "intermediate",
     "ipa": "",
     "part": "adjective",
     "meaning": "có lỗi hoặc không hoạt động đúng",
@@ -407,6 +434,7 @@
   "tsl-retailer": {
     "term": "retailer",
     "topic": "Đơn hàng & vận chuyển",
+    "level": "intermediate",
     "ipa": "",
     "part": "noun",
     "meaning": "đơn vị bán lẻ",
@@ -422,6 +450,7 @@
   "tsl-distributor": {
     "term": "distributor",
     "topic": "Đơn hàng & vận chuyển",
+    "level": "advanced",
     "ipa": "",
     "part": "noun",
     "meaning": "nhà phân phối",
@@ -437,6 +466,7 @@
   "tsl-dispatch": {
     "term": "dispatch",
     "topic": "Đơn hàng & vận chuyển",
+    "level": "advanced",
     "ipa": "",
     "part": "verb",
     "meaning": "gửi hàng đi",
@@ -452,6 +482,7 @@
   "tsl-airport": {
     "term": "airport",
     "topic": "Đi lại & du lịch",
+    "level": "basic",
     "ipa": "",
     "part": "noun",
     "meaning": "sân bay",
@@ -467,6 +498,7 @@
   "tsl-reservation": {
     "term": "reservation",
     "topic": "Đi lại & du lịch",
+    "level": "basic",
     "ipa": "",
     "part": "noun",
     "meaning": "việc đặt chỗ trước",
@@ -482,6 +514,7 @@
   "tsl-fare": {
     "term": "fare",
     "topic": "Đi lại & du lịch",
+    "level": "basic",
     "ipa": "",
     "part": "noun",
     "meaning": "giá vé đi lại",
@@ -497,6 +530,7 @@
   "tsl-luggage": {
     "term": "luggage",
     "topic": "Đi lại & du lịch",
+    "level": "basic",
     "ipa": "",
     "part": "noun",
     "meaning": "hành lý",
@@ -512,6 +546,7 @@
   "tsl-destination": {
     "term": "destination",
     "topic": "Đi lại & du lịch",
+    "level": "basic",
     "ipa": "",
     "part": "noun",
     "meaning": "điểm đến",
@@ -527,6 +562,7 @@
   "tsl-departure": {
     "term": "departure",
     "topic": "Đi lại & du lịch",
+    "level": "intermediate",
     "ipa": "",
     "part": "noun",
     "meaning": "sự khởi hành",
@@ -542,6 +578,7 @@
   "tsl-itinerary": {
     "term": "itinerary",
     "topic": "Đi lại & du lịch",
+    "level": "advanced",
     "ipa": "",
     "part": "noun",
     "meaning": "lịch trình chuyến đi",
@@ -557,6 +594,7 @@
   "tsl-terminal": {
     "term": "terminal",
     "topic": "Đi lại & du lịch",
+    "level": "intermediate",
     "ipa": "",
     "part": "noun",
     "meaning": "nhà ga hành khách",
@@ -572,6 +610,7 @@
   "tsl-shuttle": {
     "term": "shuttle",
     "topic": "Đi lại & du lịch",
+    "level": "intermediate",
     "ipa": "",
     "part": "noun",
     "meaning": "xe đưa đón theo tuyến",
@@ -587,6 +626,7 @@
   "tsl-commute": {
     "term": "commute",
     "topic": "Đi lại & du lịch",
+    "level": "intermediate",
     "ipa": "",
     "part": "verb",
     "meaning": "đi lại giữa nhà và nơi làm việc",
@@ -602,6 +642,7 @@
   "tsl-invoice": {
     "term": "invoice",
     "topic": "Tài chính & kế toán",
+    "level": "basic",
     "ipa": "",
     "part": "noun",
     "meaning": "hóa đơn yêu cầu thanh toán",
@@ -617,6 +658,7 @@
   "tsl-accountant": {
     "term": "accountant",
     "topic": "Tài chính & kế toán",
+    "level": "basic",
     "ipa": "",
     "part": "noun",
     "meaning": "kế toán viên",
@@ -632,6 +674,7 @@
   "tsl-receipt": {
     "term": "receipt",
     "topic": "Tài chính & kế toán",
+    "level": "basic",
     "ipa": "",
     "part": "noun",
     "meaning": "biên lai thanh toán",
@@ -647,6 +690,7 @@
   "tsl-audit": {
     "term": "audit",
     "topic": "Tài chính & kế toán",
+    "level": "intermediate",
     "ipa": "",
     "part": "noun",
     "meaning": "cuộc kiểm toán",
@@ -662,6 +706,7 @@
   "tsl-transaction": {
     "term": "transaction",
     "topic": "Tài chính & kế toán",
+    "level": "intermediate",
     "ipa": "",
     "part": "noun",
     "meaning": "giao dịch",
@@ -677,6 +722,7 @@
   "tsl-overdue": {
     "term": "overdue",
     "topic": "Tài chính & kế toán",
+    "level": "intermediate",
     "ipa": "",
     "part": "adjective",
     "meaning": "quá hạn",
@@ -692,6 +738,7 @@
   "tsl-deduction": {
     "term": "deduction",
     "topic": "Tài chính & kế toán",
+    "level": "advanced",
     "ipa": "",
     "part": "noun",
     "meaning": "khoản khấu trừ",
@@ -707,6 +754,7 @@
   "tsl-reimburse": {
     "term": "reimburse",
     "topic": "Tài chính & kế toán",
+    "level": "intermediate",
     "ipa": "",
     "part": "verb",
     "meaning": "hoàn lại chi phí đã chi",
@@ -722,6 +770,7 @@
   "tsl-dividend": {
     "term": "dividend",
     "topic": "Tài chính & kế toán",
+    "level": "advanced",
     "ipa": "",
     "part": "noun",
     "meaning": "cổ tức",
@@ -737,6 +786,7 @@
   "tsl-payable": {
     "term": "payable",
     "topic": "Tài chính & kế toán",
+    "level": "advanced",
     "ipa": "",
     "part": "adjective",
     "meaning": "phải thanh toán",

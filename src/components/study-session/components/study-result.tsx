@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { ActionLink } from "@/components/action-link";
-import { Alert, AlertAction, AlertTitle } from "@/components/ui/alert";
+import { DataState } from "@/components/data-state";
 import { Button } from "@/components/ui/button";
 import { Layout } from "@/components/ui/layout";
 import { Heading, Text } from "@/components/ui/typography";
@@ -38,7 +38,7 @@ export function StudyResult({
 }: Props) {
   const reduceMotion = useReducedMotion();
   const cardsOnly = mode === "cards";
-  const title = saveError ? "Chưa lưu được lượt học" : savePending ? "Đang lưu kết quả…" : resultTitles[mode];
+  const title = saveError ? "Kết quả lượt học" : savePending ? "Đang lưu kết quả…" : resultTitles[mode];
 
   return (
     <Layout className="session-result">
@@ -56,10 +56,7 @@ export function StudyResult({
         {savesProgress && correctCount < wordCount && <Text as="p">Từ chưa nhớ sẽ xuất hiện lại sớm hơn trong phần ôn tập.</Text>}
         {savePending && <Text as="p" role="status">Đang lưu toàn bộ câu trả lời của lượt này.</Text>}
         {saveError && (
-          <Alert className="session-error" variant="destructive">
-            <AlertTitle>{saveError}</AlertTitle>
-            <AlertAction><Button variant="outline" onClick={onRetrySave}>Thử lưu lại</Button></AlertAction>
-          </Alert>
+          <DataState heading="h2" title="Chưa lưu được lượt học" hint={saveError} retry={onRetrySave} retryLabel="Thử lưu lại" />
         )}
         {saved && (
           <Layout className="complete-actions">

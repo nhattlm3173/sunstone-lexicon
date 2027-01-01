@@ -1,19 +1,27 @@
 import { BookOpen, Bookmark, Layers } from "lucide-react";
 import { CatalogStatus } from "@/components/catalog-status";
-import { CabinetMessage } from "@/components/cabinet-message";
-import { CabinetEmpty } from "@/components/virtual-cabinet";
+import { LoadMoreError } from "@/components/data-state";
 import { useListEnd } from "@/components/hooks/use-list-end";
 import { useSearchPage } from "@/components/hooks/use-search-page";
 import { PaperHeading, PaperPanel } from "@/components/paper";
 import { Label } from "@/components/ui/label";
 import { Layout } from "@/components/ui/layout";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Text } from "@/components/ui/typography";
 import { SearchInput } from "@/components/vocabulary-search";
 import type { PracticeScope } from "../lib/get-practice-model";
 import styles from "./practice-view.module.css";
 
 const scopeIcons = { learned: BookOpen, difficult: Bookmark, topic: Layers };
+
+export function PracticeScopesSkeleton() {
+  return (
+    <Layout className="grid gap-1.5" aria-hidden="true">
+      {Array.from({ length: 6 }, (_, index) => <Skeleton key={index} className="h-11 rounded-xl" />)}
+    </Layout>
+  );
+}
 
 export function PracticeScopePicker({ userId, selected, onSelect }: {
   userId: string;
@@ -33,17 +41,19 @@ export function PracticeScopePicker({ userId, selected, onSelect }: {
       <Text as="p" id="practice-scope-description">Luyện theo chủ đề dùng những từ bạn đã học trong bộ đó.</Text>
       <SearchInput value={search.value} onChange={search.setValue} busy={search.busy} label="Tìm nhóm từ để luyện" placeholder="Ví dụ: đi lại, tài chính" />
       <Layout ref={setRoot} key={search.resetKey} className={styles.scopeScroll}>
-        <RadioGroup value={selected} onValueChange={changeScope} aria-labelledby="practice-scope-title"
-          aria-describedby="practice-scope-description" className={styles.scopes} orientation="vertical">
-          {search.entries.map((scope) => <ScopeOption key={scope.id} scope={scope} selected={scope.id === selected} />)}
-        </RadioGroup>
-        {search.retryPage && <CabinetEmpty>
-          <CabinetMessage title="Chưa tải được thêm nhóm từ" hint="Bạn thử tải lại sau vài giây nhé." retry={search.retryPage} />
-        </CabinetEmpty>}
+        {search.loading ? <PracticeScopesSkeleton /> : search.entries.length > 0 && (
+          <RadioGroup value={selected} onValueChange={changeScope} aria-labelledby="practice-scope-title"
+            aria-describedby="practice-scope-description" className={styles.scopes} orientation="vertical">
+            {search.entries.map((scope) => <ScopeOption key={scope.id} scope={scope} selected={scope.id === selected} />)}
+          </RadioGroup>
+        )}
+        {search.retryPage && <LoadMoreError retry={search.retryPage} />}
         {search.hasMore && <Layout ref={setEnd} aria-hidden="true" className="h-px" />}
       </Layout>
-      {!search.loading && !search.error && search.entries.length === 0 && <Text role="status">Không tìm thấy nhóm từ phù hợp.</Text>}
-      <CatalogStatus result={search} />
+      <CatalogStatus result={search} empty={search.query
+        ? { title: "Không tìm thấy nhóm từ phù hợp", hint: "Thử tìm theo tên chủ đề khác." }
+        : { title: "Chưa có nhóm từ để luyện", hint: "Học từ mới hoặc đánh dấu từ khó để tạo một lượt luyện nhanh." }}
+      />
     </PaperPanel>
   );
 }

@@ -31,7 +31,7 @@ export default async function ReviewPage({ searchParams }: ReviewProps) {
   const query = await searchParams;
   const { db, user } = await requireUser();
   const mode = reviewModes.find((candidate) => candidate === query.mode);
-  if (!mode) return <CachedReview userId={user.id} email={user.email} />;
+  if (!mode) return <CachedReview userId={user.id} displayName={user.name} />;
   if (mode === "practice" && typeof query.topic === "string") {
     const [topic] = await getTopicVocabulary(db, query.topic);
     if (topic) redirect(topicHref(topic.topic_id, "quiz"));

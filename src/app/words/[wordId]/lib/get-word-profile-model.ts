@@ -1,3 +1,4 @@
+import { getStudyNotes } from "@/lib/public-vocabulary";
 import { locales } from "@/lib/app-config";
 import { getHeadwordKey } from "@/components/study-session/lib/quiz-question";
 import { dueWordIds } from "@/lib/data";
@@ -32,7 +33,8 @@ export function getWordDetails(word: Vocabulary, words: Vocabulary[]) {
     if (!senses.has(key)) senses.set(key, other);
   }
 
-  return { word, senses: [...senses.values()], sourceLink: getSourceLink(word.source_url) };
+  const { note, ipa, extraExample } = getStudyNotes(word);
+  return { word: { ...word, ipa: word.ipa || ipa || null }, note, extraExample, senses: [...senses.values()], sourceLink: getSourceLink(word.source_url) };
 }
 
 export function getWordProfileModel(word: Vocabulary, words: Vocabulary[], progress: Progress[], reviewWords: ReviewWord[]) {

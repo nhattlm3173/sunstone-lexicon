@@ -34,7 +34,7 @@ export default async function LearnPage({ params, searchParams }: LearnProps) {
   const mode = isTopicStudyMode(modeParam) ? modeParam : undefined;
   const { db, user } = await requireUser();
   if (modeParam === undefined && topicParam === topicParam.toLowerCase() && uuidPattern.test(topicParam)) {
-    return <CachedTopic userId={user.id} email={user.email} topicId={topicParam} />;
+    return <CachedTopic userId={user.id} displayName={user.name} topicId={topicParam} />;
   }
   const words = await getTopicVocabulary(db, topicParam);
   const progress = await getProgress(db, user.id, words);
@@ -74,5 +74,5 @@ export default async function LearnPage({ params, searchParams }: LearnProps) {
     );
   }
 
-  return <CachedTopic userId={user.id} email={user.email} topicId={topic.topic_id} />;
+  return <CachedTopic userId={user.id} displayName={user.name} topicId={topic.topic_id} />;
 }

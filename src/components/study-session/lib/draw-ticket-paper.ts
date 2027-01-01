@@ -29,7 +29,7 @@ const palettes = new WeakMap<HTMLCanvasElement, { dark: boolean; colors: TicketP
 
 function getTicketPalette(canvas: HTMLCanvasElement) {
   const root = document.documentElement;
-  const dark = root.classList.contains("dark");
+  const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
   const cached = palettes.get(canvas);
   if (cached?.dark === dark) return cached.colors;
 

@@ -3,12 +3,12 @@ import { PageMain } from "@/components/page-main";
 import type { SiteSection } from "@/components/workspace-navigation";
 
 type SignedInPageProps = Omit<ComponentProps<typeof PageMain>, "navigationKey" | "layout" | "workspace"> & {
-  email?: string;
+  displayName?: string;
   current: SiteSection;
   navigationKey: string;
   layout?: "standard" | "container";
 };
 
-export function SignedInPage({ current, email, ...main }: SignedInPageProps) {
-  return <PageMain {...main} workspace={{ current, email }} />;
+export function SignedInPage({ current, displayName, ...main }: SignedInPageProps) {
+  return <PageMain {...main} workspace={{ current, displayName }} />;
 }

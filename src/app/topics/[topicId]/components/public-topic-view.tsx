@@ -8,7 +8,6 @@ import { Disclosure } from "@/components/ui/disclosure";
 import { List, ListItem } from "@/components/ui/layout";
 import { Text } from "@/components/ui/typography";
 import { appRoutes } from "@/lib/app-config";
-import { readPublicWords } from "@/lib/public-catalog-data";
 import { publicTopicHref, type PublicTopic } from "@/lib/public-vocabulary";
 import { getTopicAppearance } from "@/lib/topic-appearance";
 
@@ -21,7 +20,7 @@ export function PublicTopicView({ topic }: { topic: PublicTopic }) {
         <Text as="p" className="mt-3 max-w-xl">{topic.intro}</Text>
       </TopicHero>}
     >
-      <PublicVocabularySearch topicId={topic.id} initialPage={readPublicWords("", undefined, topic)} />
+      <PublicVocabularySearch topicId={topic.id} />
       {topic.checks.length > 0 && (
         <ContentSection id="public-topic-check" title="Tự kiểm tra">
           <List className={styles.checks}>

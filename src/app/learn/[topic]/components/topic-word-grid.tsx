@@ -2,8 +2,8 @@
 
 import { useId } from "react";
 import { ContentSection } from "@/components/content-section";
-import { CatalogStatus } from "@/components/catalog-status";
-import { VocabularyCabinet, VocabularyCabinetEmpty, VocabularyCabinetSkeleton } from "@/components/vocabulary-cabinet";
+import { CatalogStatus, noWordMatches } from "@/components/catalog-status";
+import { VocabularyCabinet, VocabularyCabinetSkeleton } from "@/components/vocabulary-cabinet";
 import { SearchInput } from "@/components/vocabulary-search";
 import { Label } from "@/components/ui/label";
 import { Layout } from "@/components/ui/layout";
@@ -27,6 +27,11 @@ export function TopicWordGridSkeleton() {
 export function TopicWordGrid({ title, userId, topicId }: { title: string; userId: string; topicId: string }) {
   const filterId = useId();
   const { filter, filters, selectFilter, search } = useTopicWordFilter(userId, topicId);
+  const empty = {
+    all: { title: "Chủ đề này chưa có từ", hint: "Thử mở một chủ đề khác." },
+    studied: { title: "Chưa có từ đã học", hint: "Chọn bộ lọc khác để xem thêm từ." },
+    new: { title: "Đã xem hết từ mới", hint: "Chọn bộ lọc khác để xem thêm từ." },
+  };
 
   return (
     <ContentSection id="topic-words" className={styles.words} title={title} meta={!search.loading && !search.error ? <Text role="status">{search.total} từ</Text> : undefined}>
@@ -40,10 +45,11 @@ export function TopicWordGrid({ title, userId, topicId }: { title: string; userI
         ))}
       </RadioGroup>
       {search.entries.length ? <VocabularyCabinet labelledBy="topic-words" resetKey={search.resetKey} words={search.entries} paging={search} />
-        : search.loading ? <VocabularyCabinetSkeleton />
-          : !search.error && (search.query ? <VocabularyCabinetEmpty hint="Thử từ khác hoặc đổi bộ lọc." />
-            : <VocabularyCabinetEmpty title={filter === "studied" ? "Chưa có từ đã học" : "Đã xem hết từ mới"} hint="Chọn bộ lọc khác để xem thêm từ." />)}
-      <CatalogStatus result={search} />
+        : search.loading && <VocabularyCabinetSkeleton />}
+      <CatalogStatus result={search} inCabinet empty={search.query
+        ? { ...noWordMatches, hint: "Thử từ khác hoặc đổi bộ lọc." }
+        : empty[filter]}
+      />
     </ContentSection>
   );
 }

@@ -13,6 +13,7 @@ const words = rows.map((row) => {
   return [row.key, {
     term: row.term,
     topic: row.topic,
+    level: row.level,
     ipa: row.ipa,
     part: row.part_of_speech,
     meaning: row.meaning_vi,

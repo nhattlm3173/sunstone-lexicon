@@ -20,7 +20,7 @@ export function RegisterForm() {
           <FormItem>
             <FormLabel>Nhập lại mật khẩu</FormLabel>
             <FormControl>
-              <PasswordInput {...field} autoComplete="new-password" showLabel="Hiện mật khẩu nhập lại" hideLabel="Ẩn mật khẩu nhập lại" required />
+              <PasswordInput {...field} autoComplete="new-password" placeholder="Gõ lại mật khẩu" showLabel="Hiện mật khẩu nhập lại" hideLabel="Ẩn mật khẩu nhập lại" required />
             </FormControl>
             <FormMessage />
           </FormItem>
@@ -28,7 +28,7 @@ export function RegisterForm() {
         <FormField control={form.control} name="name" render={({ field }) => (
           <FormItem>
             <FormLabel>Tên (không bắt buộc)</FormLabel>
-            <FormControl><Input {...field} autoComplete="name" /></FormControl>
+            <FormControl><Input {...field} autoComplete="name" placeholder="Ví dụ: Minh Anh" /></FormControl>
             <FormMessage />
           </FormItem>
         )} />

@@ -3,6 +3,11 @@
   --workspace-footer-space: 0px;
 }
 
+/* Keep flying folders within the full page, outside the centered content column. */
+.shell:has(> :global(.guest-desk), [data-filing]) {
+  overflow: clip;
+}
+
 .shell:not([data-inline-pending]):not(:has([data-workspace-page])) > :is(.header, .footer) {
   display: none;
 }
@@ -82,8 +87,8 @@
   color: var(--primary);
 }
 
-.email {
-  max-width: 118px;
+.displayName {
+  max-width: 14rem;
   overflow: hidden;
   color: var(--text-muted);
   font-size: .75rem;
@@ -110,11 +115,17 @@
     justify-content: space-between;
   }
 
-  .desktopTabs, .email {
+  .headerInner :global(.brand) { white-space: normal; gap: 6px; }
+  .headerInner { gap: 8px; }
+  .account :global(.icon-button) { flex: none; }
+  .desktopTabs {
     display: none;
   }
 
+  .displayName { max-width: 34vw; font-size: .72rem; }
+  .displayName strong { display: block; overflow: hidden; text-overflow: ellipsis; }
   .account {
+    gap: 2px;
     padding-inline-start: 0;
     border-inline-start: 0;
   }

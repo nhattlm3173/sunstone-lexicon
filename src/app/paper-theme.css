@@ -56,8 +56,10 @@
 .guest-hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem); margin-top: clamp(2rem, 6vw, 4.3rem); }
 .guest-hero-copy .paper-heading { max-width: 11ch; font-size: clamp(2.9rem, 7.4vw, 6rem); line-height: 1.02; }
 .guest-hero-copy > p { max-width: 38ch; margin: 1.35rem 0; color: var(--ink); }
-.guest-vocabulary-link { display: inline-block; margin: .6rem 0 .6rem .85rem; }
-.guest-demo-note { display: inline-block; margin-inline-start: .85rem; color: var(--ink); font-size: .8rem; }
+.guest-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+.guest-actions .guest-vocabulary-link { border: 1px solid var(--primary); border-radius: 2rem; color: var(--primary); background: var(--paper-white); }
+.guest-actions .guest-vocabulary-link:hover { background: var(--accent-soft); }
+.guest-demo-note { display: block; max-width: 44ch; margin-top: .75rem; color: var(--ink); font-size: .8rem; }
 .desk-papers { container-type: inline-size; position: relative; isolation: isolate; width: min(100%, 25rem); aspect-ratio: 1.06; justify-self: center; }
 .desk-paper { position: absolute; display: flex; flex-direction: column; justify-content: flex-start; min-width: 0; left: 1%; top: 15%; width: 49%; min-height: 57%; padding: 4.6%; border-radius: 1.05rem; color: var(--ink); box-shadow: 0 10px 24px color-mix(in srgb, var(--shadow-color) 18%, transparent); overflow-wrap: anywhere; }
 .desk-paper small { padding-bottom: .3rem; border-bottom: 1px dashed currentColor; font-size: clamp(.55rem, 3.5cqw, .83rem); font-weight: 800; }
@@ -97,9 +99,6 @@
 .auth-desk-copy .brand-mark { width: min(12rem, 68%); }
 .auth-desk-panel .auth-card { margin: 0; width: 100%; padding: clamp(1.6875rem, 5vw, 3rem); box-shadow: var(--shadow); }
 .auth-desk > .back-link { margin-bottom: .5rem; }
-.not-found-desk { margin-top: 2rem; display: grid; grid-template-columns: minmax(0,1fr) minmax(8rem, .48fr); align-items: center; gap: 1.5rem; }
-.not-found-desk p { max-width: 35ch; margin: .65rem 0 1.25rem; }
-.not-found-desk .brand-mark { justify-self: center; width: min(100%, 12rem); }
 
 body:has(.focused-main) { background: var(--paper-blue); }
 .focused-main .session-exit, .focused-main .session-count, .focused-main .demo-note { color: var(--ink); }
@@ -131,7 +130,6 @@ body:has(.focused-main) { background: var(--paper-blue); }
   .guest-hero-copy .paper-heading { font-size: clamp(2.5rem, 9vw, 4rem); }
   .guest-hero-copy > p { margin: .85rem 0 1.1rem; }
   .guest-hero-grid .desk-papers { width: min(76%, 13rem); }
-  .guest-demo-note { margin-inline-start: .45rem; font-size: .74rem; }
   .dashboard-hero-grid { grid-template-columns: 1fr; gap: .65rem; }
   .dashboard-main-hero { grid-template-columns: minmax(0, 1fr); min-height: 200px; gap: .35rem; }
   .dashboard-main-hero .paper-heading { font-size: clamp(2rem, 7.65vw, 3rem); }
@@ -145,13 +143,20 @@ body:has(.focused-main) { background: var(--paper-blue); }
   .auth-desk-copy { display: grid; grid-template-columns: 1fr minmax(65px, .34fr); align-items: center; column-gap: .5rem; }
   .auth-desk-copy .paper-heading, .auth-desk-copy p { grid-column: 1; }
   .auth-desk-copy .brand-mark { grid-column: 2; grid-row: 1 / span 2; width: 100%; }
-  .not-found-desk { grid-template-columns: 1fr; margin-top: 1rem; }
-  .not-found-desk .brand-mark { width: 8rem; }
+}
+@media (max-width: 460px) {
+  .guest-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+  .guest-actions .action-link { gap: .35rem; padding-inline: .4rem; font-size: .8rem; }
+  .guest-demo-note { font-size: .74rem; }
+  .guest-hero-grid .desk-papers { width: 11.5rem; }
 }
 @media (max-width: 370px) {
+  .auth-desk-panel .auth-card { padding-inline: 1rem; }
+  .guest-hero-copy .paper-heading { font-size: 2.15rem; }
+  .guest-actions { grid-template-columns: 1fr; }
+  .guest-actions .action-link { width: 100%; }
   .guest-topbar { gap: .5rem; }
   .guest-topbar .brand { gap: .4rem; font-size: .875rem; }
-  .guest-demo-note { display: block; margin: .5rem 0 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

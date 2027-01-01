@@ -1,3 +1,4 @@
+import { partLabel } from "@/lib/part-of-speech";
 import { locales } from "@/lib/app-config";
 import { ArrowRight } from "lucide-react";
 import { ActionLink } from "@/components/action-link";
@@ -10,11 +11,6 @@ import type { Vocabulary } from "@/lib/types";
 import { wordProfileHref } from "@/lib/vocabulary-path";
 import styles from "@/components/word-profile.module.css";
 
-const parts = new Map([
-  ["noun", "Danh từ"], ["verb", "Động từ"], ["adjective", "Tính từ"], ["adverb", "Trạng từ"],
-  ["pronoun", "Đại từ"], ["preposition", "Giới từ"], ["conjunction", "Liên từ"], ["interjection", "Thán từ"],
-  ["determiner", "Từ hạn định"], ["phrasal verb", "Cụm động từ"], ["phrase", "Cụm từ"], ["idiom", "Thành ngữ"],
-]);
 
 export function WordSenses({ active, senses }: { active: Vocabulary; senses: readonly Vocabulary[] }) {
   const groups = new Map<string, Vocabulary[]>();
@@ -32,7 +28,7 @@ export function WordSenses({ active, senses }: { active: Vocabulary; senses: rea
       </Layout>
       {[...groups].map(([part, entries]) => (
         <Layout key={part} className={styles.senseGroup}>
-          <Heading as="h3">{parts.get(part) ?? part}</Heading>
+          <Heading as="h3">{partLabel(part)}</Heading>
           <List className={styles.senseList}>
             {entries.map((sense) => (
               <ListItem key={sense.id}>

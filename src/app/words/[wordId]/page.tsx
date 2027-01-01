@@ -39,7 +39,7 @@ export default async function WordPage({ params, searchParams }: WordProps) {
   if (!word) notFound();
 
   const details = getWordDetails(word, words);
-  if (mode !== "quiz") return <CachedWord userId={user.id} email={user.email} initial={details} />;
+  if (mode !== "quiz") return <CachedWord userId={user.id} displayName={user.name} initial={details} />;
   const wordHref = wordProfileHref(word);
   if (details.senses.length < 2) redirect(wordHref);
   const sessionWords = details.senses.slice(0, studyConfig.maxAnswersPerRound);

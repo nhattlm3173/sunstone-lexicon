@@ -13,5 +13,5 @@ export async function generateMetadata() {
 
 export default async function HomePage() {
   const { user } = await getViewer();
-  return user ? <HomeView userId={user.id} email={user.email} /> : null;
+  return user ? <HomeView userId={user.id} displayName={user.name} /> : null;
 }

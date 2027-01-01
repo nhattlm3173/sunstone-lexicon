@@ -7,6 +7,8 @@ import { Layout } from "@/components/ui/layout";
 import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { ContentSection } from "@/components/content-section";
+import { DataState } from "@/components/data-state";
+import { Empty } from "@/components/ui/empty";
 import { PaperLink } from "@/components/paper";
 import { StapleMeter } from "@/components/staple-meter";
 import { VirtualCabinet } from "@/components/virtual-cabinet";
@@ -62,7 +64,7 @@ export function TopicSection({ id, topics, meta, action, emptyState, restoration
             items={topics}
             getItemKey={(topic) => topic.id}
             renderItem={(topic, index) => (
-              <Layout data-topic-file=""><TopicFolder topic={topic} index={index} /></Layout>
+              <Layout data-topic-file={topic.id}><TopicFolder topic={topic} index={index} /></Layout>
             )}
             labelledBy={id}
             columns={1}
@@ -73,6 +75,10 @@ export function TopicSection({ id, topics, meta, action, emptyState, restoration
             paging={paging}
           />
         </Layout>
+      ) : emptyState === undefined ? (
+        <Empty className="empty-state">
+          <DataState title="Chưa có chủ đề để học" hint="Chủ đề sẽ xuất hiện ở đây khi bộ từ được bổ sung." />
+        </Empty>
       ) : emptyState}
     </ContentSection>
   );
