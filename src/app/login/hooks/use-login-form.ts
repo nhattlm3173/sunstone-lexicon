@@ -1,45 +1,39 @@
 "use client";
 
-import { appRoutes, authConfig } from "@/lib/app-config";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useCallback, useRef, useTransition } from "react";
 import { useForm } from "react-hook-form";
+import { appRoutes } from "@/lib/app-config";
 import { authClient } from "@/lib/auth/client";
-import { loginSchema, type LoginFormInput, type LoginFormOutput } from "../lib/login-schema";
-
-type AuthMode = "signin" | "signup";
+import { getAuthRequestError } from "@/lib/auth/request-error";
+import { loginSchema, type LoginCredentials } from "../lib/login-schema";
 
 export function useLoginForm() {
-  const form = useForm<LoginFormInput, unknown, LoginFormOutput>({
+  const form = useForm<LoginCredentials>({
     defaultValues: { email: "", password: "" },
-    mode: "onSubmit",
     resolver: zodResolver(loginSchema),
   });
-  const modeRef = useRef<AuthMode>("signin");
-  const [isPending, startTransition] = useTransition();
 
-  const chooseMode = useCallback((mode: AuthMode) => { modeRef.current = mode; }, []);
-  const onSubmit = useCallback(({ email, password }: LoginFormOutput) => {
-    const mode = modeRef.current;
-    startTransition(async () => {
-      try {
-        const { data, error } = mode === "signup"
-          ? await authClient.signUp.email({ email, password, name: email.split("@")[0] })
-          : await authClient.signIn.email({ email, password });
-        if (error || !data) {
-          form.setError("root", {
-            message: error?.code === "EMAIL_NOT_VERIFIED"
-              ? "Email chưa được xác minh. Hãy kiểm tra hộp thư để tiếp tục."
-              : "Không thể đăng nhập. Hãy kiểm tra email và mật khẩu hoặc thử lại.",
-          });
-          return;
-        }
-        window.location.assign(data.token ? appRoutes.home : `${appRoutes.login}?notice=${authConfig.checkEmailNotice}`);
-      } catch {
-        form.setError("root", { message: "Kết nối bị gián đoạn. Hãy thử lại." });
+  async function onSubmit(credentials: LoginCredentials) {
+    try {
+      const { data, error } = await authClient.signIn.email(credentials);
+      if (data) {
+        window.location.assign(appRoutes.home);
+        return;
       }
-    });
-  }, [form, startTransition]);
 
-  return { form, isPending, chooseMode, onSubmit };
+      const messages: Record<string, string> = {
+        EMAIL_NOT_VERIFIED: "Email chưa được xác minh. Hãy kiểm tra hộp thư để tiếp tục.",
+        INVALID_EMAIL_OR_PASSWORD: "Email hoặc mật khẩu không đúng.",
+      };
+      const code = error?.code;
+      form.setError("root", {
+        message: getAuthRequestError(error?.status)
+          ?? (code && Object.hasOwn(messages, code) ? messages[code] : "Không thể đăng nhập. Vui lòng thử lại."),
+      });
+    } catch {
+      form.setError("root", { message: "Kết nối bị gián đoạn. Hãy thử lại." });
+    }
+  }
+
+  return { form, onSubmit };
 }

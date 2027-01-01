@@ -26,6 +26,7 @@ export const appRoutes = {
   home: "/",
   demo: "/demo",
   login: "/login",
+  register: "/register",
   passwordRecovery: "/login/recover",
   library: "/library",
   learn: "/learn",
@@ -105,6 +106,7 @@ export const httpStatus = {
   badRequest: 400,
   unauthorized: 401,
   notFound: 404,
+  tooManyRequests: 429,
   internalServerError: 500,
   serviceUnavailable: 503,
 } as const;
