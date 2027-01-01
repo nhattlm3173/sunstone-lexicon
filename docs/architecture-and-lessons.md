@@ -64,7 +64,9 @@ The D1 write batch runs in one transaction. Each answer keeps its UUID attempt I
 
 ## Media and loading
 
-The shared `BrandMark` renders `public/sunny.svg`. The 192px WebP in `public/sunstone-lexicon-icon.webp` provides a raster copy. The simplified browser mark uses Next’s metadata files `src/app/icon.svg` and `src/app/favicon.ico` (16, 32, and 48px).
+The root layout follows the browser’s `prefers-color-scheme` setting before the first paint and when it changes. `src/app/globals.css` owns the light palette in `:root`, the dark overrides in `.dark`, and the Tailwind mappings in `@theme inline`. Use tokens named for their role, including status foregrounds and highlights. The tear canvas reads the same ticket tokens once per color scheme.
+
+The shared `BrandMark` renders `public/sunny.svg`. The 192px WebP in `public/sunstone-lexicon-icon.webp` provides a raster copy. The simplified browser mark uses Next’s metadata files `src/app/icon.svg` and `src/app/favicon.ico` (16, 32, and 48px). Run `npm run theme:sync` when changing the palette or brand illustration. It embeds Sunny’s fixed palette in the standalone SVGs, exports the raster assets, and generates both palettes for authentication emails. Email templates use inline light colors for clients that do not support dark-mode media queries.
 
 `StudyLoadingContent` renders a compact page-turn animation with the bundled Motion runtime. Loading starts without waiting for a separate animation download. It gives reduced-motion users a static illustration and the same status text.
 

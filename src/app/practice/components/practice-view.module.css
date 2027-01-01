@@ -14,7 +14,7 @@
   position: relative;
   isolation: isolate;
   border-color: var(--worksheet-edge);
-  box-shadow: 0 .27rem 0 var(--worksheet-edge), 0 .67rem 1.1rem #122b4b15;
+  box-shadow: 0 .27rem 0 var(--worksheet-edge), 0 .67rem 1.1rem color-mix(in srgb, var(--shadow-color) 8%, transparent);
 }
 .scopePanel::before, .roundPanel::before {
   content: "";
@@ -29,8 +29,8 @@
   border-radius: .55rem .55rem 0 0;
   background: var(--worksheet-tab);
 }
-.scopePanel { --worksheet-edge: #7dadd9; --worksheet-tab: var(--paper-blue); }
-.roundPanel { --worksheet-edge: #9aa9db; --worksheet-tab: var(--paper-lilac); }
+.scopePanel { --worksheet-edge: var(--folder-paper-edge); --worksheet-tab: var(--paper-blue); }
+.roundPanel { --worksheet-edge: var(--folder-lavender-edge); --worksheet-tab: var(--paper-lilac); }
 .roundPanel { justify-items: start; }
 .empty { justify-items: start; }
 .setup h2, .empty h2, .setup p, .empty p, .unavailable p { margin: 0; }
@@ -42,7 +42,7 @@
   padding: 8px 12px;
   border: 1px solid transparent;
   border-radius: .7rem;
-  background: rgb(255 255 255 / 59%);
+  background: color-mix(in srgb, var(--card) 59%, transparent);
   cursor: pointer;
   line-height: 1.25;
 }
@@ -54,7 +54,7 @@
   text-align: left;
 }
 .scope > svg { width: 1.1rem; height: 1.1rem; }
-.scope:hover, .count:hover { background: rgb(255 255 255 / 82%); }
+.scope:hover, .count:hover { background: color-mix(in srgb, var(--card) 82%, transparent); }
 .scope:has([aria-checked="true"]), .count:has([aria-checked="true"]) {
   border-color: currentColor;
   background: var(--surface-strong);
@@ -67,10 +67,10 @@
   width: max-content;
   max-width: 100%;
   border-radius: 2rem;
-  background: var(--ink);
-  color: #fff;
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
-.startButton:hover { background: var(--brand); color: #fff; }
+.startButton:hover { background: var(--primary-hover); color: var(--primary-foreground); }
 
 @media (max-width: 700px) {
   .setup { grid-template-columns: minmax(0, 1fr); }

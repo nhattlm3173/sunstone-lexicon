@@ -19,12 +19,12 @@
   justify-content: space-between;
   gap: .35rem .75rem;
   padding-bottom: .7rem;
-  border-bottom: 2px dotted #122b4b66;
+  border-bottom: 2px dotted color-mix(in srgb, var(--ink) 40%, transparent);
 }
 
 .receiptHeader .receiptLevel {
   border-radius: 999px;
-  background: #ffffff9e;
+  background: color-mix(in srgb, var(--card) 64%, transparent);
   color: var(--ink);
 }
 
@@ -48,7 +48,7 @@
 .receiptMeaning { margin-top: .9rem; }
 .receiptMeaning h2 {
   margin: 0 0 .2rem;
-  color: var(--accent-hover);
+  color: var(--link-hover);
   font-size: .78rem;
   font-weight: 750;
 }
@@ -88,8 +88,8 @@
   overflow-wrap: anywhere;
 }
 
-.details .detailSheet { background: #fffaf4; }
-.progress { box-shadow: 0 .28rem .8rem #122b4b0e; }
+.details .detailSheet { background: var(--paper-stock); }
+.progress { box-shadow: 0 .28rem .8rem color-mix(in srgb, var(--shadow-color) 5%, transparent); }
 
 .detailSheet h2, .progress h2 {
   margin-bottom: 6px;
@@ -118,18 +118,18 @@
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  color: var(--brand);
+  color: var(--primary);
   font-weight: 650;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
 .learned {
-  background: var(--paper-mint, #e1efe5);
+  background: var(--paper-mint);
 }
 
 .due {
-  background: var(--paper-apricot, #ffe6d4);
+  background: var(--paper-apricot);
 }
 
 .stats {

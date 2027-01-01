@@ -1,36 +1,57 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="512" height="512">
 <title>Sunstone Lexicon • Sunny</title>
+  <!-- Generated colors from src/app/globals.css -->
+  <style>
+  :root {
+    --sunny-ray: #ff8736;
+    --sunny-orange: #ff9137;
+    --sunny-amber: #ffbc37;
+    --sunny-gold-glint: #fff1a0;
+    --sunny-gold: #ffdf57;
+    --sunny-gold-highlight: #fff4a8;
+    --sunny-gold-edge: #ffad29;
+    --sunny-ink: #122b4b;
+    --sunny-white: #ffffff;
+    --sunny-blush: #ff8665;
+    --sunny-smile: #ff6680;
+    --sunny-folder-edge: #589ce6;
+    --sunny-folder-tab: #ffe67a;
+    --sunny-cream: #fffcf6;
+    --sunny-folder: #abd4fa;
+    --sunny-folder-glint: #eff9ff;
+  }
+  </style>
 <g stroke-linecap="round" stroke-linejoin="round">
   <g transform="scale(1.25)">
-    <path stroke="#ff8736" stroke-width="6.5" d="M64 5v6M28 8l4 6M8 31l6 3M100 8l-4 6M120 31l-6 3"/>
-    <path fill="#ff9137" d="M20 50Q19 46 22 42L39 23Q42 20 47 20H81Q86 20 89 23L106 42Q109 46 108 50L101 80 64 96 27 80Z"/>
-    <path fill="#ffbc37" d="M20 47L43 20H85L108 47 92 73H36Z"/>
-    <path fill="#fff1a0" d="M20 47L42 21 38 38Z"/>
-    <path fill="#ffdf57" d="M38 38L43 20H85L90 38 99 69 64 90 29 69Z"/>
-    <path fill="#fff4a8" d="M38 38L64 20 90 38Z"/>
-    <path fill="#ffad29" d="M85 21L108 47 90 38Z"/>
-    <g stroke="#122b4b" stroke-width="4.8">
+    <path stroke="var(--sunny-ray)" stroke-width="6.5" d="M64 5v6M28 8l4 6M8 31l6 3M100 8l-4 6M120 31l-6 3"/>
+    <path fill="var(--sunny-orange)" d="M20 50Q19 46 22 42L39 23Q42 20 47 20H81Q86 20 89 23L106 42Q109 46 108 50L101 80 64 96 27 80Z"/>
+    <path fill="var(--sunny-amber)" d="M20 47L43 20H85L108 47 92 73H36Z"/>
+    <path fill="var(--sunny-gold-glint)" d="M20 47L42 21 38 38Z"/>
+    <path fill="var(--sunny-gold)" d="M38 38L43 20H85L90 38 99 69 64 90 29 69Z"/>
+    <path fill="var(--sunny-gold-highlight)" d="M38 38L64 20 90 38Z"/>
+    <path fill="var(--sunny-gold-edge)" d="M85 21L108 47 90 38Z"/>
+    <g stroke="var(--sunny-ink)" stroke-width="4.8">
       <path fill="none" d="M20 50Q19 46 22 42L39 23Q42 20 47 20H81Q86 20 89 23L106 42Q109 46 108 50L101 80 64 96 27 80Z"/>
-      <g fill="#122b4b" stroke="none">
+      <g fill="var(--sunny-ink)" stroke="none">
         <rect x="40" y="43" width="9" height="14" rx="4.5"/>
         <rect x="79" y="43" width="9" height="14" rx="4.5"/>
-        <circle cx="43.5" cy="47" r="1.6" fill="white"/><circle cx="82.5" cy="47" r="1.6" fill="white"/>
-        <ellipse cx="34" cy="57" rx="5.5" ry="3" fill="#ff8665"/><ellipse cx="94" cy="57" rx="5.5" ry="3" fill="#ff8665"/>
+        <circle cx="43.5" cy="47" r="1.6" fill="var(--sunny-white)"/><circle cx="82.5" cy="47" r="1.6" fill="var(--sunny-white)"/>
+        <ellipse cx="34" cy="57" rx="5.5" ry="3" fill="var(--sunny-blush)"/><ellipse cx="94" cy="57" rx="5.5" ry="3" fill="var(--sunny-blush)"/>
         <path d="M53 56Q52 53 56 53H72Q76 53 75 56C73 73 55 73 53 56"/>
-        <path fill="#ff6680" d="M57.6 62Q64 57 70.4 62Q64 70 57.6 62"/>
+        <path fill="var(--sunny-smile)" d="M57.6 62Q64 57 70.4 62Q64 70 57.6 62"/>
       </g>
     </g>
   </g>
-  <g stroke="#122b4b" stroke-width="5.8">
-    <path fill="#589ce6" d="M13 119L11 90Q11 83 18 83H34L53 105H105L125 83H140Q147 83 147 90L145 119Z"/>
-    <path fill="#ffe67a" d="M91 114V103H109L124 87H133Q138 87 138 93V115Z" stroke-width="4.5"/>
-    <path fill="#fffcf6" d="M22 121V103Q22 97 28 97L132 97Q138 97 138 103V121Z" stroke-width="4.5"/>
-    <path fill="#abd4fa" d="M10 104Q8 94 18 94H49Q53 94 57 98L64 105H141Q152 105 150 115L144 145Q143 153 134 153H26Q17 153 16 145Z"/>
+  <g stroke="var(--sunny-ink)" stroke-width="5.8">
+    <path fill="var(--sunny-folder-edge)" d="M13 119L11 90Q11 83 18 83H34L53 105H105L125 83H140Q147 83 147 90L145 119Z"/>
+    <path fill="var(--sunny-folder-tab)" d="M91 114V103H109L124 87H133Q138 87 138 93V115Z" stroke-width="4.5"/>
+    <path fill="var(--sunny-cream)" d="M22 121V103Q22 97 28 97L132 97Q138 97 138 103V121Z" stroke-width="4.5"/>
+    <path fill="var(--sunny-folder)" d="M10 104Q8 94 18 94H49Q53 94 57 98L64 105H141Q152 105 150 115L144 145Q143 153 134 153H26Q17 153 16 145Z"/>
   </g>
-  <path fill="#589ce6" d="M17.6 135Q21 142 30 142H132Q139 142 142 137L141 145Q140 150 134 150H26Q20 150 19 144Z"/>
-  <path d="M19 102H43" stroke="#eff9ff" stroke-width="4"/>
-  <rect x="52" y="112" width="56" height="33" rx="7" fill="#fffcf6"/>
-  <g stroke="#122b4b" stroke-width="4.7" fill="none">
+  <path fill="var(--sunny-folder-edge)" d="M17.6 135Q21 142 30 142H132Q139 142 142 137L141 145Q140 150 134 150H26Q20 150 19 144Z"/>
+  <path d="M19 102H43" stroke="var(--sunny-folder-glint)" stroke-width="4"/>
+  <rect x="52" y="112" width="56" height="33" rx="7" fill="var(--sunny-cream)"/>
+  <g stroke="var(--sunny-ink)" stroke-width="4.7" fill="none">
     <path d="M62 137L69 120H71L78 137M65 132H75"/>
     <circle cx="89.5" cy="131" r="6.3"/><path d="M96 125V137"/>
   </g>

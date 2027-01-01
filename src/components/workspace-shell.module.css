@@ -53,12 +53,12 @@
 
 .desktopTabs > a:hover, .mobileTabs > a:hover {
   background: var(--accent-soft);
-  color: var(--brand);
+  color: var(--primary);
 }
 
 .desktopTabs > a[aria-current="page"], .mobileTabs > a[aria-current="page"] {
-  background: var(--ink);
-  color: var(--surface-strong);
+  background: var(--nav-active);
+  color: var(--nav-active-foreground);
 }
 
 .account {
@@ -79,7 +79,7 @@
 
 .account :global(.icon-button):hover {
   background: var(--accent-soft);
-  color: var(--brand);
+  color: var(--primary);
 }
 
 .email {

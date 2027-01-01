@@ -9,6 +9,16 @@ import "./paper-theme.css";
 
 const sans = Be_Vietnam_Pro({ subsets: ["latin", "vietnamese"], variable: "--app-font", weight: ["400", "500", "600", "700", "800", "900"] });
 
+// Apply the system preference before the first paint and follow changes live.
+const colorSchemeScript = `
+  (() => {
+    const scheme = window.matchMedia("(prefers-color-scheme: dark)");
+    const update = () => document.documentElement.classList.toggle("dark", scheme.matches);
+    update();
+    scheme.addEventListener("change", update);
+  })();
+`;
+
 export const metadata: Metadata = {
   title: { default: siteConfig.title, template: `%s — ${siteConfig.title}` },
   description: siteConfig.description,
@@ -16,7 +26,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang={locales.vietnamese} className={sans.variable}>
+    <html lang={locales.vietnamese} className={sans.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: colorSchemeScript }} />
+      </head>
       <body>
         <Anchor className="skip-link" href="#main-content">Đi tới nội dung</Anchor>
         <MotionProvider><NavigationLoadingProvider>{children}</NavigationLoadingProvider></MotionProvider>

@@ -37,7 +37,7 @@
 }
 
 .row > svg {
-  color: var(--brand);
+  color: var(--primary);
 }
 
 .word {

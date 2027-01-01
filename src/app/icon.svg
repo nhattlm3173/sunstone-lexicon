@@ -1,11 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <title>Sunstone Lexicon</title>
+  <!-- Generated colors from src/app/globals.css -->
+  <style>
+  :root {
+    --sunny-orange: #ff9137;
+    --sunny-gold: #ffdf57;
+    --sunny-ink: #122b4b;
+    --sunny-gold-facet: #ffa02f;
+    --sunny-folder: #abd4fa;
+    --sunny-white: #ffffff;
+  }
+  </style>
   <g stroke-linejoin="round" stroke-linecap="round">
-    <path stroke="#ff9137" stroke-width="2.6" d="M16 1.5v1M5 3l1 1M27 3l-1 1"/>
-    <path fill="#ffdf57" stroke="#122b4b" stroke-width="2" d="M3 13L10 6H22L29 13 26 24H6Z"/>
-    <path fill="#ffa02f" d="M4.1 13.4L10.5 7 7 20ZM27.9 13.4L21.5 7 25 20Z"/>
-    <path fill="#122b4b" d="M9 12.5a1.6 1.6 0 0 1 3.2 0V14a1.6 1.6 0 0 1-3.2 0ZM19.8 12.5a1.6 1.6 0 0 1 3.2 0V14a1.6 1.6 0 0 1-3.2 0ZM13 15h6q-3 8-6 0"/>
-    <path fill="#abd4fa" stroke="#122b4b" stroke-width="2" d="M2 20H12L15 22H30L28 30H4Z"/>
-    <path stroke="#fff" stroke-width="2.5" d="M13 26h6"/>
+    <path stroke="var(--sunny-orange)" stroke-width="2.6" d="M16 1.5v1M5 3l1 1M27 3l-1 1"/>
+    <path fill="var(--sunny-gold)" stroke="var(--sunny-ink)" stroke-width="2" d="M3 13L10 6H22L29 13 26 24H6Z"/>
+    <path fill="var(--sunny-gold-facet)" d="M4.1 13.4L10.5 7 7 20ZM27.9 13.4L21.5 7 25 20Z"/>
+    <path fill="var(--sunny-ink)" d="M9 12.5a1.6 1.6 0 0 1 3.2 0V14a1.6 1.6 0 0 1-3.2 0ZM19.8 12.5a1.6 1.6 0 0 1 3.2 0V14a1.6 1.6 0 0 1-3.2 0ZM13 15h6q-3 8-6 0"/>
+    <path fill="var(--sunny-folder)" stroke="var(--sunny-ink)" stroke-width="2" d="M2 20H12L15 22H30L28 30H4Z"/>
+    <path stroke="var(--sunny-white)" stroke-width="2.5" d="M13 26h6"/>
   </g>
 </svg>
