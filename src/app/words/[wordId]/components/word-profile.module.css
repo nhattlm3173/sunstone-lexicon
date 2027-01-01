@@ -9,7 +9,7 @@
   position: absolute;
   inset: 100% 0 auto;
   height: .6rem;
-  background: conic-gradient(from -45deg at 50% 100%, var(--paper-mint) 90deg, transparent 0) 0 0 / 1.2rem 100% repeat-x;
+  background: conic-gradient(from -45deg at 50% 100%, var(--paper-blue) 90deg, transparent 0) 0 0 / 1.2rem 100% repeat-x;
 }
 
 .receiptHeader {
@@ -19,13 +19,13 @@
   justify-content: space-between;
   gap: .35rem .75rem;
   padding-bottom: .7rem;
-  border-bottom: 2px dotted #29112766;
+  border-bottom: 2px dotted color-mix(in srgb, var(--ink) 40%, transparent);
 }
 
 .receiptHeader .receiptLevel {
   border-radius: 999px;
-  background: #ffffff9e;
-  color: var(--paper-plum);
+  background: color-mix(in srgb, var(--card) 64%, transparent);
+  color: var(--ink);
 }
 
 .receipt .term {
@@ -41,14 +41,14 @@
   flex-wrap: wrap;
   gap: .2rem .65rem;
   margin: .5rem 0 0;
-  color: #3d4e46;
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
 
 .receiptMeaning { margin-top: .9rem; }
 .receiptMeaning h2 {
   margin: 0 0 .2rem;
-  color: #365447;
+  color: var(--link-hover);
   font-size: .78rem;
   font-weight: 750;
 }
@@ -88,8 +88,8 @@
   overflow-wrap: anywhere;
 }
 
-.details .detailSheet { background: #fffaf4; }
-.progress { box-shadow: 0 .28rem .8rem #2911270e; }
+.details .detailSheet { background: var(--paper-stock); }
+.progress { box-shadow: 0 .28rem .8rem color-mix(in srgb, var(--shadow-color) 5%, transparent); }
 
 .detailSheet h2, .progress h2 {
   margin-bottom: 6px;
@@ -118,18 +118,18 @@
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  color: var(--brand);
+  color: var(--primary);
   font-weight: 650;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
 .learned {
-  background: var(--paper-mint, #e1efe5);
+  background: var(--paper-mint);
 }
 
 .due {
-  background: var(--paper-apricot, #ffe6d4);
+  background: var(--paper-apricot);
 }
 
 .stats {

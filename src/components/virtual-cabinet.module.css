@@ -1,13 +1,13 @@
 .cabinet {
-  --cabinet-ink: #492e49;
+  --cabinet-ink: var(--ink);
   --rim: clamp(.42rem, 1.3vw, .75rem);
   position: relative;
   width: 100%;
   padding: var(--rim) var(--rim) 2.1rem;
   border: 2px solid var(--cabinet-ink);
   border-radius: calc(var(--rim) + .8rem);
-  background: #ceb6ef;
-  box-shadow: inset 0 3px #fff5, 0 3px var(--cabinet-ink);
+  background: var(--cabinet-surface);
+  box-shadow: inset 0 3px color-mix(in srgb, var(--inverse-foreground) 25%, transparent), 0 3px var(--cabinet-ink);
 }
 
 /* The drawer front stays put while the files move behind it. */
@@ -22,8 +22,8 @@
   height: 2.35rem;
   border: 2px solid var(--cabinet-ink);
   border-radius: .45rem .45rem calc(var(--rim) + .8rem) calc(var(--rim) + .8rem);
-  background: #ceb6ef;
-  box-shadow: inset 0 3px #fff5;
+  background: var(--cabinet-surface);
+  box-shadow: inset 0 3px color-mix(in srgb, var(--inverse-foreground) 25%, transparent);
 }
 .cabinet::after {
   width: clamp(5rem, 24%, 8rem);
@@ -36,14 +36,14 @@
   background:
     radial-gradient(circle at .46rem 50%, var(--cabinet-ink) 1.4px, transparent 1.7px),
     radial-gradient(circle at calc(100% - .46rem) 50%, var(--cabinet-ink) 1.4px, transparent 1.7px),
-    #ffe3a4;
+    var(--cabinet-handle);
   box-shadow: 0 2px var(--cabinet-ink);
 }
 
 .scroller {
-  --scroll-track: #654e70;
-  --scroll-thumb: #bca5cd;
-  --scroll-thumb-hover: #e4d3f2;
+  --scroll-track: var(--cabinet-scroll-track);
+  --scroll-thumb: var(--scrollbar-thumb);
+  --scroll-thumb-hover: var(--inverse-accent);
   position: relative;
   min-width: 0;
   max-block-size: clamp(13rem, 58svh, 37rem);
@@ -52,12 +52,12 @@
   overscroll-behavior-y: contain;
   border: 2px solid var(--cabinet-ink);
   border-radius: .8rem;
-  background: #806888;
-  box-shadow: inset 0 5px #644f70;
+  background: var(--cabinet-inner);
+  box-shadow: inset 0 5px var(--folder-edge);
 }
 
 .scroller:focus-visible {
-  outline: 2px solid #fffaf4;
+  outline: 2px solid var(--inverse-accent);
   outline-offset: 1px;
 }
 

@@ -14,7 +14,7 @@ export function PracticeScopePicker({ scopes, selected, onSelect }: {
   onSelect: (value: string) => void;
 }) {
   return (
-    <PaperPanel as="section" labelledBy="practice-scope-title" tone="mint" className={styles.scopePanel}>
+    <PaperPanel as="section" labelledBy="practice-scope-title" tone="blue" className={styles.scopePanel}>
       <PaperHeading id="practice-scope-title">Chọn nhóm từ</PaperHeading>
       <Text as="p" id="practice-scope-description">Luyện theo chủ đề dùng những từ bạn đã học trong bộ đó.</Text>
       <RadioGroup

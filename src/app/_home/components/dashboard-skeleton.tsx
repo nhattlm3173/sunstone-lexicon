@@ -1,5 +1,6 @@
 import { ContentSection } from "@/components/content-section";
 import { PaperPanel } from "@/components/paper";
+import { BrandMark } from "@/components/brand-mark";
 import { PaperStapler } from "@/components/paper-stapler";
 import { StatList } from "@/components/stat-list";
 import { Layout } from "@/components/ui/layout";
@@ -25,10 +26,10 @@ export function DashboardSkeleton() {
               <Skeleton className="h-2 w-2/3" />
               <Skeleton className="h-4 w-4/5" />
             </Layout>
-            <PaperStapler lime />
+            <BrandMark />
           </Layout>
         </Layout>
-        <Layout className="paper-hero paper-hero-lime dashboard-progress">
+        <Layout className="paper-hero paper-hero-light dashboard-progress">
           <Heading>Từ đã học</Heading>
           <Skeleton className="col-start-1 h-11 w-3/4" />
           <Skeleton className="col-start-1 h-3 w-full" />

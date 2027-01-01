@@ -8,14 +8,14 @@ import { Heading, Text } from "@/components/ui/typography";
 import { cn } from "@/lib/utils";
 
 const heroTones = {
-  cherry: undefined, plum: "paper-hero-dark", lime: "paper-hero-lime", lilac: "paper-hero-lilac",
-  blue: "paper-hero-blue", mint: "paper-hero-mint", orange: "paper-hero-orange",
+  dark: "paper-hero-dark", light: "paper-hero-light", lime: "paper-hero-lime", lilac: "paper-hero-lilac",
+  blue: undefined, mint: "paper-hero-mint", orange: "paper-hero-orange",
 };
 export type PaperTone = "mint" | "apricot" | "lilac" | "blue" | "lime" | "orange";
 
 type StyledContent = { className?: string; children: ReactNode };
 
-export function PaperHero({ labelledBy, tone = "cherry", className, children }: StyledContent & {
+export function PaperHero({ labelledBy, tone = "blue", className, children }: StyledContent & {
   labelledBy: string;
   tone?: keyof typeof heroTones;
 }) {

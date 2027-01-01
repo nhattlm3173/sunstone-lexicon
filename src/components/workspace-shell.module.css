@@ -20,22 +20,9 @@
   gap: clamp(12px, 2.5vw, 24px);
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.headerInner :global(.brand) {
   font-size: clamp(.93rem, 2vw, 1.15rem);
-  font-weight: 850;
   line-height: 1.2;
-  letter-spacing: -.035em;
-}
-
-.brand > :global(.paper-stapler) {
-  width: 42px;
-}
-
-.brand :global(.paper-stapler-eye) {
-  border-width: 2px;
 }
 
 .desktopTabs {
@@ -66,12 +53,12 @@
 
 .desktopTabs > a:hover, .mobileTabs > a:hover {
   background: var(--accent-soft);
-  color: var(--brand);
+  color: var(--primary);
 }
 
 .desktopTabs > a[aria-current="page"], .mobileTabs > a[aria-current="page"] {
-  background: var(--paper-plum);
-  color: var(--surface-strong);
+  background: var(--nav-active);
+  color: var(--nav-active-foreground);
 }
 
 .account {
@@ -92,7 +79,7 @@
 
 .account :global(.icon-button):hover {
   background: var(--accent-soft);
-  color: var(--brand);
+  color: var(--primary);
 }
 
 .email {

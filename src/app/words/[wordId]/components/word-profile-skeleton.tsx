@@ -11,7 +11,7 @@ export function WordProfileSkeleton() {
   return (
     <SignedInPage current="library" className={styles.main} navigationKey={appRoutes.words}>
       <WorkspaceSkeleton label="Đang mở thông tin từ vựng…">
-        <PaperHero labelledBy="word-title" tone="mint" className={styles.receipt}>
+        <PaperHero labelledBy="word-title" className={styles.receipt}>
           <Layout className={styles.receiptHeader}>
             <Skeleton className="my-3 h-5 w-1/3" />
             <Skeleton className="h-6 w-12 rounded-full" />
