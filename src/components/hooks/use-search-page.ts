@@ -7,12 +7,11 @@ import { appRoutes, httpStatus, workspaceConfig } from "@/lib/app-config";
 import { catalogRefreshEvent, type CatalogPage, type CatalogRequest } from "@/lib/catalog-pagination";
 import { normalizeSearch } from "@/lib/vocabulary-search";
 
-type SearchOptions<T> = {
+type SearchOptions = {
   scope: CatalogRequest["scope"];
   userId?: string;
   id?: string;
   filter?: CatalogRequest["filter"];
-  initialPage?: CatalogPage<T>;
   enabled?: boolean;
   searchOnly?: boolean;
 };
@@ -33,11 +32,11 @@ async function fetchPage<T>([url, userId]: Key): Promise<CatalogPage<T>> {
   return response.json();
 }
 
-export function useSearchPage<T>({ scope, userId = "", id = "", filter = "all", initialPage, enabled = true, searchOnly }: SearchOptions<T>) {
+export function useSearchPage<T>({ scope, userId = "", id = "", filter = "all", enabled = true, searchOnly }: SearchOptions) {
   const [value, setValue] = useState("");
   const draft = normalizeSearch(value);
   // Flush a clear immediately so typing again cannot restore the previous search.
-  const q = useDebounce(draft, draft ? 300 : 0);
+  const q = useDebounce(draft, draft ? workspaceConfig.searchDebounceMs : 0);
   const waiting = draft !== q;
   const resetKey = JSON.stringify([scope, userId, id, q, filter]);
   const active = enabled && (!searchOnly || Boolean(q));
@@ -49,11 +48,9 @@ export function useSearchPage<T>({ scope, userId = "", id = "", filter = "all", 
   };
 
   const pages = useSWRInfinite<CatalogPage<T>, CatalogError>(getKey, fetchPage<T>, {
-    fallbackData: !q && filter === "all" && initialPage ? [initialPage] : undefined,
     persistSize: false,
     revalidateFirstPage: false,
     revalidateOnFocus: false,
-    revalidateOnMount: !initialPage || Boolean(q),
     shouldRetryOnError: false,
     onError(error) {
       if (userId && error.status === httpStatus.unauthorized) window.location.replace(appRoutes.login);
@@ -65,7 +62,7 @@ export function useSearchPage<T>({ scope, userId = "", id = "", filter = "all", 
     window.addEventListener(catalogRefreshEvent, revalidate);
     return () => window.removeEventListener(catalogRefreshEvent, revalidate);
   }, [active, userId]);
-  // The input changes immediately. The cabinet stays on its current SWR key until debounce ends.
+  // Debouncing keeps the current SWR key. Once it changes, only show results for the new key.
   const data = active ? pages.data : undefined;
   const lastPage = data?.at(-1);
   const loading = active && pages.isValidating && !data;

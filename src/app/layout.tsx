@@ -14,16 +14,6 @@ const sans = Be_Vietnam_Pro({
   weight: ["400", "500", "600", "700", "800", "900"],
 });
 
-// Apply the system preference before the first paint and follow changes live.
-const colorSchemeScript = `
-  (() => {
-    const scheme = window.matchMedia("(prefers-color-scheme: dark)");
-    const update = () => document.documentElement.classList.toggle("dark", scheme.matches);
-    update();
-    scheme.addEventListener("change", update);
-  })();
-`;
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.origin),
   applicationName: siteConfig.name,
@@ -41,10 +31,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang={locales.vietnamese} className={sans.variable} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: colorSchemeScript }} />
-      </head>
+    <html lang={locales.vietnamese} className={sans.variable}>
       <body>
         <Anchor className="skip-link" href="#main-content">Đi tới nội dung</Anchor>
         <MotionProvider><NavigationLoadingProvider>{children}</NavigationLoadingProvider></MotionProvider>

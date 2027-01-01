@@ -128,7 +128,7 @@ export function useStudySession({
       answersRef.current = [];
       setSaved(true);
     } catch {
-      setSaveError("Chưa lưu được lượt học. Hãy thử lại trước khi rời trang.");
+      setSaveError("Hãy thử lại trước khi rời trang.");
     } finally {
       setSavePending(false);
       savingRef.current = false;

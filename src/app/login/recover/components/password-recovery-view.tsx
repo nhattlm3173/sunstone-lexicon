@@ -1,5 +1,6 @@
 import { appRoutes } from "@/lib/app-config";
 import { AuthPaper } from "@/components/auth-paper";
+import { DataState } from "@/components/data-state";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import { PasswordResetForm, RecoveryRequestForm } from "./password-recovery-forms";
 
@@ -21,7 +22,7 @@ export function PasswordRecoveryView({ available, token, invalidLink }: {
       {available ? (
         token ? <PasswordResetForm token={token} /> : <RecoveryRequestForm />
       ) : (
-        <Alert className="auth-alert"><AlertTitle>Khôi phục mật khẩu chưa được thiết lập.</AlertTitle></Alert>
+        <DataState kind="error" heading="h2" title="Khôi phục mật khẩu chưa được thiết lập" />
       )}
     </AuthPaper>
   );

@@ -5,8 +5,8 @@ import { ContentSection } from "@/components/content-section";
 import { PaperHeading } from "@/components/paper";
 import { SearchInput } from "@/components/vocabulary-search";
 import { Text } from "@/components/ui/typography";
-import { VocabularyCabinet, VocabularyCabinetEmpty, VocabularyCabinetSkeleton, type VocabularyTile } from "@/components/vocabulary-cabinet";
-import { CatalogStatus } from "@/components/catalog-status";
+import { VocabularyCabinet, VocabularyCabinetSkeleton, type VocabularyTile } from "@/components/vocabulary-cabinet";
+import { CatalogStatus, noWordMatches } from "@/components/catalog-status";
 import { useSearchPage } from "@/components/hooks/use-search-page";
 
 export function LibrarySearch({ userId, children }: { userId?: string; children: ReactNode }) {
@@ -19,9 +19,8 @@ export function LibrarySearch({ userId, children }: { userId?: string; children:
     {query ? (
       <ContentSection id="library-results" title="Kết quả tìm kiếm" meta={!loading && !error ? <Text role="status">{total} từ</Text> : undefined}>
         {loading ? <VocabularyCabinetSkeleton />
-          : entries.length ? <VocabularyCabinet labelledBy="library-results" resetKey={search.resetKey} words={entries} paging={search} />
-            : !error && <VocabularyCabinetEmpty hint="Thử một từ hoặc cụm từ khác." />}
-        <CatalogStatus result={search} />
+          : entries.length > 0 && <VocabularyCabinet labelledBy="library-results" resetKey={search.resetKey} words={entries} paging={search} />}
+        <CatalogStatus result={search} inCabinet empty={noWordMatches} />
       </ContentSection>
     ) : children}
   </>;

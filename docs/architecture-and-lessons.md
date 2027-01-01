@@ -20,11 +20,11 @@ Keep the current workspace visible while the next tab opens so the virtual list 
 
 ## Workspace data and cache lifetime
 
-The workspace API serves dashboard previews and screen summaries. Catalog browsing uses the separate catalog API with a cursor, search term, and optional progress filter. The shared `SearchInput` updates immediately, and `useSearchPage` applies the reusable `useDebounce` hook before making a search request. Private keys include the authenticated user ID, and both APIs verify that ID against the current session and send private, non-cacheable responses. The public catalog renders the first page on the server so its links appear in the initial HTML. The two reload snapshots in session storage contain the overview and last topic summary, expire after 30 minutes and are discarded on sign-out or a study write.
+The workspace API serves dashboard previews and screen summaries. Catalog browsing uses the separate catalog API with a cursor, search term, and optional progress filter. The shared `SearchInput` updates immediately, and `useSearchPage` applies the reusable `useDebounce` hook before making a search request. Private keys include the authenticated user ID, and both APIs verify that ID against the current session and send private, non-cacheable responses. The public sample renders topic links and word lists on the server. Its small, fixed vocabulary is also bundled for immediate local filtering. The paginated public API uses the same search and ranking function. The two reload snapshots in session storage contain the overview and last topic summary, expire after 30 minutes and are discarded on sign-out or a study write.
 
 Let SWR refresh mounted data on entry, focus and reconnect. Refresh the study keys after saving a round or marking a difficult word. Sign-out must also discard in-flight responses and deduplication markers. Focused rounds still choose their words on the server and keep that selection for the entire round.
 
-Catalog search waits 300 ms for input to settle. Keep the current cabinet and count visible during this delay, and suspend pagination and filtered review starts. Show the skeleton only while fetching a page with no cached results. Show retry actions in the drawer, keeping previously loaded rows when another page fails. A private cursor carries the sort key, stable ID and first-page total. Only the first page counts all matches. The carried total is display-only.
+Private catalog search waits 550 ms for input to settle. Clearing skips that delay. Keep the current results and count visible during the delay. Once the query changes, show a skeleton while its first page loads unless that query already has cached results. Suspend pagination and filtered review starts until the results match the input. Show retry actions in the drawer, keeping previously loaded rows when another page fails. A private cursor carries the sort key, stable ID and first-page total. Only the first page counts all matches. The carried total is display-only.
 
 Migration 0004 keeps the UUIDs used by vocabulary and progress records. A separate integer key links normalized catalog entries to an external-content FTS5 trigram index. Keep the SQL fold and `normalizeSearch` in sync. Pass a quoted phrase to MATCH so user input stays literal. Global searches under three characters use the term index. Within one topic or a learner's queue, short queries can also match meanings. Library cards group matching senses by headword after filtering. Topic and review cards keep one entry per sense.
 
@@ -41,6 +41,8 @@ Topic pages offer separate flashcard and quiz actions for studied words. Schedul
 ### Headwords and senses
 
 `vocabulary_headwords` owns the stable headword ID. Each `vocabulary` row represents one sense and references that headword. The migration backfills the relation and the trigger resolves it from normalized spelling for both old and new CSV files. Sense IDs remain the keys for progress, review attempts, and bookmarks. A headword profile groups these senses by part of speech. The old sense URLs still open the selected meaning.
+
+The public sample uses English paths (`/toeic-vocabulary`, `/topics/<topicId>` and `/vocabulary/<wordId>`) and stable English topic IDs independent of the Vietnamese labels. The starter CSV provides shared senses, examples, levels and sources. Authored examples and usage notes supplement matching study entries by term, part of speech and meaning. Study IDs and progress always come from D1.
 
 The quiz uses an English example to distinguish senses and shows its Vietnamese translation after the answer. If the part of speech identifies one sense, it can ask directly about that part of speech. If several senses share a part of speech and there is no useful context, self-check avoids grading a valid alternate meaning as wrong. Corpus frequency belongs to the headword and each ranking retains its source and version.
 
@@ -68,7 +70,7 @@ The D1 write batch runs in one transaction. Each answer keeps its UUID attempt I
 
 ## Media and loading
 
-The root layout follows the browser’s `prefers-color-scheme` setting before the first paint and when it changes. `src/app/globals.css` owns the light palette in `:root`, the dark overrides in `.dark`, and the Tailwind mappings in `@theme inline`. Use tokens named for their role, including status foregrounds and highlights. The tear canvas reads the same ticket tokens once per color scheme.
+The root stylesheet follows the browser’s `prefers-color-scheme` setting before the first paint and when it changes. `src/app/globals.css` owns the light palette in `:root`, the dark overrides in `.dark`, and the Tailwind mappings in `@theme inline`. Use tokens named for their role, including status foregrounds and highlights. The tear canvas reads the same ticket tokens once per color scheme.
 
 The shared `BrandMark` uses the transparent hand-drawn Sunny with the Aa folder. Headers use `public/logo.webp` (256px) beside live text. Larger illustrations use `public/sunny.webp` (1024px). The 192px WebP at `public/sunstone-lexicon-icon.webp` remains available for documentation.
 

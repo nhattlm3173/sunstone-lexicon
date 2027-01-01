@@ -28,14 +28,20 @@ function SiteTabs({ current, mobile }: { current?: SiteSection; mobile?: boolean
   );
 }
 
-export function SiteHeader({ email, current }: { email?: string; current?: SiteSection }) {
+export function SiteHeader({ displayName, current }: { displayName?: string; current?: SiteSection }) {
+  const name = displayName?.trim();
+  const greeting = name === "Người học" || name?.includes("@") ? "bạn" : name;
   return (
     <Layout as="header" className={`site-header ${styles.header}`} data-workspace-header="">
       <Layout className={`header-inner ${styles.headerInner}`}>
         <AppBrand />
         <SiteTabs current={current} />
         <Layout className={styles.account}>
-          {email && <Text className={styles.email} title={email}>{email}</Text>}
+          {greeting && (
+            <Text className={styles.displayName} title={greeting}>
+              Xin chào, <Text as="strong">{greeting}!</Text>
+            </Text>
+          )}
           <SignOutForm />
         </Layout>
       </Layout>

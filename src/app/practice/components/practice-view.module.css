@@ -9,7 +9,7 @@
   gap: clamp(1.15rem, 3vw, 1.65rem);
   padding-top: .45rem;
 }
-.scopePanel, .roundPanel, .empty { display: grid; gap: 12px; min-width: 0; }
+.scopePanel, .roundPanel { display: grid; gap: 12px; min-width: 0; }
 .scopePanel, .roundPanel {
   position: relative;
   isolation: isolate;
@@ -32,10 +32,8 @@
 .scopePanel { --worksheet-edge: var(--folder-paper-edge); --worksheet-tab: var(--paper-blue); }
 .roundPanel { --worksheet-edge: var(--folder-lavender-edge); --worksheet-tab: var(--paper-lilac); }
 .roundPanel { justify-items: start; }
-.empty { justify-items: start; }
-.setup h2, .empty h2, .setup p, .empty p, .unavailable p { margin: 0; }
-.setup h2, .empty h2 { font-size: clamp(1.42rem, 4.5vw, 1.95rem); }
-.setup p { color: var(--ink); font-size: .875rem; }
+.setup h2 { margin: 0; font-size: clamp(1.42rem, 4.5vw, 1.95rem); }
+.setup > section > p { margin: 0; color: var(--ink); font-size: .875rem; }
 .scopeScroll { max-height: 26rem; overflow-y: auto; overscroll-behavior-y: contain; }
 .scopes { gap: 6px; }
 .scope, .count {

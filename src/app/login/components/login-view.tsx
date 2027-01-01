@@ -1,7 +1,7 @@
 import { appRoutes } from "@/lib/app-config";
 import { AppLink as Link } from "@/components/app-link";
 import { AuthPaper } from "@/components/auth-paper";
-import { ArrowRight } from "lucide-react";
+import { DataState } from "@/components/data-state";
 import type { ReactNode } from "react";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import { Layout } from "@/components/ui/layout";
@@ -26,11 +26,10 @@ export function LoginView({ configured, canRegister, canRecoverPassword, error, 
         {notice && <LoginNotice>{notice}</LoginNotice>}
         {error && <LoginNotice variant="destructive">{error}</LoginNotice>}
         <LoginForm />
-      </> : <LoginNotice>Tính năng đăng nhập chưa được thiết lập.</LoginNotice>}
+      </> : <DataState kind="error" heading="h2" title="Tính năng đăng nhập chưa được thiết lập" />}
       <Layout className="flex flex-wrap gap-x-4">
         {canRegister && <Link className="auth-demo-link" href={appRoutes.register}>Tạo tài khoản</Link>}
         {canRecoverPassword && <Link className="auth-demo-link" href={appRoutes.passwordRecovery}>Quên mật khẩu?</Link>}
-        <Link className="auth-demo-link" href={appRoutes.demo}>Xem thử bài học <ArrowRight size={16} aria-hidden="true" /></Link>
       </Layout>
     </AuthPaper>
   );

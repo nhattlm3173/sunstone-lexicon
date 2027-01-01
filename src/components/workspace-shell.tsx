@@ -21,7 +21,7 @@ export function WorkspaceShell({ children, workspace, pending }: {
 
   return (
     <Layout className={styles.shell} data-workspace-shell="" data-inline-pending={inline ? "" : undefined}>
-      <SiteHeader current={current} email={workspace?.email} />
+      <SiteHeader current={current} displayName={workspace?.displayName} />
       {children}
       <SiteFooter current={current} />
     </Layout>

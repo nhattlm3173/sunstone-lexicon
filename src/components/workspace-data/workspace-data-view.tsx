@@ -1,9 +1,9 @@
 "use client";
 
 import { httpStatus } from "@/lib/app-config";
-import { EmptyState } from "@/components/empty-state";
+import { DataState } from "@/components/data-state";
 import { RoutePreviewContext } from "@/components/navigation-loading-context";
-import { Button } from "@/components/ui/button";
+import { Empty } from "@/components/ui/empty";
 import { Layout } from "@/components/ui/layout";
 import { Text } from "@/components/ui/typography";
 import { useWorkspaceData } from "./use-workspace-data";
@@ -29,9 +29,9 @@ export function WorkspaceDataStatus({ error, retry, label = "Đang tải dữ li
 }) {
   if (!error || error.status === httpStatus.unauthorized) return <WorkspaceSkeleton label={label}>{fallback}</WorkspaceSkeleton>;
   return (
-    <EmptyState title="Chưa tải được dữ liệu" action={<Button onClick={retry}>Thử lại</Button>}>
-      Kiểm tra kết nối rồi thử lại nhé.
-    </EmptyState>
+    <Empty className="empty-state">
+      <DataState heading="h2" title="Chưa tải được dữ liệu" hint="Kiểm tra kết nối rồi thử lại nhé." retry={retry} />
+    </Empty>
   );
 }
 

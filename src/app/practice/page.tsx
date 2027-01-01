@@ -51,7 +51,7 @@ export default async function PracticePage({ searchParams }: PracticeProps) {
   const { db, user } = await requireUser();
   const query = await searchParams;
   if (isPracticeSetup(query)) {
-    return <CachedPractice userId={user.id} email={user.email} topic={typeof query.topic === "string" ? query.topic : undefined} />;
+    return <CachedPractice userId={user.id} displayName={user.name} topic={typeof query.topic === "string" ? query.topic : undefined} />;
   }
   const { model, reviewWords } = await getPracticeData(db, user.id, query);
   const initialCount = model.count ?? studyConfig.practiceRoundCounts[0];
@@ -63,7 +63,7 @@ export default async function PracticePage({ searchParams }: PracticeProps) {
     const fullWords = await getVocabularyByIds(db, model.pair.map(({ id }) => id));
     const first = fullWords.find(({ id }) => id === model.pair?.[0].id);
     const second = fullWords.find(({ id }) => id === model.pair?.[1].id);
-    if (!first || !second) return <PracticeView userId={user.id} email={user.email} initialScope={initialScope}
+    if (!first || !second) return <PracticeView userId={user.id} displayName={user.name} initialScope={initialScope}
       canPractice={canPractice} initialCount={initialCount} pairUnavailable />;
     const quizWords = await getQuizVocabulary(db, [first, second]);
     return (
@@ -97,7 +97,7 @@ export default async function PracticePage({ searchParams }: PracticeProps) {
 
   return (
     <PracticeView
-      userId={user.id} email={user.email} initialScope={initialScope} canPractice={canPractice}
+      userId={user.id} displayName={user.name} initialScope={initialScope} canPractice={canPractice}
       initialCount={initialCount} pairUnavailable={model.pairRequested}
     />
   );

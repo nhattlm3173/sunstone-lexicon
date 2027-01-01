@@ -8,8 +8,8 @@ import { Text } from "@/components/ui/typography";
 import { appRoutes } from "@/lib/app-config";
 import { publicMetadata } from "@/lib/seo";
 
-const title = "Từ vựng TOEIC theo chủ đề";
-const intro = "Tra cứu từ tiếng Anh theo tình huống công việc và du lịch. Mỗi mục có nghĩa tiếng Việt, cụm từ hay gặp và ví dụ song ngữ.";
+const title = "Từ vựng TOEIC mẫu";
+const intro = "Chọn một hồ sơ hoặc tìm từ trong bộ mẫu. Mỗi từ có nghĩa tiếng Việt, cụm từ thường gặp và ví dụ song ngữ.";
 
 export const metadata = publicMetadata(appRoutes.publicVocabulary, title, intro);
 

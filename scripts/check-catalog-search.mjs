@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { normalizeSearch } from "../src/lib/vocabulary-search.ts";
 import { catalogPageSize, parsePrivateCursor } from "../src/lib/catalog-pagination.ts";
-import { listPublicWords } from "../src/lib/public-vocabulary.ts";
+import { getPublicWord, getStudyNotes, listPublicFolders, listPublicWords, publicTopics, searchPublicWords } from "../src/lib/public-vocabulary.ts";
 
 const db = new DatabaseSync(":memory:");
 const migrate = (name) => db.exec(readFileSync(`d1/migrations/${name}.sql`, "utf8"));
@@ -59,4 +59,28 @@ const order = listPublicWords(undefined, "ĐẶT-MUA!").find(({ tile }) => tile.
 assert.equal(order?.tile.meaning, "đặt mua");
 assert.equal(order?.tile.part, "động từ");
 assert.ok(listPublicWords(undefined, "in").every(({ tile }) => tile.term.startsWith("in")));
+const sample = searchPublicWords();
+assert.deepEqual(listPublicFolders().map(({ href }) => href).sort(), [
+  "/topics/finance-and-accounting",
+  "/topics/office-and-meetings",
+  "/topics/orders-and-shipping",
+  "/topics/recruitment-and-human-resources",
+  "/topics/travel-and-transportation",
+]);
+for (const { id, href } of sample) assert.equal(href, `/vocabulary/${id}`);
+assert.equal(new Set(sample.map(({ id }) => id)).size, sample.length);
+assert.ok(sample.length > catalogPageSize);
+assert.equal(searchPublicWords("HAN CHOT")[0]?.id, "deadline");
+assert.equal(searchPublicWords("dat mua")[0]?.meaning, "đặt mua");
+for (const topic of publicTopics) {
+  assert.deepEqual(searchPublicWords("", topic).map(({ id }) => id), topic.words);
+}
+const deadline = getPublicWord("deadline");
+assert.equal(deadline?.level, "basic");
+assert.equal(deadline?.source?.license, "CC BY-SA 4.0");
+const studyWord = { term: "deadline", part_of_speech: "noun", meaning_vi: "hạn chót" };
+assert.ok(getStudyNotes(studyWord).note);
+assert.ok(getStudyNotes(studyWord).extraExample);
+assert.equal(getStudyNotes({ ...studyWord, meaning_vi: "đường giới hạn" }).note, undefined);
+assert.equal(getStudyNotes({ ...studyWord, part_of_speech: "verb" }).note, undefined);
 console.log("Catalog search checks passed.");

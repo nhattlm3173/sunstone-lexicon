@@ -12,6 +12,7 @@ import { JsonLd } from "@/components/json-ld";
 import { SearchLanding } from "@/components/search-landing";
 import { demoWords } from "@/lib/demo-words";
 import { absoluteUrl } from "@/lib/seo";
+import { SampleLink } from "./sample-link";
 import { DeskPapers } from "./desk-papers";
 import { DeskTopicFolders } from "./desk-topic-folders";
 
@@ -25,10 +26,12 @@ function GuestHero({ configured }: { configured: boolean }) {
       <Layout className="guest-hero-grid">
         <Layout className="guest-hero-copy">
           <PaperHeading as="h1" id="welcome-title">Ghim từ TOEIC vào đầu</PaperHeading>
-          <Text as="p">Học từ vựng TOEIC theo chủ đề qua email, chuyến đi và đơn hàng. Xé vé xem nghĩa tiếng Việt, tự kiểm tra và ôn lại theo lịch.</Text>
-          <ActionLink className="button paper-action" href={appRoutes.demo}>Học thử {demoWords.length} thẻ <ArrowRight aria-hidden="true" /></ActionLink>
-          <AppLink className="text-link guest-vocabulary-link" href={appRoutes.publicVocabulary}>Tra cứu từ vựng</AppLink>
-          <Text className="guest-demo-note">Không cần tài khoản</Text>
+          <Text as="p">Xé vé để xem nghĩa tiếng Việt, tự kiểm tra và ôn lại theo lịch. Mỗi từ có ví dụ từ tình huống công việc.</Text>
+          <Layout className="guest-actions">
+            <ActionLink className="button paper-action" href={appRoutes.demo}>Học thử {demoWords.length} thẻ <ArrowRight aria-hidden="true" /></ActionLink>
+            <SampleLink />
+          </Layout>
+          <Text className="guest-demo-note">Học thử và xem mẫu không cần đăng ký.</Text>
         </Layout>
         <DeskPapers
           word={{ topic: "Đi lại & du lịch", term: "departure", meaning: "sự khởi hành" }}

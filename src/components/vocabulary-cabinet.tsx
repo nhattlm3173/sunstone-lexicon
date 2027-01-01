@@ -1,12 +1,11 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import { CabinetMessage } from "@/components/cabinet-message";
 import { PaperLink, PaperTag } from "@/components/paper";
 import { Text } from "@/components/ui/typography";
 import { Layout } from "@/components/ui/layout";
 import { Skeleton } from "@/components/ui/skeleton";
-import { CabinetEmpty, CabinetSkeleton, VirtualCabinet } from "@/components/virtual-cabinet";
+import { CabinetSkeleton, VirtualCabinet } from "@/components/virtual-cabinet";
 import { locales } from "@/lib/app-config";
 import type { CatalogPaging } from "@/lib/catalog-pagination";
 import styles from "./vocabulary-cabinet.module.css";
@@ -20,14 +19,6 @@ export type VocabularyTile = {
   partLanguage?: string;
   tags?: readonly { label: string; tone?: "studied" | "due" | "new" }[];
 };
-
-export function VocabularyCabinetEmpty({ title = "Không tìm thấy từ phù hợp", hint }: { title?: string; hint: string }) {
-  return (
-    <CabinetEmpty>
-      <CabinetMessage title={title} hint={hint} />
-    </CabinetEmpty>
-  );
-}
 
 export function VocabularyCabinetSkeleton() {
   return (

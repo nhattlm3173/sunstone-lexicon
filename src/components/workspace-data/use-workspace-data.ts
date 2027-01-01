@@ -7,14 +7,14 @@ import useSWR, { mutate, unload } from "swr";
 import type { WorkspaceData } from "@/app/api/workspace/readers";
 
 type View = keyof WorkspaceData;
-export type Viewer = { userId: string; email?: string };
+export type Viewer = { userId: string; displayName?: string };
 type Key = readonly [typeof workspaceConfig.cacheKey, string, View, string];
 const { storagePrefix } = workspaceConfig;
 const subscribe = () => () => {};
 const serverSnapshot = () => null;
 
 // Only two bounded snapshots survive reloads in this tab. Never persist the
-// full search index, review queue, answers, credentials or email.
+// full search index, review queue, answers, credentials or account details.
 function readSnapshot(slot: string | null) {
   try {
     return slot ? sessionStorage.getItem(slot) : null;

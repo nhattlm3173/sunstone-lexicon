@@ -1,5 +1,6 @@
 import { Zap } from "lucide-react";
 import { ActionLink } from "@/components/action-link";
+import { DataState } from "@/components/data-state";
 import { PaperHeading, PaperPanel } from "@/components/paper";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -14,11 +15,7 @@ export function PracticeRoundOptions({ scopeName, count, actualCount, startHref,
   startHref: string;
   onSelect: (value: string) => void;
 }) {
-  const summary = actualCount === 0
-    ? "Nhóm này chưa có từ để luyện. Hãy chọn nhóm khác."
-    : actualCount < count
-      ? `Nhóm này có ${actualCount} từ để luyện.`
-      : `Lượt này có ${actualCount} câu.`;
+  const summary = actualCount < count ? `Nhóm này có ${actualCount} từ để luyện.` : `Lượt này có ${actualCount} câu.`;
 
   return (
     <PaperPanel as="section" labelledBy="practice-count-title" tone="lilac" className={styles.roundPanel}>
@@ -36,7 +33,9 @@ export function PracticeRoundOptions({ scopeName, count, actualCount, startHref,
           );
         })}
       </RadioGroup>
-      <Text as="p" aria-live="polite"><Text as="strong">{scopeName}</Text> · {summary}</Text>
+      {actualCount === 0
+        ? <DataState title="Nhóm này chưa có từ để luyện" hint={`Hãy chọn một nhóm khác thay cho “${scopeName}”.`} />
+        : <Text as="p" aria-live="polite"><Text as="strong">{scopeName}</Text> · {summary}</Text>}
       {actualCount > 0 && (
         <ActionLink href={startHref} prefetch={false} className={styles.startButton}>
           <Zap aria-hidden="true" /> Bắt đầu luyện

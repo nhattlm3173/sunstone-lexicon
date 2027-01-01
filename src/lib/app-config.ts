@@ -25,9 +25,9 @@ export const authConfig = {
 export const appRoutes = {
   home: "/",
   demo: "/demo",
-  publicVocabulary: "/tu-vung-toeic",
-  publicTopics: "/chu-de",
-  publicWords: "/tu-vung",
+  publicVocabulary: "/toeic-vocabulary",
+  publicTopics: "/topics",
+  publicWords: "/vocabulary",
   login: "/login",
   register: "/register",
   passwordRecovery: "/login/recover",
@@ -89,6 +89,7 @@ export function parsePracticeRoundCount(value: unknown): PracticeRoundCount | un
 }
 
 export const workspaceConfig = {
+  searchDebounceMs: 550,
   userHeader: "X-Workspace-User",
   storagePrefix: "toeic:workspace:v2:",
   cacheKey: "workspace",

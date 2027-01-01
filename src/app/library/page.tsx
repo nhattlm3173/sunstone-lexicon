@@ -7,5 +7,5 @@ export const metadata = privateMetadata("Thư viện từ vựng TOEIC");
 
 export default async function LibraryPage() {
   const { user } = await requireUser();
-  return <LibraryView userId={user.id} email={user.email} />;
+  return <LibraryView userId={user.id} displayName={user.name} />;
 }

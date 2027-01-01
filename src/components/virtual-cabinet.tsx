@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore, type ReactNode } from "react";
-import { CabinetMessage } from "@/components/cabinet-message";
+import { LoadMoreError } from "@/components/data-state";
 import { Layout, List, ListItem } from "@/components/ui/layout";
 import type { CatalogPaging } from "@/lib/catalog-pagination";
 import { useCabinetPhysics } from "./virtual-cabinet/hooks/use-cabinet-physics";
@@ -123,7 +123,7 @@ function InteractiveCabinet<T>({
             );
           })}
         </List>
-        {paging?.retryPage && <CabinetMessage title="Chưa tải được thêm" hint="Các mục đã tải vẫn ở phía trên." retry={paging.retryPage} />}
+        {paging?.retryPage && <LoadMoreError retry={paging.retryPage} />}
         {(paging ? paging.hasMore : loadedCount < items.length) && <Layout className={styles.end} ref={setEndElement} aria-hidden="true" />}
       </Layout>
     </Layout>

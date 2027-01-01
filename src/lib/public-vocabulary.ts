@@ -1,6 +1,8 @@
 import { appRoutes, locales } from "./app-config";
+import { partLabel } from "./part-of-speech";
+import { levelLabel, type Level, type Vocabulary } from "./types";
 import starterWords from "../../data/public-toeic-starter.json";
-import { matchesSearch, normalizeSearch } from "./vocabulary-search";
+import { matchesSearch, normalizeSearch, searchRank } from "./vocabulary-search";
 import type { CabinetTopic } from "@/components/topic-cards";
 import type { VocabularyTile } from "@/components/vocabulary-cabinet";
 
@@ -16,6 +18,8 @@ export type PublicWord = {
   term: string;
   ipa?: string;
   note?: string;
+  level?: Level;
+  extraExample?: Sense;
   source?: { title: string; href: string; license: string };
   senses: readonly Sense[];
   related?: readonly string[];
@@ -202,7 +206,7 @@ export type PublicTopic = {
 
 const topicDefinitions: readonly (Omit<PublicTopic, "words"> & { words: readonly [OriginalWordId, ...OriginalWordId[]] })[] = [
   {
-    id: "van-phong-va-lich-hop", name: "Văn phòng và lịch họp",
+    id: "office-and-meetings", name: "Văn phòng và lịch họp",
     intro: "Đọc email đổi lịch, xem chương trình họp và theo dõi việc cần làm sau cuộc họp.",
     words: ["deadline", "agenda", "reschedule", "minutes"],
     checks: [
@@ -213,7 +217,7 @@ const topicDefinitions: readonly (Omit<PublicTopic, "words"> & { words: readonly
     ],
   },
   {
-    id: "tuyen-dung-va-nhan-su", name: "Tuyển dụng và nhân sự",
+    id: "recruitment-and-human-resources", name: "Tuyển dụng và nhân sự",
     intro: "Theo dõi một vị trí từ lúc đăng tuyển, đọc hồ sơ ứng viên đến khi kết thúc thử việc.",
     words: ["applicant", "vacancy", "resume", "probation"],
     checks: [
@@ -224,7 +228,7 @@ const topicDefinitions: readonly (Omit<PublicTopic, "words"> & { words: readonly
     ],
   },
   {
-    id: "don-hang-va-van-chuyen", name: "Đơn hàng và vận chuyển",
+    id: "orders-and-shipping", name: "Đơn hàng và vận chuyển",
     intro: "Phân biệt đơn đặt hàng với lô hàng và đọc thông báo giao hàng, mã theo dõi hoặc tình trạng đặt chờ.",
     words: ["shipment", "order", "tracking-number", "backorder"],
     checks: [
@@ -235,7 +239,7 @@ const topicDefinitions: readonly (Omit<PublicTopic, "words"> & { words: readonly
     ],
   },
   {
-    id: "di-lai-va-du-lich", name: "Đi lại và du lịch",
+    id: "travel-and-transportation", name: "Đi lại và du lịch",
     intro: "Đọc lịch trình, kiểm tra giờ khởi hành, tìm thẻ lên máy bay và tính thời gian chờ nối chuyến.",
     words: ["departure", "boarding-pass", "layover", "itinerary"],
     checks: [
@@ -246,7 +250,7 @@ const topicDefinitions: readonly (Omit<PublicTopic, "words"> & { words: readonly
     ],
   },
   {
-    id: "tai-chinh-va-ke-toan", name: "Tài chính và kế toán",
+    id: "finance-and-accounting", name: "Tài chính và kế toán",
     intro: "Đọc hóa đơn, đối chiếu biên lai, xác định số dư còn phải trả và chuẩn bị hồ sơ hoàn chi phí.",
     words: ["invoice", "receipt", "reimbursement", "outstanding-balance"],
     checks: [
@@ -258,19 +262,42 @@ const topicDefinitions: readonly (Omit<PublicTopic, "words"> & { words: readonly
   },
 ];
 
-const originalTerms = new Set(Object.values(originalWords).map(({ term }) => normalizeSearch(term)));
-const starterParts: Record<string, string> = { noun: "danh từ", verb: "động từ", adjective: "tính từ", adverb: "trạng từ", phrase: "cụm từ" };
-const starterEntries = Object.entries(starterWords).filter(([, word]) => !originalTerms.has(normalizeSearch(word.term)));
-const publicWords = new Map<string, PublicWord>([
-  ...Object.entries(originalWords),
-  ...starterEntries.map(([id, { term, ipa, part, meaning, phrase, example, translation, source }]): [string, PublicWord] => [
-    id, { term, ipa, source, senses: [{ part: starterParts[part] ?? part, meaning, phrase, example, translation }] },
-  ]),
-]);
+const publicWords = new Map<string, PublicWord>(Object.entries(originalWords));
+
+function starterWord(entry: typeof starterWords[keyof typeof starterWords]): PublicWord {
+  const { term, ipa, part, meaning, phrase, example, translation, source, level } = entry;
+  return {
+    term, ipa, source, level: Object.hasOwn(levelLabel, level) ? level as Level : "unrated",
+    senses: [{ part: partLabel(part).toLowerCase(), meaning, phrase, example, translation }],
+  };
+}
+
+const starterEntries = Object.entries(starterWords);
+const originalByTerm = new Map<string, string>(Object.entries(originalWords).map(([id, word]) => [word.term, id]));
+for (const [id, entry] of starterEntries) {
+  const originalId = originalByTerm.get(entry.term);
+  const lesson = originalId ? publicWords.get(originalId) : undefined;
+  const starter = starterWord(entry);
+  if (originalId && lesson && lesson.senses.length === 1 && lesson.senses[0].part === starter.senses[0].part) {
+    // Keep the original word ID and authored example alongside the imported starter sense.
+    publicWords.set(originalId, { ...lesson, ...starter, ipa: lesson.ipa || starter.ipa, extraExample: lesson.senses[0] });
+  } else {
+    publicWords.set(id, starter);
+  }
+}
+
+export function getStudyNotes(word: Pick<Vocabulary, "term" | "part_of_speech" | "meaning_vi">) {
+  const id = originalByTerm.get(word.term);
+  const lesson = id ? publicWords.get(id) : undefined;
+  const matches = lesson?.senses.some((sense) => partLabel(sense.part) === partLabel(word.part_of_speech)
+    && normalizeSearch(sense.meaning) === normalizeSearch(word.meaning_vi));
+  if (!matches) return {};
+  return { note: lesson?.note, ipa: lesson?.ipa, extraExample: lesson?.extraExample };
+}
 
 export const publicTopics: readonly PublicTopic[] = topicDefinitions.map((topic) => ({
   ...topic,
-  words: [...topic.words, ...starterEntries.filter(([, word]) => word.topic.replace(" & ", " và ") === topic.name).map(([id]) => id)],
+  words: [...topic.words, ...starterEntries.filter(([id, word]) => publicWords.has(id) && word.topic.replace(" & ", " và ") === topic.name).map(([id]) => id)],
 }));
 
 export const publicWordIds = [...new Set(publicTopics.flatMap(({ words }) => words))];
@@ -304,6 +331,18 @@ export function listPublicWords(topic?: PublicTopic, query = "") {
     const tile: VocabularyTile = { id, href: publicWordHref(id), term: word.term, part: sense.part, partLanguage: locales.vietnamese, meaning: sense.meaning };
     return [{ tile, topic: name }];
   }));
+}
+
+export function searchPublicWords(query = "", topic?: PublicTopic): VocabularyTile[] {
+  const matches = listPublicWords(topic, query);
+  const q = normalizeSearch(query);
+  if (!topic || q) {
+    const rank = ({ tile }: typeof matches[number]) => q ? searchRank(q, tile.term, tile.meaning) : 0;
+    matches.sort((a, b) => {
+      return rank(a) - rank(b) || a.tile.term.localeCompare(b.tile.term, locales.english) || a.tile.id.localeCompare(b.tile.id);
+    });
+  }
+  return matches.map(({ topic: name, tile }) => topic ? tile : { ...tile, tags: [{ label: name }] });
 }
 
 export function listPublicFolders(): CabinetTopic[] {

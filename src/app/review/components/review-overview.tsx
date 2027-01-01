@@ -20,12 +20,12 @@ import styles from "./review-overview.module.css";
 
 type Review = WorkspaceData["review"];
 
-export function CachedReview({ userId, email }: Partial<Viewer>) {
+export function CachedReview({ userId, displayName }: Partial<Viewer>) {
   const { data, error, mutate } = useWorkspaceData(userId ?? "", "review");
   const review = error?.status === httpStatus.unauthorized ? undefined : data;
 
   return (
-    <SignedInPage current="review" email={email} navigationKey={appRoutes.review} className={styles.main}>
+    <SignedInPage current="review" displayName={displayName} navigationKey={appRoutes.review} className={styles.main}>
       <ReviewHero dueCount={review?.dueCount} calendar={review?.calendar} loading={!review && (!error || error.status === httpStatus.unauthorized)} />
       {review && userId ? (
         <Layout className={styles.stack}>

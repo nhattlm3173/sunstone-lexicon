@@ -23,7 +23,7 @@ export function TopicFallback() {
   return <CachedTopic userId="" topicId="" />;
 }
 
-export function CachedTopic({ userId, email, topicId }: Viewer & { topicId: string }) {
+export function CachedTopic({ userId, displayName, topicId }: Viewer & { topicId: string }) {
   const overview = useCachedOverview(userId);
   const { data, error, mutate } = useWorkspaceData(userId, "topic", topicId);
   if (error?.status === httpStatus.notFound) return <NotFoundView />;
@@ -38,7 +38,7 @@ export function CachedTopic({ userId, email, topicId }: Viewer & { topicId: stri
   const listTitle = travel ? "Danh sách hành khách" : "Từ vựng trong chủ đề";
 
   return (
-    <SignedInPage email={email} current="library" navigationKey={topicHref(topicId)}>
+    <SignedInPage displayName={displayName} current="library" navigationKey={topicHref(topicId)}>
       <TopicHero title={title} backHref={appRoutes.library} backLabel="Tủ hồ sơ từ">
         {summary ? <TopicProgress topicId={topicId} title={title} studied={summary.studied} count={summary.count} /> : !error && (
           <Layout className="w-full text-[var(--ink)]" aria-hidden="true">

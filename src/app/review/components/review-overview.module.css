@@ -99,8 +99,8 @@
   flex-wrap: wrap;
   gap: .7rem 1rem;
 }
-.panel h2 { margin: 0; font-size: clamp(1.35rem, 4.1vw, 1.95rem); }
-.panel p { margin: .3rem 0 0; color: var(--text-muted); font-size: .875rem; }
+.panelHeading h2 { margin: 0; font-size: clamp(1.35rem, 4.1vw, 1.95rem); }
+.panelHeading p { margin: .3rem 0 0; color: var(--text-muted); font-size: .875rem; }
 .icon {
   width: 2.35rem;
   height: 2.35rem;
@@ -139,29 +139,53 @@
   --folder-edge: var(--folder-peach-edge);
   --folder-tab: var(--paper-peach);
 }
-.confusionFolder p { color: var(--ink); }
 .confusionFolder .icon { background: color-mix(in srgb, var(--paper-detail) 65%, transparent); }
 .queueAction { border-radius: 2rem; border-color: var(--line); background: var(--accent-soft); color: var(--primary); }
 .queueAction:hover { background: var(--accent); color: var(--link-hover); }
 
-.pairs { display: grid; gap: .4rem; list-style: none; margin: .8rem 0 0; padding: 0; }
-.pairLink {
-  justify-content: space-between;
-  flex-wrap: nowrap;
-  gap: .6rem;
-  min-height: 44px;
-  padding: .55rem .8rem;
-  border: 0;
-  border-radius: .7rem;
-  background: color-mix(in srgb, var(--paper-detail) 40%, transparent);
-  font-size: inherit;
-  line-height: inherit;
+.pairShelf {
+  max-height: 55svh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: .65rem -.3rem 0;
+  padding: .3rem;
 }
-.pairLink > span { min-width: 0; overflow-wrap: anywhere; }
-.pairLink strong { font-weight: 800; }
-.pairLink small { display: block; margin-top: .13rem; font-size: .78rem; line-height: 1.4; }
-.pairLink:hover { background: color-mix(in srgb, var(--paper-detail) 67%, transparent); }
-.pairLink:hover strong { text-decoration: underline; }
+.pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: .9rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.pairs .pairLink {
+  display: grid;
+  height: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--folder-peach-border);
+  border-radius: .8rem;
+  background: var(--paper-stock);
+  box-shadow: 0 3px var(--folder-edge);
+  color: var(--ink);
+}
+.pairWord { display: grid; align-content: start; gap: .3rem; padding: .9rem; overflow-wrap: anywhere; }
+.pairWord + .pairWord { border-left: 1px dashed var(--folder-peach-border); }
+.pairWord strong { font-size: clamp(1rem, 3vw, 1.25rem); font-weight: 800; }
+.pairWord > span { color: var(--text-muted); font-size: .86rem; }
+.pairFooter, .pairFooter strong { display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; }
+.pairFooter {
+  grid-column: 1 / -1;
+  align-self: end;
+  justify-content: space-between;
+  padding: .6rem .9rem;
+  border-top: 1px dashed var(--folder-peach-border);
+  color: var(--primary);
+}
+.pairFooter small { color: var(--text-muted); font-size: .78rem; }
+.pairLink:hover .pairFooter strong { text-decoration: underline; }
 .practicePanel { box-shadow: 0 .32rem .85rem color-mix(in srgb, var(--shadow-color) 5%, transparent); }
 .practiceActions { display: flex; flex-wrap: wrap; align-items: center; gap: .42rem 1rem; }
 
