@@ -9,17 +9,21 @@ import { levelLabel, type Vocabulary } from "@/lib/types";
 import { getVocabularyFrequency } from "@/lib/vocabulary-frequency";
 import styles from "./word-profile.module.css";
 
-export function WordProfileHero({ word }: { word: Vocabulary }) {
-  const frequencies = getVocabularyFrequency(word.term);
+type HeroWord = Pick<Vocabulary, "term" | "topic_id" | "topic" | "ipa" | "part_of_speech" | "level" | "meaning_vi">;
+
+export function WordProfileHero({ word, backHref = topicHref(word.topic_id), publicEntry = false }: {
+  word: HeroWord; backHref?: string; publicEntry?: boolean;
+}) {
+  const frequencies = publicEntry ? [] : getVocabularyFrequency(word.term);
   return (
     <PaperHero labelledBy="word-title" className={styles.receipt}>
       <Layout as="header" className={styles.receiptHeader}>
-        <BackLink href={topicHref(word.topic_id)}>{word.topic}</BackLink>
+        <BackLink href={backHref}>{word.topic}</BackLink>
         {word.level !== "unrated" && <PaperTag className={styles.receiptLevel}>{levelLabel[word.level]}</PaperTag>}
       </Layout>
       <PaperHeading as="h1" id="word-title" lang={locales.english} className={styles.term}>{word.term}</PaperHeading>
       <Text as="p" className={styles.pronunciation}>
-        <Text lang={locales.english}>{word.part_of_speech}</Text>
+        <Text lang={publicEntry ? locales.vietnamese : locales.english}>{word.part_of_speech}</Text>
         {word.ipa && <Text>{word.ipa}</Text>}
       </Text>
       {frequencies.length > 0 && <Layout className={styles.tags}>

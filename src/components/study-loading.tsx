@@ -4,10 +4,12 @@ import type { ReactNode } from "react";
 import { RoutePreviewContext, useNavigationLoading } from "@/components/navigation-loading-context";
 import { PageMain } from "@/components/page-main";
 import { StudyLoadingContent } from "@/components/study-loading-content";
+import { Layout } from "@/components/ui/layout";
 import styles from "./study-loading.module.css";
 
-export function StudyLoading({ focused = false, label = "Đang mở sổ học của bạn…", children }: {
+export function StudyLoading({ focused = false, embedded = false, label = "Đang mở sổ học của bạn…", children }: {
   focused?: boolean;
+  embedded?: boolean;
   label?: string;
   children?: ReactNode;
 }) {
@@ -19,6 +21,7 @@ export function StudyLoading({ focused = false, label = "Đang mở sổ học c
       <RoutePreviewContext.Provider value={true}>{children}</RoutePreviewContext.Provider>
     );
   }
+  if (embedded) return <Layout className={styles.fallback}><StudyLoadingContent label={label} /></Layout>;
 
   return (
     <PageMain layout={focused ? "focused" : "container"} className={styles.fallback}>

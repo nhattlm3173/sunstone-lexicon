@@ -8,7 +8,7 @@ import { Layout, List, ListItem } from "@/components/ui/layout";
 import { Heading, Text } from "@/components/ui/typography";
 import type { Vocabulary } from "@/lib/types";
 import { wordProfileHref } from "@/lib/vocabulary-path";
-import styles from "./word-profile.module.css";
+import styles from "@/components/word-profile.module.css";
 
 const parts = new Map([
   ["noun", "Danh từ"], ["verb", "Động từ"], ["adjective", "Tính từ"], ["adverb", "Trạng từ"],

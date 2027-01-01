@@ -5,7 +5,7 @@ import { Layout } from "@/components/ui/layout";
 import { Skeleton } from "@/components/ui/skeleton";
 import { WorkspaceSkeleton } from "@/components/workspace-data/workspace-data-view";
 import { WordProgressPanel, WordProgressSkeleton } from "./word-progress";
-import styles from "./word-profile.module.css";
+import styles from "@/components/word-profile.module.css";
 
 export function WordProfileSkeleton() {
   return (

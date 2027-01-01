@@ -9,10 +9,12 @@
     "build:cloudflare": "opennextjs-cloudflare build",
     "preview:cloudflare": "opennextjs-cloudflare preview",
     "deploy:preview": "opennextjs-cloudflare deploy",
-    "lint": "node scripts/theme-colors.mjs --check && eslint",
+    "lint": "node scripts/theme-colors.mjs --check && node scripts/sync-public-vocabulary.mjs --check && eslint",
     "theme:sync": "node scripts/theme-colors.mjs",
     "import:vocab": "tsx scripts/import-vocabulary.ts",
-    "validate:vocab": "tsx scripts/import-vocabulary.ts --check-only"
+    "validate:vocab": "tsx scripts/import-vocabulary.ts --check-only",
+    "check:catalog": "tsx scripts/check-catalog-search.mjs",
+    "vocab:sync-public": "node scripts/sync-public-vocabulary.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",

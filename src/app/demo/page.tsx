@@ -1,9 +1,10 @@
 import { appRoutes } from "@/lib/app-config";
+import { demoSeo, publicMetadata } from "@/lib/seo";
+import { PageReady } from "@/components/page-ready";
 import { DemoSession } from "./components/demo-session";
-import { PageMain } from "@/components/page-main";
 
-export const metadata = { title: "Xem thử bài học" };
+export const metadata = publicMetadata(appRoutes.demo, demoSeo.title, demoSeo.description);
 
 export default function DemoPage() {
-  return <PageMain layout="focused" navigationKey={appRoutes.demo}><DemoSession /></PageMain>;
+  return <><PageReady navigationKey={appRoutes.demo} /><DemoSession /></>;
 }

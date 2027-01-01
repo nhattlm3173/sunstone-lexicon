@@ -4,7 +4,9 @@ import { createContext, useContext } from "react";
 import type { SiteSection } from "@/components/workspace-navigation";
 
 export type WorkspacePage = { current: SiteSection; email?: string };
-export type PendingNavigation = { presentation: "inline"; section: SiteSection } | { presentation: "overlay" };
+export type PendingNavigation =
+  | { presentation: "inline"; section: SiteSection }
+  | { presentation: "overlay"; filingTopics?: boolean };
 
 type NavigationActions = {
   start: (pending: PendingNavigation) => void;

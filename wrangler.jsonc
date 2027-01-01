@@ -33,6 +33,9 @@
         "BETTER_AUTH_PREVIEW": "false",
         "AUTH_EMAIL_FROM": "no-reply@sunstonelexicon.cv"
       },
+      "analytics_engine_datasets": [
+        { "binding": "SEARCH_ANALYTICS", "dataset": "sunstone_search_funnel" }
+      ],
       "d1_databases": [
         {
           "binding": "DB",

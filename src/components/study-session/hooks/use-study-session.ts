@@ -5,6 +5,7 @@ import { setReviewWordAction, submitAnswersAction } from "@/app/actions";
 import { refreshStudyData } from "@/components/workspace-data/use-workspace-data";
 import type { AnswerMode } from "@/lib/app-config";
 import { createQuizSeed, shuffleWithSeed } from "@/lib/quiz-shuffle";
+import { recordSearchEvent } from "@/lib/search-measurement";
 import type { StudyAnswer, Vocabulary } from "@/lib/types";
 import { getQuizQuestion, type QuizSenseCandidate } from "../lib/quiz-question";
 
@@ -104,6 +105,7 @@ export function useStudySession({
   function submit(selected: string) {
     if (!word || feedback) return;
     const correct = selected === word.meaning_vi;
+    if (demo) recordSearchEvent("demo_start");
     if (!demo) answersRef.current.push({ wordId: word.id, selectedMeaning: selected, attemptId: crypto.randomUUID() });
     focusRequested.current = true;
     setFeedback({ correct, selected });
@@ -154,11 +156,23 @@ export function useStudySession({
   function advance() {
     const nextIndex = index + 1;
     reset(nextIndex);
-    if (nextIndex >= words.length) void saveAnswers();
+    if (nextIndex >= words.length) {
+      if (demo) recordSearchEvent("demo_complete");
+      else void saveAnswers();
+    }
   }
 
-  function revealTicket() { focusRequested.current = true; setTicketRevealed(true); }
-  function revealMeaning() { focusRequested.current = true; setRevealed(true); }
+  function revealTicket() {
+    if (demo) recordSearchEvent("demo_start");
+    focusRequested.current = true;
+    setTicketRevealed(true);
+  }
+
+  function revealMeaning() {
+    if (demo) recordSearchEvent("demo_start");
+    focusRequested.current = true;
+    setRevealed(true);
+  }
   function showQuiz() { focusRequested.current = true; setPhase("quiz"); }
   return {
     words, mode, cardsOnly, savesProgress, index, phase, ticketRevealed, feedback, revealed,
