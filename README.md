@@ -16,6 +16,20 @@ Loading screens use a compact page-turn animation built with Motion. Switching t
 
 The demo is available before setting the auth secret. Local development uses Wrangler's local D1 data. Keep secret values in `.dev.vars` for local development and in Workers runtime secrets for deployed environments. OpenNext packages values from Next.js `.env` files into the Worker bundle.
 
+## GitHub workflow
+
+`dev` is the default branch for clones and new pull requests. Start each change on a topic branch from `dev` and open a pull request back into `dev`. To release, open a pull request from this repository's `dev` into `main`.
+
+| Active ruleset | Target | Requirements |
+| --- | --- | --- |
+| **Only owner can merge** | `dev`, `main` | **Restrict updates** limits merge access to the actors on this ruleset's bypass list. Use that access through pull requests. The other rulesets still apply. |
+| **Protect dev** | `dev` | Requires a pull request, an up-to-date branch and a passing **Lint and build** check. Keeps a linear history with **Squash** or **Rebase**. Blocks force pushes and branch deletion. |
+| **Protect main** | `main` | Requires a pull request and passing **Lint and build** and **Release source** checks. Allows **Merge** commits to preserve ancestry between `dev` and `main`. Blocks force pushes and branch deletion. |
+
+Both protected branches set **Required approvals** to `0`. **Lint and build** runs `npm ci`, ESLint and the OpenNext build on pull requests to either branch. **Release source** checks that a pull request into `main` comes from `dev` in this repository. GitHub automatically deletes eligible source branches after merge.
+
+After merge, Cloudflare Workers Builds deploys `dev` to `sunstone-lexicon-preview` and `main` to production at `sunstonelexicon.cv`. Check **Cloudflare Build Status** in GitHub Actions for the deployment result.
+
 ## Starter vocabulary
 
 [`data/toeic-starter-50.csv`](data/toeic-starter-50.csv) contains 10 words each for office communication, hiring, orders and shipping, travel, and finance. The headwords and ranks come from [TOEIC Service List 1.2](https://www.newgeneralservicelist.com/toeic-service-list) by Charles Browne and Brent Culligan, using the [publisher's CSV](https://www.newgeneralservicelist.com/s/TSL_12_stats.csv). The selection, topic labels, difficulty levels, Vietnamese meanings, collocations, and example sentences were added for this app. The ranking reflects the source corpus, and the difficulty labels are editorial.
