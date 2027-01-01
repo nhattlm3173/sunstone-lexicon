@@ -1,155 +1,130 @@
+import "server-only";
+
+import type { D1Database } from "@cloudflare/workers-types";
 import { redirect } from "next/navigation";
-import { after } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { appRoutes, locales, studyConfig, workspaceConfig } from "@/lib/app-config";
+import { getViewer } from "@/lib/auth/server";
 import type { Progress, ReviewWord, Vocabulary } from "@/lib/types";
 
-type VocabularyRow = Omit<Vocabulary, "legacy_topic"> & { topic_record: unknown };
 type TopicSummary = { id: string; name: string; count: number; studied: number; terms: string[] };
-const vocabularyColumns = "id,key,term,part_of_speech,meaning_vi,example_en,example_vi,ipa,collocation,topic,topic_id,topic_record:vocabulary_topics(id,name),level,source_title,source_url,source_license";
+export type VocabularyPreview = Pick<Vocabulary, "id" | "topic_id" | "topic" | "term" | "meaning_vi">;
+type VocabularySearch = Pick<Vocabulary, "id" | "headword_id" | "term" | "part_of_speech" | "meaning_vi" | "topic">;
+
+const vocabularyFields = `
+  v.id, v.key, v.term, v.headword_id, v.part_of_speech, v.meaning_vi, v.example_en,
+  v.example_vi, v.ipa, v.collocation, v.topic_id, t.name AS topic, v.topic AS legacy_topic,
+  v.level, v.source_title, v.source_url, v.source_license
+`;
 
 export async function requireUser() {
-  const supabase = await createClient();
-  const { data: { user }, error } = await supabase.auth.getUser();
-  if (error || !user) redirect("/login");
-  return { supabase, user };
+  const { context, user } = await getViewer();
+  if (!context || !user) redirect(appRoutes.login);
+  return { db: context.db, user };
 }
 
-type VocabularyCache = {
-  project: string;
-  snapshot?: { words: Vocabulary[]; refreshAt: number; expiresAt: number };
-  loading?: Promise<Vocabulary[]>;
-};
-
-// One project per process, shared across route bundles. Callers authenticate
-// first. Only published words and topics have identical read access for everyone
-// signed in. Never include a client, session or learner-specific data here.
-const server = globalThis as typeof globalThis & { toeicVocabulary?: VocabularyCache };
-const freshFor = 5 * 60_000;
-const maxAge = 10 * 60_000;
-
-export async function getVocabulary(supabase: Awaited<ReturnType<typeof createClient>>) {
-  const project = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  if (!project) return loadVocabulary(supabase);
-  if (server.toeicVocabulary?.project !== project) server.toeicVocabulary = { project };
-  const cache = server.toeicVocabulary;
-
-  function refresh() {
-    cache.loading ??= loadVocabulary(supabase)
-      .then((words) => {
-        const now = Date.now();
-        cache.snapshot = { words, refreshAt: now + freshFor, expiresAt: now + maxAge };
-        return words;
-      })
-      .finally(() => { delete cache.loading; });
-    return cache.loading;
+async function readVocabulary<Row extends { id: string }>(
+  db: D1Database, projection: string, condition: string, values: string[],
+) {
+  const words: Row[] = [];
+  const pageSize = workspaceConfig.vocabularyPageSize;
+  let cursor = "";
+  for (;;) {
+    const { results } = await db.prepare(`
+      SELECT ${projection}
+      FROM vocabulary v JOIN vocabulary_topics t ON t.id = v.topic_id
+      WHERE v.is_published = 1 AND (${condition}) AND v.id > ?
+      ORDER BY v.id LIMIT ?
+    `).bind(...values, cursor, pageSize).all<Row>();
+    words.push(...results);
+    if (results.length < pageSize) return words;
+    cursor = results[results.length - 1].id;
   }
-
-  const { snapshot } = cache;
-  const now = Date.now();
-  if (!snapshot || now >= snapshot.expiresAt) return (await refresh()).slice();
-  if (!cache.loading && now >= snapshot.refreshAt) {
-    // Throttle retries if the callback fails or the host drops background work.
-    snapshot.refreshAt = now + 30_000;
-    after(async () => {
-      if (cache.snapshot !== snapshot || server.toeicVocabulary !== cache) return;
-      try {
-        await refresh();
-      } catch {
-        console.warn("Không làm mới được bộ từ. Sẽ thử lại ở lần tải tiếp theo.");
-      }
-    });
-  }
-  return snapshot.words.slice();
 }
 
-async function loadVocabulary(supabase: Awaited<ReturnType<typeof createClient>>) {
-  const pageSize = 1000;
-  const signal = AbortSignal.timeout(45_000);
-  let columns = `${vocabularyColumns},headword_id`;
-  const page = (offset: number, limit: number) => supabase
-    .from("vocabulary")
-    .select(columns, offset === 0 ? { count: "exact" } : undefined)
-    .eq("is_published", true)
-    .order("id", { ascending: true })
-    .range(offset, offset + limit - 1)
-    .abortSignal(signal)
-    .overrideTypes<VocabularyRow[], { merge: false }>();
-  let first = await page(0, pageSize);
-  if (first.error && ["42703", "PGRST204"].includes(first.error.code) && first.error.message.includes("headword_id")) {
-    columns = vocabularyColumns;
-    first = await page(0, pageSize);
-  }
-  if (first.error) throw new Error("Không tải được bộ từ.");
-
-  const rows = [...first.data];
-  if (first.count && rows.length && first.count > rows.length) {
-    const limit = rows.length;
-    const concurrency = 6;
-    for (let offset = limit; offset < first.count; offset += concurrency * limit) {
-      const batchSize = Math.min(concurrency, Math.ceil((first.count - offset) / limit));
-      const pages = await Promise.all(Array.from({ length: batchSize }, (_, index) => page(offset + index * limit, limit)));
-      for (const result of pages) {
-        if (result.error) throw new Error("Không tải được bộ từ.");
-        rows.push(...result.data);
-      }
-    }
-  } else if (first.count === null && rows.length === pageSize) {
-    for (let offset = pageSize; ; offset += pageSize) {
-      const result = await page(offset, pageSize);
-      if (result.error) throw new Error("Không tải được bộ từ.");
-      rows.push(...result.data);
-      if (result.data.length < pageSize) break;
-    }
-  }
-
-  const distinct = new Map(rows.map((row) => [row.id, row]));
-  if (first.count !== null && distinct.size !== first.count) throw new Error("Không tải đủ bộ từ.");
-  return [...distinct.values()].map(({ topic_record: topic, topic: legacyTopic, ...word }): Vocabulary => {
-    if (
-      typeof word.topic_id !== "string" || !topic || typeof topic !== "object" || Array.isArray(topic) ||
-      !("id" in topic) || topic.id !== word.topic_id ||
-      !("name" in topic) || typeof topic.name !== "string" || !topic.name.trim()
-    ) {
-      throw new Error("Không tải được chủ đề của từ vựng.");
-    }
-    return Object.freeze({ ...word, topic: topic.name, legacy_topic: legacyTopic });
-  });
+export function getVocabularyPreview(db: D1Database) {
+  return readVocabulary<VocabularyPreview>(db, "v.id, v.topic_id, t.name AS topic, v.term, v.meaning_vi", "1", []);
 }
 
-export async function getProgress(supabase: Awaited<ReturnType<typeof createClient>>, userId: string) {
-  const all: Progress[] = [];
-  for (let offset = 0; ; offset += 1000) {
-    const { data, error } = await supabase
-      .from("user_word_progress")
-      .select("word_id,user_id,repetitions,interval_days,due_at,correct_count,wrong_count,last_reviewed_at")
-      .eq("user_id", userId)
-      .order("word_id", { ascending: true })
-      .range(offset, offset + 999);
-    if (error) throw new Error(`Không tải được tiến độ: ${error.message}`);
-    all.push(...((data ?? []) as Progress[]));
-    if (!data || data.length < 1000) break;
-  }
-  return all;
+export function getVocabularySearch(db: D1Database) {
+  return readVocabulary<VocabularySearch>(
+    db, "v.id, v.headword_id, v.term, v.part_of_speech, v.meaning_vi, t.name AS topic", "1", [],
+  );
 }
 
-export async function getReviewWords(supabase: Awaited<ReturnType<typeof createClient>>, userId: string) {
-  const all: ReviewWord[] = [];
-  for (let offset = 0; ; offset += 1000) {
-    const { data, error } = await supabase
-      .from("user_review_words")
-      .select("word_id,reason,added_at")
-      .eq("user_id", userId)
-      .order("word_id", { ascending: true })
-      .order("reason", { ascending: true })
-      .range(offset, offset + 999);
-    if (error) throw new Error("Không tải được danh sách từ cần ôn.");
-    all.push(...((data ?? []) as ReviewWord[]));
-    if (!data || data.length < 1000) break;
-  }
-  return all;
+export async function getTopicVocabulary(db: D1Database, topic: string) {
+  let decoded = topic;
+  try { decoded = decodeURIComponent(topic); } catch { /* Existing links can contain a literal percent. */ }
+  const match = await db.prepare(`
+    SELECT coalesce(
+      (SELECT id FROM vocabulary_topics WHERE id = ?1),
+      (SELECT id FROM vocabulary_topics WHERE name = ?2),
+      (SELECT id FROM vocabulary_topics WHERE name = ?3),
+      (SELECT topic_id FROM vocabulary WHERE is_published = 1 AND topic IN (?2, ?3) ORDER BY id LIMIT 1)
+    ) AS id
+  `).bind(topic.toLowerCase(), topic, decoded).first<{ id: string | null }>();
+  if (!match?.id) return [];
+  return readVocabulary<Vocabulary>(db, vocabularyFields, "v.topic_id = ?", [match.id]);
 }
 
-export function getTopicSummaries(words: Vocabulary[], progress: Progress[]) {
+export function getWordVocabulary(db: D1Database, id: string) {
+  return readVocabulary<Vocabulary>(db, vocabularyFields, `
+    v.headword_id = coalesce((SELECT headword_id FROM vocabulary WHERE id = ? AND is_published = 1), ?)
+  `, [id, id]);
+}
+
+export function getVocabularyByIds(db: D1Database, ids: readonly string[]) {
+  return readVocabulary<Vocabulary>(db, vocabularyFields, "v.id IN (SELECT value FROM json_each(?))", [JSON.stringify(ids)]);
+}
+
+export function getStudyVocabulary(db: D1Database, userId: string, extraIds: string[] = []) {
+  return readVocabulary<Vocabulary>(db, vocabularyFields, `
+    v.id IN (
+      SELECT word_id FROM user_word_progress WHERE user_id = ?
+      UNION SELECT word_id FROM user_review_words WHERE user_id = ?
+      UNION SELECT value FROM json_each(?)
+    )
+  `, [userId, userId, JSON.stringify(extraIds)]);
+}
+
+export async function getQuizVocabulary(db: D1Database, words: readonly Vocabulary[]) {
+  const headwords = JSON.stringify([...new Set(words.map((word) => word.headword_id).filter(Boolean))]);
+  const topics = JSON.stringify([...new Set(words.map((word) => word.topic_id))]);
+  const [siblings, { results: distractors }] = await Promise.all([
+    readVocabulary<Vocabulary>(db, vocabularyFields, "v.headword_id IN (SELECT value FROM json_each(?))", [headwords]),
+    db.prepare(`
+      WITH topical AS (
+        SELECT id FROM vocabulary WHERE is_published = 1 AND topic_id IN (SELECT value FROM json_each(?1))
+        ORDER BY random() LIMIT ?2
+      ), general AS (
+        SELECT id FROM vocabulary WHERE is_published = 1 ORDER BY random() LIMIT ?2
+      )
+      SELECT ${vocabularyFields} FROM vocabulary v JOIN vocabulary_topics t ON t.id = v.topic_id
+      WHERE v.id IN (SELECT id FROM topical UNION SELECT id FROM general)
+    `).bind(topics, studyConfig.distractorSampleSize).all<Vocabulary>(),
+  ]);
+  return [...new Map([...words, ...siblings, ...distractors].map((word) => [word.id, word])).values()];
+}
+
+export async function getProgress(db: D1Database, userId: string, words?: readonly Vocabulary[]) {
+  const { results } = await db.prepare(`
+    SELECT word_id, user_id, repetitions, interval_days, due_at, correct_count, wrong_count, last_reviewed_at
+    FROM user_word_progress
+    WHERE user_id = ? AND (? IS NULL OR word_id IN (SELECT value FROM json_each(?)))
+    ORDER BY word_id
+  `).bind(userId, words ? 1 : null, JSON.stringify(words?.map(({ id }) => id) ?? [])).all<Progress>();
+  return results;
+}
+
+export async function getReviewWords(db: D1Database, userId: string, words?: readonly Vocabulary[]) {
+  const { results } = await db.prepare(`
+    SELECT word_id, reason, added_at FROM user_review_words
+    WHERE user_id = ? AND (? IS NULL OR word_id IN (SELECT value FROM json_each(?)))
+    ORDER BY word_id, reason
+  `).bind(userId, words ? 1 : null, JSON.stringify(words?.map(({ id }) => id) ?? [])).all<ReviewWord>();
+  return results;
+}
+
+export function getTopicSummaries(words: VocabularyPreview[], progress: Progress[]) {
   const learned = new Set(progress.map((item) => item.word_id));
   const topics = new Map<string, TopicSummary>();
   for (const word of words) {
@@ -157,11 +132,11 @@ export function getTopicSummaries(words: Vocabulary[], progress: Progress[]) {
     topic.count++;
     if (learned.has(word.id)) topic.studied++;
     if (topic.terms.length < 4) topic.terms.push(word.term);
-    topics.set(topic.id, topic);
+    topics.set(word.topic_id, topic);
   }
-  return [...topics.values()].sort((a, b) => a.name.localeCompare(b.name, "vi"));
+  return [...topics.values()].sort((a, b) => a.name.localeCompare(b.name, locales.vietnamese));
 }
 
 export function dueWordIds(progress: Progress[], now = Date.now()) {
-  return new Set(progress.filter((item) => new Date(item.due_at).getTime() <= now).map((item) => item.word_id));
+  return new Set(progress.filter((item) => Date.parse(item.due_at) <= now).map((item) => item.word_id));
 }

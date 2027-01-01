@@ -1,3 +1,4 @@
+import { locales, studyConfig } from "@/lib/app-config";
 import { ArrowRight, Repeat2 } from "lucide-react";
 import { AppLink as Link } from "@/components/app-link";
 import { Item } from "@/components/ui/item";
@@ -9,7 +10,7 @@ import styles from "./review-overview.module.css";
 
 export function ConfusionPairs({ pairs, available }: { pairs: ReturnType<typeof getConfusionPairModel>; available: boolean }) {
   const emptyDescription = available
-    ? "Khi bạn nhầm giữa hai từ hoặc hai nghĩa từ hai lần trở lên, cặp đó sẽ xuất hiện ở đây để luyện riêng."
+    ? `Khi bạn nhầm giữa hai từ hoặc hai nghĩa từ ${studyConfig.minConfusionCount} lần trở lên, cặp đó sẽ xuất hiện ở đây để luyện riêng.`
     : "Chưa tải được các cặp từ hay nhầm.";
 
   return (
@@ -26,9 +27,9 @@ export function ConfusionPairs({ pairs, available }: { pairs: ReturnType<typeof 
                 <Link href={href}>
                   <Text>
                     {sameHeadword ? (
-                      <Text as="strong"><Text lang="en">{first.term}</Text> · {first.meaning_vi} / {second.meaning_vi}</Text>
+                      <Text as="strong"><Text lang={locales.english}>{first.term}</Text> · {first.meaning_vi} / {second.meaning_vi}</Text>
                     ) : (
-                      <Text as="strong"><Text lang="en">{first.term}</Text> và <Text lang="en">{second.term}</Text></Text>
+                      <Text as="strong"><Text lang={locales.english}>{first.term}</Text> và <Text lang={locales.english}>{second.term}</Text></Text>
                     )}
                     <Text as="small">Nhầm {timesChosen} lần</Text>
                   </Text>

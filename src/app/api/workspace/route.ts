@@ -1,21 +1,21 @@
 import type { NextRequest } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { httpStatus, workspaceConfig } from "@/lib/app-config";
+import { getViewer } from "@/lib/auth/server";
 import { workspaceReaders } from "./readers";
 
-const headers = { "Cache-Control": "private, no-store" };
+const headers = { "Cache-Control": workspaceConfig.responseCacheControl };
 
 export async function GET(request: NextRequest) {
   const query = request.nextUrl.searchParams;
   const view = query.get("view");
-  if (!view || !Object.hasOwn(workspaceReaders, view)) return new Response(null, { status: 400, headers });
+  if (!view || !Object.hasOwn(workspaceReaders, view)) return new Response(null, { status: httpStatus.badRequest, headers });
 
-  const client = await createClient();
-  const { data: { user }, error } = await client.auth.getUser();
+  const { context, user } = await getViewer(request.headers);
   // A tab may still have the old account's key after another tab signs in.
-  if (error || !user || user.id !== request.headers.get("X-Workspace-User")) {
-    return new Response(null, { status: 401, headers });
+  if (!context || !user || user.id !== request.headers.get(workspaceConfig.userHeader)) {
+    return new Response(null, { status: httpStatus.unauthorized, headers });
   }
   const read = workspaceReaders[view as keyof typeof workspaceReaders];
-  const data = await read(client, user.id, query.get("id") ?? "");
-  return data ? Response.json(data, { headers }) : new Response(null, { status: 404, headers });
+  const data = await read(context.db, user.id, query.get("id") ?? "");
+  return data ? Response.json(data, { headers }) : new Response(null, { status: httpStatus.notFound, headers });
 }

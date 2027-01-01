@@ -1,5 +1,6 @@
 "use client";
 
+import { appRoutes, httpStatus, reviewHref, studyConfig } from "@/lib/app-config";
 import { useWorkspaceData, type Viewer } from "@/components/workspace-data/use-workspace-data";
 import { WorkspaceDataStatus } from "@/components/workspace-data/workspace-data-view";
 import { ArrowRight, Bookmark, CalendarDays, Repeat2, Zap } from "lucide-react";
@@ -12,7 +13,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Text } from "@/components/ui/typography";
 import type { WorkspaceData } from "@/app/api/workspace/readers";
 import { ConfusionPairs } from "./confusion-pairs";
-import { ReviewCalendar } from "./review-calendar";
+import { ReviewCalendar, reviewCalendarStyle } from "./review-calendar";
 import { ReviewPanel } from "./review-panel";
 import { ReviewQueue } from "./review-queue";
 import styles from "./review-overview.module.css";
@@ -21,11 +22,11 @@ type Review = WorkspaceData["review"];
 
 export function CachedReview({ userId, email }: Partial<Viewer>) {
   const { data, error, mutate } = useWorkspaceData(userId ?? "", "review");
-  const review = error?.status === 401 ? undefined : data;
+  const review = error?.status === httpStatus.unauthorized ? undefined : data;
 
   return (
-    <SignedInPage current="review" email={email} navigationKey="/review" className={styles.main}>
-      <ReviewHero dueCount={review?.dueCount} calendar={review?.calendar} loading={!review && (!error || error.status === 401)} />
+    <SignedInPage current="review" email={email} navigationKey={appRoutes.review} className={styles.main}>
+      <ReviewHero dueCount={review?.dueCount} calendar={review?.calendar} loading={!review && (!error || error.status === httpStatus.unauthorized)} />
       {review ? (
         <Layout className={styles.stack}>
           <ReviewQueue words={review.queuedWords} reasonsByWord={new Map(review.reasons.map(([id, values]) => [id, new Set(values)]))} />
@@ -56,9 +57,9 @@ function ReviewSkeleton() {
 
 function CalendarSkeleton() {
   return (
-    <Layout className={styles.calendar} aria-hidden="true">
+    <Layout className={styles.calendar} style={reviewCalendarStyle} aria-hidden="true">
       <Layout className={styles.days}>
-        {Array.from({ length: 14 }, (_, index) => (
+        {Array.from({ length: studyConfig.reviewCalendarDays }, (_, index) => (
           <Layout className={styles.day} key={index}>
             <Skeleton className="h-3 w-3 bg-white/20 motion-reduce:animate-none" />
             <Layout className={styles.staples} />
@@ -79,12 +80,12 @@ function ReviewHero({ dueCount, calendar, loading }: Partial<Pick<Review, "dueCo
           <Layout className={styles.heroKicker}>
             <CalendarDays size={17} aria-hidden="true" /> <Text>Ôn tập</Text>
           </Layout>
-          <PaperHeading as="h1" id="review-title">Lịch ghim 14 ngày tới</PaperHeading>
+          <PaperHeading as="h1" id="review-title">Lịch ghim {studyConfig.reviewCalendarDays} ngày tới</PaperHeading>
           {loading && <Skeleton className="h-5 w-44 bg-white/20 motion-reduce:animate-none" aria-hidden="true" />}
           {dueCount !== undefined && <Text as="p">{dueCount ? `${dueCount} từ đã tới thời điểm ôn.` : "Chưa có từ đến hạn ôn."}</Text>}
         </Layout>
         {dueCount !== undefined && dueCount > 0 && (
-          <ActionLink href="/review?mode=scheduled" className="paper-button-lime">
+          <ActionLink href={reviewHref("scheduled")} className="paper-button-lime">
             Bắt đầu ôn <ArrowRight aria-hidden="true" />
           </ActionLink>
         )}
@@ -98,10 +99,10 @@ function ReviewHero({ dueCount, calendar, loading }: Partial<Pick<Review, "dueCo
 function ReviewPractice({ learnedCount = 0, wordCount = 0 }: Partial<Pick<Review, "learnedCount" | "wordCount">>) {
   const action = (
     <Layout className={styles.practiceActions}>
-      <ActionLink href="/practice">Chọn lượt luyện <ArrowRight aria-hidden="true" /></ActionLink>
+      <ActionLink href={appRoutes.practice}>Chọn lượt luyện <ArrowRight aria-hidden="true" /></ActionLink>
       {learnedCount > 0
-        ? <Link href="/review?mode=practice" className="text-link">Ôn các từ đã học</Link>
-        : wordCount > 0 && <Link href="/library" className="text-link">Học từ mới</Link>}
+        ? <Link href={reviewHref("practice")} className="text-link">Ôn các từ đã học</Link>
+        : wordCount > 0 && <Link href={appRoutes.library} className="text-link">Học từ mới</Link>}
     </Layout>
   );
 

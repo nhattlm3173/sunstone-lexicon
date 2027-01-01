@@ -1,17 +1,20 @@
+import type { CSSProperties } from "react";
 import { Layout, List, ListItem } from "@/components/ui/layout";
 import { Text } from "@/components/ui/typography";
+import { studyConfig } from "@/lib/app-config";
 import type { getReviewCalendar } from "../lib/get-review-calendar";
 import styles from "./review-overview.module.css";
 
 type Calendar = ReturnType<typeof getReviewCalendar>;
 const maxStaples = 5;
+export const reviewCalendarStyle = { "--review-calendar-days": studyConfig.reviewCalendarDays } as CSSProperties;
 
 export function ReviewCalendar({ days, overdue }: Calendar) {
   const peak = Math.max(maxStaples, ...days.map((day) => day.count));
 
   return (
-    <Layout className={styles.calendar}>
-      <List as="ol" className={styles.days} role="list" aria-label="Số từ đến hạn trong 14 ngày tới" aria-describedby="review-calendar-note">
+    <Layout className={styles.calendar} style={reviewCalendarStyle}>
+      <List as="ol" className={styles.days} role="list" aria-label={`Số từ đến hạn trong ${studyConfig.reviewCalendarDays} ngày tới`} aria-describedby="review-calendar-note">
         {days.map((day, index) => (
           <ReviewDay key={day.key} day={day} today={index === 0} staples={Math.ceil(day.count / peak * maxStaples)} />
         ))}

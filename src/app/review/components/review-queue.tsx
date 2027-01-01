@@ -1,3 +1,4 @@
+import { locales, reviewHref } from "@/lib/app-config";
 import { ArrowRight, Bookmark } from "lucide-react";
 import { ActionLink } from "@/components/action-link";
 import { PaperTag } from "@/components/paper";
@@ -16,7 +17,7 @@ export function ReviewQueue({ words, reasonsByWord }: {
     ? `${words.length} từ làm sai hoặc được đánh dấu khó.`
     : "Từ làm sai và từ bạn đánh dấu khó sẽ xuất hiện ở đây.";
   const action = words.length > 0 && (
-    <ActionLink href="/review?mode=queue" variant="outline" className={styles.queueAction}>Ôn danh sách này <ArrowRight aria-hidden="true" /></ActionLink>
+    <ActionLink href={reviewHref("queue")} variant="outline" className={styles.queueAction}>Ôn danh sách này <ArrowRight aria-hidden="true" /></ActionLink>
   );
 
   return (
@@ -42,7 +43,7 @@ function QueueWord({ word, reasons }: { word: Vocabulary; reasons?: Set<ReviewWo
     <Item asChild className={styles.queueRow}>
       <ListItem>
         <Text className={styles.wordLabel}>
-          <Text as="strong" lang="en">{word.term}</Text>
+          <Text as="strong" lang={locales.english}>{word.term}</Text>
           <Text as="small">{word.meaning_vi}</Text>
         </Text>
         <Text className={styles.reasons}>

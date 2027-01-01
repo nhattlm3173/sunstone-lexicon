@@ -1,5 +1,6 @@
 "use client";
 
+import { appRoutes, httpStatus, locales } from "@/lib/app-config";
 import { EmptyState } from "@/components/empty-state";
 import { SignedInPage } from "@/components/signed-in-page";
 import { TopicSection } from "@/components/topic-cards";
@@ -10,7 +11,7 @@ import { FolderSkeleton } from "./library-skeletons";
 
 export function LibraryView({ userId, email }: Partial<Viewer>) {
   return (
-    <SignedInPage email={email} current="library" navigationKey="/library">
+    <SignedInPage email={email} current="library" navigationKey={appRoutes.library}>
       <LibrarySearch userId={userId}>
         <LibraryTopics userId={userId} />
       </LibrarySearch>
@@ -20,8 +21,8 @@ export function LibraryView({ userId, email }: Partial<Viewer>) {
 
 function LibraryTopics({ userId }: { userId?: string }) {
   const { data, error, mutate } = useWorkspaceData(userId ?? "", "overview");
-  const topics = data && error?.status !== 401
-    ? [...data.tickets].sort((a, b) => a.name.localeCompare(b.name, "vi"))
+  const topics = data && error?.status !== httpStatus.unauthorized
+    ? [...data.tickets].sort((a, b) => a.name.localeCompare(b.name, locales.vietnamese))
     : undefined;
 
   return (

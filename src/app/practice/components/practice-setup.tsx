@@ -1,5 +1,6 @@
 "use client";
 
+import { appRoutes, type PracticeRoundCount } from "@/lib/app-config";
 import { ArrowRight } from "lucide-react";
 import { ActionLink } from "@/components/action-link";
 import { PaperHeading, PaperPanel } from "@/components/paper";
@@ -14,7 +15,7 @@ import styles from "./practice-view.module.css";
 export function PracticeSetup({ scopes, initialScope, initialCount }: {
   scopes: PracticeScope[];
   initialScope: string;
-  initialCount: 5 | 10;
+  initialCount: PracticeRoundCount;
 }) {
   const { scope, count, actualCount, selectScope, selectCount, startHref } = usePracticeSetup(scopes, initialScope, initialCount);
 
@@ -33,7 +34,7 @@ function PracticeEmpty() {
     <PaperPanel as="section" labelledBy="practice-empty-title" tone="apricot" className={styles.empty}>
       <PaperHeading id="practice-empty-title">Chưa có từ để luyện</PaperHeading>
       <Text as="p">Học từ mới hoặc đánh dấu từ khó để tạo một lượt luyện nhanh.</Text>
-      <ActionLink href="/library">Mở bộ từ <ArrowRight aria-hidden="true" /></ActionLink>
+      <ActionLink href={appRoutes.library}>Mở bộ từ <ArrowRight aria-hidden="true" /></ActionLink>
     </PaperPanel>
   );
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { locales } from "@/lib/app-config";
+import { topicHref } from "@/lib/vocabulary-path";
 import { Heading, Text } from "@/components/ui/typography";
 import { Layout, List } from "@/components/ui/layout";
 import { ArrowUpRight, BriefcaseBusiness, CalendarDays, Package, Plane, WalletCards } from "lucide-react";
@@ -22,13 +24,13 @@ function TopicFolder({ topic, index }: { topic: Topic; index: number }) {
   const { tone } = getTopicAppearance(topic.name);
 
   return (
-    <PaperLink href={`/learn/${topic.id}`} tone={tone} className={styles.folder}>
+    <PaperLink href={topicHref(topic.id)} tone={tone} className={styles.folder}>
       <Layout className={styles.back} aria-hidden="true" data-tab={index % 3}>
         <Text className={styles.tab}>HS {String(index + 1).padStart(2, "0")}</Text>
       </Layout>
       <Layout className={styles.cover}>
         <Heading as="h3" className={styles.folderTitle}>{topic.name}</Heading>
-        <Text as="p" className={styles.folderTerms} lang="en">{topic.terms.join(", ")}{topic.count > topic.terms.length && "…"}</Text>
+        <Text as="p" className={styles.folderTerms} lang={locales.english}>{topic.terms.join(", ")}{topic.count > topic.terms.length && "…"}</Text>
         <Layout className={styles.folderProgress}>
           <StapleMeter studied={topic.studied} count={topic.count} label={`Tiến độ ${topic.name}`} />
           <Text as="strong">{topic.studied}/{topic.count} từ</Text>
@@ -48,7 +50,7 @@ function TopicPreviewCard({ topic, index }: { topic: TopicPreview; index: number
       <PaperPanel tone={tone} className={styles.preview}>
         <PaperIcon><Icon size={22} /></PaperIcon>
         <Heading as="h3" className={styles.title}>{topic.name}</Heading>
-        <Text as="strong" lang="en" className={styles.term}>{topic.term}</Text>
+        <Text as="strong" lang={locales.english} className={styles.term}>{topic.term}</Text>
       </PaperPanel>
     </MotionListItem>
   );

@@ -1,3 +1,4 @@
+import { locales, studyConfig } from "@/lib/app-config";
 import { Check, X } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
@@ -60,7 +61,7 @@ function MeaningSelfCheck({ meaning, revealed, answered, onSubmit, onReveal, foc
         <>
           <Layout className="revealed-meaning" tabIndex={-1} ref={focusAfterChange}>{meaning}</Layout>
           <Layout className="self-check-actions">
-            <Button variant="outline" onClick={() => onSubmit("__incorrect__")} disabled={answered}>Chưa nhớ</Button>
+            <Button variant="outline" onClick={() => onSubmit(studyConfig.incorrectChoice)} disabled={answered}>Chưa nhớ</Button>
             <Button onClick={() => onSubmit(meaning)} disabled={answered}>Đã nhớ</Button>
           </Layout>
         </>
@@ -85,11 +86,11 @@ function AnswerFeedback({ word, correct, contextual, demo, savesProgress, source
       <Text>Nghĩa: {word.meaning_vi}</Text>
       {(englishExample || word.example_vi) && (
         <Text as="p">
-          {englishExample && <Text lang="en">{englishExample}</Text>}
-          {word.example_vi && <Text as="small" lang="vi">{word.example_vi}</Text>}
+          {englishExample && <Text lang={locales.english}>{englishExample}</Text>}
+          {word.example_vi && <Text as="small" lang={locales.vietnamese}>{word.example_vi}</Text>}
         </Text>
       )}
-      {word.collocation && <Text as="small">Cụm từ: <Text lang="en">{word.collocation}</Text></Text>}
+      {word.collocation && <Text as="small">Cụm từ: <Text lang={locales.english}>{word.collocation}</Text></Text>}
       {(word.source_title || word.source_license) && (
         <Text as="small" className="source-credit">
           Nguồn: {sourceUrl
@@ -111,12 +112,12 @@ export function QuizCard({ word, question, feedback, revealed, demo, savesProgre
     <Card className="session-card">
       <CardContent>
         <Layout className="word-prompt">
-          <Heading key={word.id} lang="en" tabIndex={-1} ref={focusAfterChange}>{word.term}</Heading>
-          <Layout className="word-meta"><Text lang="en">{word.part_of_speech}</Text>{word.ipa && <Text>{word.ipa}</Text>}</Layout>
+          <Heading key={word.id} lang={locales.english} tabIndex={-1} ref={focusAfterChange}>{word.term}</Heading>
+          <Layout className="word-meta"><Text lang={locales.english}>{word.part_of_speech}</Text>{word.ipa && <Text>{word.ipa}</Text>}</Layout>
         </Layout>
         <Layout className={styles.question}>
           <Heading as="h3">{prompt}</Heading>
-          {example && <Text as="p" lang="en" className={styles.context}>{example}</Text>}
+          {example && <Text as="p" lang={locales.english} className={styles.context}>{example}</Text>}
         </Layout>
         {options.length > 1 ? (
           <MeaningChoices options={options} meaning={word.meaning_vi} feedback={feedback} onSubmit={onSubmit} />

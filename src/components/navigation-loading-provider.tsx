@@ -5,6 +5,7 @@ import { NavigationActionsContext, NavigationStateContext, type PendingNavigatio
 import { StudyLoadingContent } from "@/components/study-loading-content";
 import { Layout } from "@/components/ui/layout";
 import { WorkspaceShell } from "@/components/workspace-shell";
+import { workspaceConfig } from "@/lib/app-config";
 import styles from "./study-loading.module.css";
 
 export function NavigationLoadingProvider({ children }: { children: ReactNode }) {
@@ -20,7 +21,7 @@ export function NavigationLoadingProvider({ children }: { children: ReactNode })
 
   useEffect(() => {
     if (!pending) return;
-    const timeout = window.setTimeout(cancel, 20_000);
+    const timeout = window.setTimeout(cancel, workspaceConfig.navigationTimeoutMs);
     return () => window.clearTimeout(timeout);
   }, [pending, cancel]);
 

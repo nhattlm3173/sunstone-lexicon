@@ -1,3 +1,4 @@
+import { locales } from "@/lib/app-config";
 import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { ExternalLink } from "@/components/external-link";
@@ -23,11 +24,11 @@ export function WordDetails({ word, sourceLink }: { word: Vocabulary; sourceLink
   return (
     <Layout className={styles.details}>
       {(word.example_en || word.example_vi) && <WordDetailSection id="word-example" title="Ví dụ">
-        {word.example_en && <Text as="p" lang="en" className={styles.example}>{word.example_en}</Text>}
+        {word.example_en && <Text as="p" lang={locales.english} className={styles.example}>{word.example_en}</Text>}
         {word.example_vi && <Text as="p" className={styles.translation}>{word.example_vi}</Text>}
       </WordDetailSection>}
       {word.collocation && <WordDetailSection id="word-collocation" title="Cụm từ thường gặp">
-        <Text as="p" lang="en" className={styles.collocation}>{word.collocation}</Text>
+        <Text as="p" lang={locales.english} className={styles.collocation}>{word.collocation}</Text>
       </WordDetailSection>}
       {hasSource && <WordDetailSection id="word-source" title="Nguồn">
         {sourceLink ? (

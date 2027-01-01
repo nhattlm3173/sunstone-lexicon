@@ -1,5 +1,6 @@
 "use client";
 
+import { httpStatus } from "@/lib/app-config";
 import { EmptyState } from "@/components/empty-state";
 import { RoutePreviewContext } from "@/components/navigation-loading-context";
 import { Button } from "@/components/ui/button";
@@ -26,7 +27,7 @@ export function WorkspaceDataStatus({ error, retry, label = "Đang tải dữ li
   label?: string;
   fallback: ReactNode;
 }) {
-  if (!error || error.status === 401) return <WorkspaceSkeleton label={label}>{fallback}</WorkspaceSkeleton>;
+  if (!error || error.status === httpStatus.unauthorized) return <WorkspaceSkeleton label={label}>{fallback}</WorkspaceSkeleton>;
   return (
     <EmptyState title="Chưa tải được dữ liệu" action={<Button onClick={retry}>Thử lại</Button>}>
       Kiểm tra kết nối rồi thử lại nhé.
@@ -43,6 +44,6 @@ export function WorkspaceDataView<V extends keyof WorkspaceData>({ userId, view,
   children: (data: WorkspaceData[V]) => ReactNode;
 }) {
   const { data, error, mutate } = useWorkspaceData(userId ?? "", view, id);
-  if (data && error?.status !== 401) return children(data);
+  if (data && error?.status !== httpStatus.unauthorized) return children(data);
   return <WorkspaceDataStatus error={error} retry={() => void mutate()} label={label} fallback={fallback} />;
 }

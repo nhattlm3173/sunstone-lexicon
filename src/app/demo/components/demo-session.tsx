@@ -1,5 +1,6 @@
 "use client";
 
+import { appRoutes } from "@/lib/app-config";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { SessionTopbar } from "@/components/session-topbar";
 import { StudySession } from "@/components/study-session";
@@ -12,7 +13,7 @@ export function DemoSession() {
   const { mode, shuffleSeed, changeMode } = useDemoSession();
 
   return <>
-    <SessionTopbar href="/">
+    <SessionTopbar href={appRoutes.home}>
       <ToggleGroup
         type="single"
         className="session-mode"

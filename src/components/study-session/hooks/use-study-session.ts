@@ -3,6 +3,7 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import { setReviewWordAction, submitAnswersAction } from "@/app/actions";
 import { refreshStudyData } from "@/components/workspace-data/use-workspace-data";
+import type { AnswerMode } from "@/lib/app-config";
 import { createQuizSeed, shuffleWithSeed } from "@/lib/quiz-shuffle";
 import type { StudyAnswer, Vocabulary } from "@/lib/types";
 import { getQuizQuestion, type QuizSenseCandidate } from "../lib/quiz-question";
@@ -16,7 +17,7 @@ function safeSourceUrl(value: string | null) {
 }
 
 type Feedback = { correct: boolean; selected: string };
-type SessionMode = "learn" | "review" | "practice" | "cards" | "queue";
+type SessionMode = AnswerMode | "cards";
 export type Props = {
   title: string;
   words: Vocabulary[];
