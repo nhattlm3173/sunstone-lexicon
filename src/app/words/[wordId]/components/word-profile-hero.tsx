@@ -12,7 +12,7 @@ import styles from "./word-profile.module.css";
 export function WordProfileHero({ word }: { word: Vocabulary }) {
   const frequencies = getVocabularyFrequency(word.term);
   return (
-    <PaperHero labelledBy="word-title" tone="mint" className={styles.receipt}>
+    <PaperHero labelledBy="word-title" className={styles.receipt}>
       <Layout as="header" className={styles.receiptHeader}>
         <BackLink href={topicHref(word.topic_id)}>{word.topic}</BackLink>
         {word.level !== "unrated" && <PaperTag className={styles.receiptLevel}>{levelLabel[word.level]}</PaperTag>}

@@ -74,7 +74,7 @@ function CalendarSkeleton() {
 
 function ReviewHero({ dueCount, calendar, loading }: Partial<Pick<Review, "dueCount" | "calendar">> & { loading: boolean }) {
   return (
-    <PaperHero labelledBy="review-title" tone="plum" className={styles.hero}>
+    <PaperHero labelledBy="review-title" tone="dark" className={styles.hero}>
       <Layout as="header" className={styles.heroHeader}>
         <Layout className={styles.heroCopy}>
           <Layout className={styles.heroKicker}>
@@ -85,7 +85,7 @@ function ReviewHero({ dueCount, calendar, loading }: Partial<Pick<Review, "dueCo
           {dueCount !== undefined && <Text as="p">{dueCount ? `${dueCount} từ đã tới thời điểm ôn.` : "Chưa có từ đến hạn ôn."}</Text>}
         </Layout>
         {dueCount !== undefined && dueCount > 0 && (
-          <ActionLink href={reviewHref("scheduled")} className="paper-button-lime">
+          <ActionLink href={reviewHref("scheduled")} className="paper-action">
             Bắt đầu ôn <ArrowRight aria-hidden="true" />
           </ActionLink>
         )}

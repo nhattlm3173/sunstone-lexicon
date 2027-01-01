@@ -15,7 +15,7 @@
 
 .searchField {
   height: 54px;
-  border-color: var(--paper-plum);
+  border-color: var(--ink);
   border-radius: 99rem;
   background: var(--surface-strong);
 }

@@ -64,7 +64,7 @@ The D1 write batch runs in one transaction. Each answer keeps its UUID attempt I
 
 ## Media and loading
 
-The Sunstone Lexicon icon is stored at `public/sunstone-lexicon-icon.webp`. Next's special `icon` file convention does not accept WebP, so `src/app/layout.tsx` references the asset through metadata.
+The shared `BrandMark` renders `public/sunny.svg`. The 192px WebP in `public/sunstone-lexicon-icon.webp` provides a raster copy. The simplified browser mark uses Next’s metadata files `src/app/icon.svg` and `src/app/favicon.ico` (16, 32, and 48px).
 
 `StudyLoadingContent` renders a compact page-turn animation with the bundled Motion runtime. Loading starts without waiting for a separate animation download. It gives reduced-motion users a static illustration and the same status text.
 

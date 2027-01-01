@@ -2,11 +2,7 @@ export const siteConfig = {
   name: "Sunstone Lexicon",
   title: "Từ vựng TOEIC",
   description: "Học từ vựng theo chủ đề, luyện nhớ và ôn lại đúng lúc.",
-  icon: {
-    url: "/sunstone-lexicon-icon.webp",
-    type: "image/webp",
-    sizes: "192x192",
-  },
+  logo: "/sunny.svg",
 } as const;
 
 export const runtimeConfig = {

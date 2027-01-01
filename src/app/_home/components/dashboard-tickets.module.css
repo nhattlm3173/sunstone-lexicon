@@ -12,28 +12,28 @@
   padding: 0;
   border: 0;
   border-radius: 1.18rem;
-  box-shadow: 0 5px 13px #29112710;
+  box-shadow: 0 5px 13px #122b4b10;
   outline-offset: 4px;
 }
-.ticket:hover { box-shadow: 0 9px 18px #29112720; }
+.ticket:hover { box-shadow: 0 9px 18px #122b4b20; }
 .ticketBody { display: grid; align-content: start; gap: .28rem; min-width: 0; padding: 1rem 1.12rem 1.35rem; }
 .topic { margin: 0 0 .42rem; padding-right: .45rem; font-size: .78rem; font-weight: 750; overflow-wrap: anywhere; }
 .term { font-size: clamp(1.42rem, 3.2vw, 2.1rem); line-height: 1.08; font-weight: 900; letter-spacing: -.055em; overflow-wrap: anywhere; }
-.meaning { margin: 0; color: var(--paper-plum); font-size: .85rem; overflow-wrap: anywhere; }
-.stub { display: flex; align-items: center; justify-content: space-between; gap: .55rem; margin-inline: 1.05rem; border-top: 1px dashed #291127ab; font-size: .82rem; font-weight: 750; line-height: 1.25; }
+.meaning { margin: 0; color: var(--ink); font-size: .85rem; overflow-wrap: anywhere; }
+.stub { display: flex; align-items: center; justify-content: space-between; gap: .55rem; margin-inline: 1.05rem; border-top: 1px dashed #122b4bab; font-size: .82rem; font-weight: 750; line-height: 1.25; }
 .ticket::before, .ticket::after { content: ""; position: absolute; z-index: 1; bottom: calc(var(--stub-height) - .45rem); width: .9rem; aspect-ratio: 1; border-radius: 50%; background: var(--background); pointer-events: none; }
 .ticket::before { left: -.45rem; }
 .ticket::after { right: -.45rem; }
 .tickets .barcode, .tickets .receipt { border-radius: .45rem; }
 .barcode .stub { position: relative; padding-right: 2.6rem; border-top-style: dotted; }
 .barcode .stub > svg { display: none; }
-.barcode .stub::after { content: ""; position: absolute; right: 0; width: 1.8rem; height: 1.02rem; background: repeating-linear-gradient(90deg,#291127 0 1px,transparent 1px 3px,#291127 3px 5px,transparent 5px 7px); }
+.barcode .stub::after { content: ""; position: absolute; right: 0; width: 1.8rem; height: 1.02rem; background: repeating-linear-gradient(90deg,#122b4b 0 1px,transparent 1px 3px,#122b4b 3px 5px,transparent 5px 7px); }
 .receipt .stub { border-top-style: dotted; }
 .perforated .stub { border-top-width: 2px; }
 .tabs .ticketBody { position: relative; }
-.tabs .ticketBody::after { content: ""; position: absolute; top: .75rem; right: .8rem; width: .9rem; height: .45rem; border: 2px solid #29112773; border-bottom: 0; border-radius: .22rem .22rem 0 0; }
+.tabs .ticketBody::after { content: ""; position: absolute; top: .75rem; right: .8rem; width: .9rem; height: .45rem; border: 2px solid #122b4b73; border-bottom: 0; border-radius: .22rem .22rem 0 0; }
 .fold .ticketBody { position: relative; }
-.fold .ticketBody::after { content: ""; position: absolute; right: 0; top: 0; width: 1.9rem; aspect-ratio: 1; background: #29112729; clip-path: polygon(100% 0, 100% 100%, 0 0); border-top-right-radius: 1.18rem; }
+.fold .ticketBody::after { content: ""; position: absolute; right: 0; top: 0; width: 1.9rem; aspect-ratio: 1; background: #122b4b29; clip-path: polygon(100% 0, 100% 100%, 0 0); border-top-right-radius: 1.18rem; }
 
 @media (max-width: 900px) { .tickets { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .tickets { grid-template-columns: minmax(0, 1fr); } }

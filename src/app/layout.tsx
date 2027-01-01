@@ -12,7 +12,6 @@ const sans = Be_Vietnam_Pro({ subsets: ["latin", "vietnamese"], variable: "--app
 export const metadata: Metadata = {
   title: { default: siteConfig.title, template: `%s — ${siteConfig.title}` },
   description: siteConfig.description,
-  icons: { icon: [siteConfig.icon] },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

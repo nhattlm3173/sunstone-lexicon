@@ -29,7 +29,7 @@ export function CachedPractice({ userId, email, topic }: Partial<Viewer> & { top
 function PracticeSkeleton() {
   return (
     <Layout className={styles.setup}>
-      <PaperPanel as="section" tone="mint" className={styles.scopePanel}>
+      <PaperPanel as="section" tone="blue" className={styles.scopePanel}>
         <PaperHeading>Chọn nhóm từ</PaperHeading>
         <Skeleton className="h-5 w-4/5" />
         <Layout className="grid gap-1.5">

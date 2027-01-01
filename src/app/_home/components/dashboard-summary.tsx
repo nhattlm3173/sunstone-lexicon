@@ -4,6 +4,7 @@ import { Heading, Text } from "@/components/ui/typography";
 import { ArrowRight } from "lucide-react";
 import { ActionLink } from "@/components/action-link";
 import { PaperHeading, PaperHero } from "@/components/paper";
+import { BrandMark } from "@/components/brand-mark";
 import { PaperStapler } from "@/components/paper-stapler";
 import { StatList } from "@/components/stat-list";
 import { StapleMeter } from "@/components/staple-meter";
@@ -18,18 +19,18 @@ function NextStudy({ dueCount, featuredWord, supportingWord }: Pick<HomeStats, "
       <Layout className="dashboard-hero-copy">
         <PaperHeading id="dashboard-next-title">{dueCount ? `${dueCount} từ đang chờ trên bàn` : "Tiếp tục học từ vựng"}</PaperHeading>
         <Text as="p">{dueCount ? "Những từ này đã đến hạn ôn." : "Chọn bộ từ để học tiếp, hoặc làm một lượt luyện nhanh."}</Text>
-        <ActionLink className="button paper-button-lime" href={dueCount ? reviewHref("scheduled") : appRoutes.library}>
+        <ActionLink className="button paper-action" href={dueCount ? reviewHref("scheduled") : appRoutes.library}>
           {dueCount ? "Bắt đầu ôn" : "Mở bộ từ"} <ArrowRight aria-hidden="true" />
         </ActionLink>
       </Layout>
-      {featuredWord && <DeskPapers word={featuredWord} supportingWord={supportingWord}><PaperStapler lime /></DeskPapers>}
+      {featuredWord && <DeskPapers word={featuredWord} supportingWord={supportingWord}><BrandMark /></DeskPapers>}
     </PaperHero>
   );
 }
 
 function LearningProgress({ wordCount, learnedCount }: Pick<HomeStats, "wordCount" | "learnedCount">) {
   return (
-    <PaperHero tone="lime" className="dashboard-progress" labelledBy="dashboard-progress-title">
+    <PaperHero tone="light" className="dashboard-progress" labelledBy="dashboard-progress-title">
       <Heading id="dashboard-progress-title">Từ đã học</Heading>
       <Text as="strong">{learnedCount}<Text>/{wordCount}</Text></Text>
       <StapleMeter studied={learnedCount} count={wordCount} label="Tỷ lệ từ đã học" />

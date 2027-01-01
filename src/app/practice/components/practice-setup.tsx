@@ -31,7 +31,7 @@ export function PracticeSetup({ scopes, initialScope, initialCount }: {
 
 function PracticeEmpty() {
   return (
-    <PaperPanel as="section" labelledBy="practice-empty-title" tone="apricot" className={styles.empty}>
+    <PaperPanel as="section" labelledBy="practice-empty-title" tone="blue" className={styles.empty}>
       <PaperHeading id="practice-empty-title">Chưa có từ để luyện</PaperHeading>
       <Text as="p">Học từ mới hoặc đánh dấu từ khó để tạo một lượt luyện nhanh.</Text>
       <ActionLink href={appRoutes.library}>Mở bộ từ <ArrowRight aria-hidden="true" /></ActionLink>

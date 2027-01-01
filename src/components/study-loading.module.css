@@ -16,7 +16,7 @@
   height: 44px;
   padding: 3px;
   border-radius: 9px;
-  background: var(--paper-plum);
+  background: var(--ink);
   perspective: 140px;
 }
 
@@ -47,11 +47,11 @@
   right: 5px;
   left: 5px;
   height: 18px;
-  background: repeating-linear-gradient(to bottom, #68496169 0 1px, transparent 1px 6px);
+  background: repeating-linear-gradient(to bottom, #365e8569 0 1px, transparent 1px 6px);
 }
 
 .movingPage {
-  border-inline-start: 1px solid #29112744;
+  border-inline-start: 1px solid #122b4b44;
   background: var(--paper-lilac);
   transform-origin: left center;
 }
@@ -69,7 +69,7 @@
   display: grid;
   place-items: center;
   padding: 20px;
-  background: radial-gradient(ellipse at center, #291127b8, #37204085 72%);
+  background: radial-gradient(ellipse at center, #122b4bb8, #20497885 72%);
   backdrop-filter: blur(6px);
   opacity: 0;
   pointer-events: none;
@@ -81,12 +81,12 @@
   gap: 24px;
   color: var(--paper-white);
   font-size: 1rem;
-  text-shadow: 0 2px 6px #2911279e;
+  text-shadow: 0 2px 6px #122b4b9e;
 }
 
 .overlayIndicator .book {
   transform: rotate(-6deg) scale(1.35);
-  box-shadow: 0 2px var(--paper-lilac), 0 5px var(--paper-plum), 0 10px 14px #29112752;
+  box-shadow: 0 2px var(--paper-lilac), 0 5px var(--ink), 0 10px 14px #122b4b52;
 }
 
 .overlayIndicator .book::after {
@@ -96,7 +96,7 @@
   height: 16px;
   right: 11px;
   top: 3px;
-  background: var(--paper-cherry);
+  background: var(--brand);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 73%, 0 100%);
 }
 
