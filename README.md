@@ -92,7 +92,7 @@ npm run deploy:preview
 npx wrangler secret put BETTER_AUTH_SECRET
 ```
 
-Preview permits unverified test accounts. Production setup requires its own D1 binding, Worker secret, email verification and recovery delivery, and a decision on importing existing users and study records. The old Supabase migrations remain under `supabase/migrations` as the reference schema for an eventual data export.
+Preview permits unverified test accounts. Production uses its own D1 database for vocabulary and learner accounts. New production accounts require email verification.
 
 ### Account emails with Resend
 
@@ -106,7 +106,7 @@ For local email testing, set `AUTH_EMAIL_FROM` and `RESEND_API_KEY` in `.dev.var
 
 ### GitHub builds on Cloudflare
 
-In Cloudflare Workers Builds, connect the GitHub repository to the existing `sunstone-lexicon-preview` Worker. Set the deployment branch to `cloudflare-preview` and use the repository root.
+In Cloudflare Workers Builds, connect the GitHub repository to the existing `sunstone-lexicon-preview` Worker. Set the deployment branch to `dev` and use the repository root.
 
 | Setting | Value |
 | --- | --- |
@@ -116,7 +116,7 @@ In Cloudflare Workers Builds, connect the GitHub repository to the existing `sun
 
 Set `BETTER_AUTH_SECRET` in the Worker's runtime secrets. Apply D1 migrations separately when the schema changes so the build only publishes the application.
 
-The **Cloudflare Build Status** workflow mirrors Workers Builds in GitHub Actions. Pushes to `main` show the production build for `sunstone-lexicon`, and pushes to `cloudflare-preview` show the preview build for `sunstone-lexicon-preview`. Cloudflare runs the build and deploy commands. Open the workflow summary for the Cloudflare build log link.
+The **Cloudflare Build Status** workflow mirrors Workers Builds in GitHub Actions. Pushes to `main` show the production build for `sunstone-lexicon`, and pushes to `dev` show the preview build for `sunstone-lexicon-preview`. Cloudflare runs the build and deploy commands. Open the workflow summary for the Cloudflare build log link.
 
 ## Commands
 

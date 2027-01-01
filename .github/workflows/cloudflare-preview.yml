@@ -3,7 +3,7 @@ run-name: Cloudflare build on ${{ github.ref_name }}
 
 on:
   push:
-    branches: [main, cloudflare-preview]
+    branches: [main, dev]
 
 permissions:
   checks: read
