@@ -2,8 +2,10 @@ import { appRoutes, authConfig } from "@/lib/app-config";
 import { redirect } from "next/navigation";
 import { LoginView } from "./components/login-view";
 import { getViewer } from "@/lib/auth/server";
+import { privateMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+export const metadata = privateMetadata("Đăng nhập");
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string; notice?: string }> }) {
   const params = await searchParams;

@@ -27,10 +27,10 @@ export function CachedReview({ userId, email }: Partial<Viewer>) {
   return (
     <SignedInPage current="review" email={email} navigationKey={appRoutes.review} className={styles.main}>
       <ReviewHero dueCount={review?.dueCount} calendar={review?.calendar} loading={!review && (!error || error.status === httpStatus.unauthorized)} />
-      {review ? (
+      {review && userId ? (
         <Layout className={styles.stack}>
-          <ReviewQueue words={review.queuedWords} reasonsByWord={new Map(review.reasons.map(([id, values]) => [id, new Set(values)]))} />
-          <ConfusionPairs pairs={review.pairs} available={review.pairsAvailable} />
+          <ReviewQueue userId={userId} />
+          <ConfusionPairs userId={userId} />
         </Layout>
       ) : (
         <WorkspaceDataStatus error={error} retry={() => void mutate()} label="Đang tải lịch và danh sách ôn…" fallback={<ReviewSkeleton />} />

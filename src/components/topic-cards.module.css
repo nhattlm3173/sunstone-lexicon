@@ -1,29 +1,4 @@
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: 14px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.preview {
-  position: relative;
-  display: grid;
-  align-content: start;
-  gap: 10px;
-  height: 100%;
-  min-height: 142px;
-  padding: 20px;
-}
-
-.term { overflow-wrap: anywhere; }
-.title { min-width: 0; margin: 0; font-size: 1rem; font-weight: 750; line-height: 1.38; overflow-wrap: anywhere; }
-
-.folders {
-  max-width: 62rem;
-  margin-inline: auto;
-}
+.folders [data-topic-file] { transform-origin: top left; }
 
 .folder[data-paper-tone="mint"] { --stock: var(--paper-mint); }
 .folder[data-paper-tone="lilac"] { --stock: var(--paper-lilac); }
@@ -182,7 +157,37 @@
   .arrow { top: 1.4rem; }
 }
 
-@media (max-width: 540px) {
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .preview { min-height: 125px; padding: 14px; }
+.desk {
+  --cabinet-ink: var(--ink);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1.4rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3rem);
+  padding: .45rem clamp(.8rem, 3vw, 1.7rem) 1.1rem;
+}
+
+.desk > li {
+  --desk-angle: -4deg;
+  --desk-offset: .5rem;
+  min-width: 0;
+  transform: translateY(var(--desk-offset)) rotate(var(--desk-angle));
+}
+
+.desk > li:nth-child(2) { --desk-angle: 4deg; --desk-offset: .1rem; }
+.desk > li:nth-child(3) { --desk-angle: -3deg; --desk-offset: .75rem; }
+.desk > li:nth-child(4) { --desk-angle: 3deg; --desk-offset: .25rem; }
+.desk > li:nth-child(5) { --desk-angle: -3deg; --desk-offset: 0rem; }
+.desk > li:is(:focus-within, :hover) { z-index: 1; }
+
+.desk .folder { --overlap: .35rem; --inset: clamp(.65rem, 2vw, 1.3rem); }
+.desk .cover { grid-template-columns: minmax(0, 1fr); min-height: 9.7rem; padding: .85rem var(--inset) .75rem; }
+.desk .folderTitle { padding-right: 1.25rem; }
+.desk .folderProgress { grid-column: auto; grid-row: auto; justify-items: start; }
+.desk .arrow { top: .9rem; }
+.desk .tab { width: min(68%, 6rem); }
+
+@media (max-width: 720px) {
+  .desk { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .desk .folderTitle { font-size: clamp(.91rem, 3.7vw, 1.18rem); }
+  .desk .folderTerms { font-size: .77rem; }
 }

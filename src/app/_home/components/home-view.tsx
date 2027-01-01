@@ -38,7 +38,7 @@ function Dashboard({ tickets, ...stats }: ReturnType<typeof getHomeStats>) {
     );
   }
   return <>
-    <DashboardSummary {...stats} topicCount={tickets.length} />
-    <DashboardTickets tickets={tickets.slice(0, 5)} />
+    <DashboardSummary {...stats} />
+    <DashboardTickets tickets={tickets} />
   </>;
 }

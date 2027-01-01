@@ -1,0 +1,63 @@
+.wordCard {
+  --inset: clamp(.6rem, 2.8vw, 1.25rem);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  align-items: start;
+  gap: .2rem;
+  min-height: 9.5rem;
+  height: 100%;
+  padding: var(--inset) var(--inset) 1.55rem;
+  border: 0;
+  border-radius: .55rem;
+  background: transparent;
+}
+
+/* Only the blank paper extends behind the next measured row. */
+.wordCard::before, .wordCard::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.wordCard::before {
+  z-index: -2;
+  inset: -4px 4px 0 3px;
+  background: var(--paper-yellow);
+  transform: rotate(-.35deg);
+  box-shadow: 0 0 0 1.5px var(--cabinet-ink), 0 calc(-4px - var(--lift, 0px) * .5) color-mix(in srgb, var(--shadow-color) 13%, transparent);
+}
+.wordCard::after {
+  z-index: -1;
+  inset: 0 0 -1rem;
+  background: var(--paper-stock);
+  box-shadow: 0 0 0 1.5px var(--cabinet-ink);
+}
+.wordCard:hover .term { color: var(--primary); }
+.wordCard:focus-visible { outline: 2px solid var(--primary); outline-offset: -3px; }
+.term {
+  margin-inline: calc(-1 * var(--inset));
+  padding: 0 calc(1.1rem + var(--inset)) .38rem var(--inset);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 27%, transparent);
+  font-size: clamp(1rem, 2.9vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+.arrow { position: absolute; top: calc(var(--inset) + .1rem); right: var(--inset); color: var(--primary); }
+.partOfSpeech { color: var(--text-muted); font-size: .73rem; font-style: italic; }
+.meaning { margin: 0 0 .45rem; font-size: clamp(.8rem, 2.2vw, .96rem); line-height: 1.4; }
+.wordCard [data-slot="badge"] {
+  align-self: end;
+  justify-self: start;
+  padding: .2rem .42rem;
+  border-radius: .18rem;
+  font-size: .7rem;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.wordCard .studied { background: var(--paper-lime); }
+.wordCard .due { background: var(--paper-pink); }
+.wordCard .new { background: var(--accent); }

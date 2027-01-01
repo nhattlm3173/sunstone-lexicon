@@ -3,6 +3,7 @@ import "server-only";
 import { betterAuth } from "better-auth";
 import { nextCookies } from "better-auth/next-js";
 import { headers } from "next/headers";
+import { cache } from "react";
 import { appRoutes, authConfig, siteConfig } from "@/lib/app-config";
 import { getServerEnv } from "@/lib/server-env";
 import { createAuthMailer } from "./resend";
@@ -56,10 +57,10 @@ export async function getAuthContext() {
   };
 }
 
-export async function getViewer(requestHeaders?: Headers) {
+export const getViewer = cache(async (requestHeaders?: Headers) => {
   const context = await getAuthContext();
   const session = context && await context.auth.api.getSession({
     headers: requestHeaders ?? await headers(),
   });
   return { context, user: session?.user ?? null };
-}
+});

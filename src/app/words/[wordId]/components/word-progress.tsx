@@ -5,7 +5,7 @@ import { Layout } from "@/components/ui/layout";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Heading, Text } from "@/components/ui/typography";
 import type { getWordProfileModel } from "../lib/get-word-profile-model";
-import styles from "./word-profile.module.css";
+import styles from "@/components/word-profile.module.css";
 
 export function WordProgressPanel({ multiple, children }: { multiple?: boolean; children: ReactNode }) {
   return (

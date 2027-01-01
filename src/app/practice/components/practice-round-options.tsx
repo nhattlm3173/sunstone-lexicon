@@ -7,7 +7,8 @@ import { Text } from "@/components/ui/typography";
 import { studyConfig, type PracticeRoundCount } from "@/lib/app-config";
 import styles from "./practice-view.module.css";
 
-export function PracticeRoundOptions({ count, actualCount, startHref, onSelect }: {
+export function PracticeRoundOptions({ scopeName, count, actualCount, startHref, onSelect }: {
+  scopeName: string;
   count: PracticeRoundCount;
   actualCount: number;
   startHref: string;
@@ -35,7 +36,7 @@ export function PracticeRoundOptions({ count, actualCount, startHref, onSelect }
           );
         })}
       </RadioGroup>
-      <Text as="p" aria-live="polite">{summary}</Text>
+      <Text as="p" aria-live="polite"><Text as="strong">{scopeName}</Text> · {summary}</Text>
       {actualCount > 0 && (
         <ActionLink href={startHref} prefetch={false} className={styles.startButton}>
           <Zap aria-hidden="true" /> Bắt đầu luyện

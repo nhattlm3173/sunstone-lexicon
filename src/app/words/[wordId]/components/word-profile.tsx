@@ -8,11 +8,11 @@ import { SignedInPage } from "@/components/signed-in-page";
 import { Layout } from "@/components/ui/layout";
 import { wordProfileHref } from "@/lib/vocabulary-path";
 import type { getWordDetails } from "../lib/get-word-profile-model";
-import { WordDetails } from "./word-details";
-import { WordProfileHero } from "./word-profile-hero";
+import { WordDetails } from "@/components/word-details";
+import { WordProfileHero } from "@/components/word-profile-hero";
 import { WordProgress, WordProgressPanel, WordProgressSkeleton } from "./word-progress";
 import { WordSenses } from "./word-senses";
-import styles from "./word-profile.module.css";
+import styles from "@/components/word-profile.module.css";
 
 export function CachedWord({ userId, email, initial }: Viewer & { initial: ReturnType<typeof getWordDetails> }) {
   const { data, error, mutate } = useWorkspaceData(userId, "word", initial.word.id);
