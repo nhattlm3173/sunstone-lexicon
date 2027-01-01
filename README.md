@@ -92,7 +92,7 @@ npm run deploy:preview
 npx wrangler secret put BETTER_AUTH_SECRET
 ```
 
-Preview permits unverified test accounts. Production setup requires its own D1 binding, Worker secret, email verification and recovery delivery, and a decision on importing existing users and study records. The old Supabase migrations remain under `supabase/migrations` as the reference schema for an eventual data export.
+Preview permits unverified test accounts. Production uses its own D1 database for vocabulary and learner accounts. New production accounts require email verification.
 
 ### Account emails with Resend
 
