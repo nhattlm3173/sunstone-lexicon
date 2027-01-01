@@ -19,9 +19,27 @@ const colorSchemeScript = `
   })();
 `;
 
+const shareImage = {
+  url: "/og-image.png",
+  width: 1200,
+  height: 630,
+  alt: "Sunstone Lexicon – Học từ vựng TOEIC cùng Sunny",
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.origin),
+  applicationName: siteConfig.name,
   title: { default: siteConfig.title, template: `%s — ${siteConfig.title}` },
   description: siteConfig.description,
+  openGraph: {
+    type: "website",
+    siteName: siteConfig.name,
+    title: `${siteConfig.name} — ${siteConfig.title}`,
+    description: siteConfig.description,
+    locale: "vi_VN",
+    images: [shareImage],
+  },
+  twitter: { card: "summary_large_image", images: [shareImage] },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

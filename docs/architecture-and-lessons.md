@@ -66,7 +66,11 @@ The D1 write batch runs in one transaction. Each answer keeps its UUID attempt I
 
 The root layout follows the browser’s `prefers-color-scheme` setting before the first paint and when it changes. `src/app/globals.css` owns the light palette in `:root`, the dark overrides in `.dark`, and the Tailwind mappings in `@theme inline`. Use tokens named for their role, including status foregrounds and highlights. The tear canvas reads the same ticket tokens once per color scheme.
 
-The shared `BrandMark` renders `public/sunny.svg`. The 192px WebP in `public/sunstone-lexicon-icon.webp` provides a raster copy. The simplified browser mark uses Next’s metadata files `src/app/icon.svg` and `src/app/favicon.ico` (16, 32, and 48px). Run `npm run theme:sync` when changing the palette or brand illustration. It embeds Sunny’s fixed palette in the standalone SVGs, exports the raster assets, and generates both palettes for authentication emails. Email templates use inline light colors for clients that do not support dark-mode media queries.
+The shared `BrandMark` uses the transparent hand-drawn Sunny with the Aa folder. Headers use `public/logo.webp` (256px) beside live text. Larger illustrations use `public/sunny.webp` (1024px). The 192px WebP at `public/sunstone-lexicon-icon.webp` remains available for documentation.
+
+The simplified browser mark omits the tiny lettering. Next serves `src/app/icon.svg`, the 16, 32 and 48px entries in `src/app/favicon.ico`, and the 180px Apple touch icon in `src/app/apple-icon.png`. The root layout declares the shared 1200 × 630 social image. The manifest lists the standard 192px and 512px icons and a separately padded maskable icon for launchers that crop the artwork.
+
+Run `npm run theme:sync` after changing the palette, `src/app/icon.svg` or the master `public/sunny.webp`. It embeds Sunny’s palette in the favicon, generates the ICO, logo, documentation copies and launcher icons, and exports both email palettes. The hand-drawn master and `public/og-image.png` are fixed artwork. Email templates use inline light colors for clients that do not support dark-mode media queries.
 
 `StudyLoadingContent` renders a compact page-turn animation with the bundled Motion runtime. Loading starts without waiting for a separate animation download. It gives reduced-motion users a static illustration and the same status text.
 

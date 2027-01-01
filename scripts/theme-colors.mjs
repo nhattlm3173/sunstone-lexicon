@@ -65,9 +65,7 @@ const outputs = new Map([
   ].join("\n")],
 ]);
 
-const svgPaths = ["public/sunny.svg", "src/app/icon.svg"];
-const rasterSources = [];
-for (const path of svgPaths) {
+async function prepareFavicon(path) {
   const svg = (await readFile(path, "utf8")).replaceAll("\r\n", "\n");
   const style = /<style>[\s\S]*?<\/style>/;
   if (!style.test(svg)) throw new Error(`Missing generated color block in ${path}`);
@@ -78,8 +76,10 @@ for (const path of svgPaths) {
   const names = [...new Set(Array.from(artwork.matchAll(/var\(--(sunny-[\w-]+)\)/g), ([, name]) => name))];
   const colors = names.map(name => `    --${name}: ${resolveHex(light, name)};`).join("\n");
   outputs.set(path, svg.replace(style, `<style>\n  :root {\n${colors}\n  }\n  </style>`));
-  rasterSources.push(Buffer.from(artwork.replace(/var\(--(sunny-[\w-]+)\)/g, (_, name) => resolveHex(light, name))));
+  return Buffer.from(artwork.replace(/var\(--(sunny-[\w-]+)\)/g, (_, name) => resolveHex(light, name)));
 }
+
+const favicon = await prepareFavicon("src/app/icon.svg");
 
 for (const path of await readdir("src", { recursive: true })) {
   if (!/\.(?:css|tsx?)$/.test(path)) continue;
@@ -109,10 +109,20 @@ if (errors.length) {
   console.error(errors.join("\n"));
   process.exitCode = 1;
 } else if (!checkOnly) {
-  // Render portable fallbacks from the same SVG outlines and light palette.
   const { default: sharp } = await import("sharp");
-  const [sunny, favicon] = rasterSources;
-  const webp = await sharp(sunny).resize(192, 192).webp({ quality: 95 }).toBuffer();
+  // Preserve the original pencil texture. Only the favicon uses simplified artwork.
+  const sunny = sharp("public/sunny.webp");
+  const webp = await sunny.clone().resize(192).webp({ quality: 95 }).toBuffer();
+  const background = resolveHex(light, "background");
+  async function exportAppIcon(path, size, scale) {
+    const inset = Math.round(size * (1 - scale) / 2);
+    await sunny.clone()
+      .resize(size - inset * 2)
+      .extend({ top: inset, bottom: inset, left: inset, right: inset, background })
+      .flatten({ background })
+      .png({ palette: true, quality: 100, dither: 0.3 })
+      .toFile(path);
+  }
   const sizes = [16, 32, 48];
   const pngs = await Promise.all(sizes.map(size => sharp(favicon, { density: 288 }).resize(size, size).png().toBuffer()));
   const directory = Buffer.alloc(6 + sizes.length * 16);
@@ -129,6 +139,12 @@ if (errors.length) {
     offset += pngs[index].length;
   }
   await Promise.all([
+    sunny.clone().resize(256).webp({ quality: 95 }).toFile("public/logo.webp"),
+    exportAppIcon("src/app/apple-icon.png", 180, 0.91),
+    exportAppIcon("public/icon-192.png", 192, 0.98),
+    exportAppIcon("public/icon-512.png", 512, 0.98),
+    // Keep the full silhouette inside the launcher's circular safe area.
+    exportAppIcon("public/icon-maskable-512.png", 512, 0.72),
     writeFile("src/app/favicon.ico", Buffer.concat([directory, ...pngs])),
     writeFile("public/sunstone-lexicon-icon.webp", webp),
     writeFile("public/brand-icon.webp", webp),
