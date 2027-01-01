@@ -1,9 +1,9 @@
 import { z } from "zod";
-import { authEmailSchema, newPasswordSchema } from "@/lib/auth/credentials-schema";
+import { authEmailSchema, newPasswordFieldsSchema } from "@/lib/auth/credentials-schema";
 
-export const registerSchema = z.object({
+export const registerSchema = newPasswordFieldsSchema.safeExtend({
   email: authEmailSchema,
-  password: newPasswordSchema,
+  name: z.string().trim().optional(),
 });
 
 export type RegisterCredentials = z.infer<typeof registerSchema>;
