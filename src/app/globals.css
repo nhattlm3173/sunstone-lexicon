@@ -107,10 +107,9 @@
   --ticket-highlight: #fffdf7;
   --ticket-shadow: #624730;
   --ticket-seam: #8aaac8;
-  --folder-tab: var(--brand);
-  --folder-edge: #42668e;
   --cabinet-surface: var(--brand);
   --cabinet-inner: #6088b0;
+  --cabinet-inner-shadow: #42668e;
   --cabinet-handle: var(--paper-yellow);
   --answer-correct: var(--success-soft);
   --answer-correct-foreground: var(--success-text);
@@ -134,9 +133,6 @@
   --cabinet-scroll-track: #315780;
   --overlay-edge: #204978;
   --overlay-foreground: var(--inverse-foreground);
-  --scroll-track: var(--scrollbar-track);
-  --scroll-thumb: var(--scrollbar-thumb);
-  --scroll-thumb-hover: var(--scrollbar-thumb-hover);
   --shadow: 0 13px 28px color-mix(in srgb, var(--shadow-color) 10%, transparent);
 
   /* Charts and illustration */
@@ -237,8 +233,8 @@
   --ticket-highlight: #617383;
   --ticket-shadow: #090f1a;
   --ticket-seam: #6f8aa7;
-  --folder-edge: #8aaccf;
   --cabinet-inner: #172f47;
+  --cabinet-inner-shadow: var(--cabinet-scroll-track);
   --scrollbar-thumb: #7398ba;
   --shadow-color: #020914;
   --overlay: #020915;
@@ -282,21 +278,21 @@
 }
 ::-webkit-scrollbar-track {
   margin: 1rem;
-  background-color: var(--scroll-track);
+  background-color: var(--scroll-track, var(--scrollbar-track));
 }
 ::-webkit-scrollbar-thumb {
   min-width: 2rem;
   min-height: 2rem;
-  background-color: var(--scroll-thumb);
+  background-color: var(--scrollbar-thumb);
 }
 ::-webkit-scrollbar-thumb:hover,
 ::-webkit-scrollbar-thumb:active {
-  background-color: var(--scroll-thumb-hover);
+  background-color: var(--scroll-thumb-hover, var(--scrollbar-thumb-hover));
 }
 @supports not selector(::-webkit-scrollbar) {
   * {
     scrollbar-width: thin;
-    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+    scrollbar-color: var(--scrollbar-thumb) var(--scroll-track, var(--scrollbar-track));
   }
 }
 

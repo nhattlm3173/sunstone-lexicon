@@ -1,16 +1,10 @@
 .folders [data-topic-file] { transform-origin: top left; }
 
-.folder[data-paper-tone="mint"] { --stock: var(--paper-mint); }
-.folder[data-paper-tone="lilac"] { --stock: var(--paper-lilac); }
-.folder[data-paper-tone="blue"] { --stock: var(--paper-blue); }
-.folder[data-paper-tone="orange"] { --stock: var(--paper-orange); }
-.folder[data-paper-tone="lime"] { --stock: var(--paper-lime); }
-
 /* The visible tab and cover own the hit area, including overlapping edges. */
 .folders [data-index] { pointer-events: none; }
 
 .folders .folder {
-  --back: color-mix(in srgb, var(--stock), var(--ink) 10%);
+  --back: color-mix(in srgb, var(--paper-surface-color), var(--ink) 10%);
   --overlap: 3.25rem;
   --inset: clamp(.95rem, 3.2vw, 2rem);
   position: relative;
@@ -33,7 +27,7 @@
   padding-inline: 3%;
   background: var(--back);
   border-radius: .55rem;
-  box-shadow: 0 0 0 1.5px var(--cabinet-ink), 0 calc(-5px - var(--lift, 0px) * .5) 0 color-mix(in srgb, var(--shadow-color) 13%, transparent);
+  box-shadow: 0 0 0 1.5px var(--ink), 0 calc(-5px - var(--lift, 0px) * .5) 0 color-mix(in srgb, var(--shadow-color) 13%, transparent);
 }
 
 .back[data-tab="1"] { justify-content: center; }
@@ -52,7 +46,7 @@
   padding-bottom: .12rem;
   border-radius: .75rem .75rem 0 0;
   background: var(--back);
-  box-shadow: 0 -1.5px var(--cabinet-ink);
+  box-shadow: 0 -1.5px var(--ink);
   color: var(--ink);
   font: 700 .68rem/1 ui-monospace, Consolas, monospace;
   letter-spacing: .1em;
@@ -66,7 +60,7 @@
 .tab::before {
   inset: -1.5px -.5rem 0;
   background: var(--back);
-  border: 1.5px solid var(--cabinet-ink);
+  border: 1.5px solid var(--ink);
   border-bottom: 0;
   border-radius: .8rem .8rem 0 0;
 }
@@ -111,9 +105,9 @@
   position: absolute;
   z-index: -1;
   inset: 0 0 calc(-1 * var(--overlap));
-  border: 1.5px solid var(--cabinet-ink);
+  border: 1.5px solid var(--ink);
   border-radius: .85rem .85rem .5rem .5rem;
-  background: color-mix(in srgb, var(--stock), var(--paper-stock) 16%);
+  background: color-mix(in srgb, var(--paper-surface-color), var(--paper-stock) 16%);
   box-shadow: inset 0 3px color-mix(in srgb, var(--inverse-foreground) 28%, transparent);
 }
 
@@ -158,7 +152,6 @@
 }
 
 .desk {
-  --cabinet-ink: var(--ink);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;

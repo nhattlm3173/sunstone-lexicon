@@ -76,8 +76,8 @@ export function readCatalogWords(db: D1Database, userId: string, request: Privat
   `, args, cursor, (word) => {
     const tags: NonNullable<VocabularyTile["tags"]>[number][] = [];
     if (topic) tags.push(getTopicWordStatus(word.due_at, now));
-    if (queue && word.incorrect) tags.push({ label: "Trả lời sai", tone: "due" });
-    if (queue && word.manual) tags.push({ label: "Đã đánh dấu", tone: "new" });
+    if (queue && word.incorrect) tags.push({ label: "Trả lời sai", tone: "incorrect" });
+    if (queue && word.manual) tags.push({ label: "Đã đánh dấu", tone: "marked" });
     if (!topic && !queue) tags.push({ label: word.topic });
     return {
       id: word.entry_key, href: wordProfileHref(word), term: word.term, meaning: word.meaning_vi, part: word.part_of_speech, tags,

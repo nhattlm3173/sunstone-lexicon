@@ -1,14 +1,11 @@
 import { appRoutes } from "@/lib/app-config";
-import type { VirtualItem } from "@tanstack/react-virtual";
 import { useEffect, useLayoutEffect, useState, type MouseEvent } from "react";
+import type { VirtualListPosition } from "@/components/virtual-list/use-virtual-list";
 
-type FolderPosition = {
+type FolderPosition = VirtualListPosition & {
   account: string;
   topicPath: string;
   pageTop: number;
-  offset: number;
-  loadedCount: number;
-  measurements: VirtualItem<string>[];
 };
 
 // One client-side round trip only. Never write measurements or identity to disk.
@@ -32,7 +29,7 @@ export function useFolderReturn(account: string | undefined, viewport: HTMLDivEl
     return () => cancelAnimationFrame(frame);
   }, [account, initial, viewport]);
 
-  function remember(event: MouseEvent<HTMLDivElement>, loadedCount: number, takeSnapshot: () => VirtualItem<string>[]) {
+  function remember(event: MouseEvent<HTMLDivElement>, loadedCount: number, takeSnapshot: () => VirtualListPosition["measurements"]) {
     if (!account || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>("a[href]");
     if (!link || !link.pathname.startsWith(`${appRoutes.learn}/`)) return;

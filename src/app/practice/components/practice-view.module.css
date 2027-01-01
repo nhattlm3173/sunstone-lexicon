@@ -27,15 +27,14 @@
   border: 1px solid var(--worksheet-edge);
   border-bottom: 0;
   border-radius: .55rem .55rem 0 0;
-  background: var(--worksheet-tab);
+  background-color: inherit;
 }
-.scopePanel { --worksheet-edge: var(--folder-paper-edge); --worksheet-tab: var(--paper-blue); }
-.roundPanel { --worksheet-edge: var(--folder-lavender-edge); --worksheet-tab: var(--paper-lilac); }
+.scopePanel { --worksheet-edge: var(--folder-paper-edge); }
+.roundPanel { --worksheet-edge: var(--folder-lavender-edge); }
 .roundPanel { justify-items: start; }
 .setup h2 { margin: 0; font-size: clamp(1.42rem, 4.5vw, 1.95rem); }
 .setup > section > p { margin: 0; color: var(--ink); font-size: .875rem; }
-.scopeScroll { max-height: 26rem; overflow-y: auto; overscroll-behavior-y: contain; }
-.scopes { gap: 6px; }
+.scopeScroll { --virtual-list-row-gap: 6px; position: relative; max-height: 26rem; overflow-y: auto; overscroll-behavior-y: contain; }
 .scope, .count {
   min-height: 44px;
   padding: 8px 12px;

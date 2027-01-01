@@ -1,11 +1,10 @@
 "use client";
 
 import { useSyncExternalStore, type ReactNode } from "react";
-import { LoadMoreError } from "@/components/data-state";
 import { Layout, List, ListItem } from "@/components/ui/layout";
+import { VirtualList } from "@/components/virtual-list/virtual-list";
 import type { CatalogPaging } from "@/lib/catalog-pagination";
-import { useCabinetPhysics } from "./virtual-cabinet/hooks/use-cabinet-physics";
-import { useVirtualCabinet } from "./virtual-cabinet/hooks/use-virtual-cabinet";
+import { useCabinet } from "./virtual-cabinet/hooks/use-cabinet";
 import styles from "./virtual-cabinet.module.css";
 
 // Keep the drawer geometry while loading, without mounting a second virtualizer.
@@ -70,62 +69,14 @@ function InteractiveCabinet<T>({
   variant = "words",
   paging,
 }: CabinetProps<T>) {
-  const {
-    scrollElement, setScrollElement, setEndElement, loadedCount, rows, totalHeight,
-    measureRow, focusRow, releaseRow, rememberPosition,
-  } = useVirtualCabinet({
-    items, getItemKey, columns, pageSize, estimateRowHeight, restorationKey, paging,
-  });
-  useCabinetPhysics(scrollElement, variant);
+  const { setViewport, initial, remember } = useCabinet(variant, restorationKey);
 
   return (
     <Layout className={styles.cabinet} data-variant={variant} data-columns={columns}>
-      <Layout
-        className={styles.scroller}
-        ref={setScrollElement}
-        role="region"
-        aria-labelledby={labelledBy}
-        tabIndex={0}
-        onClickCapture={rememberPosition}
-      >
-        <List className={styles.list} role="list" style={{ height: totalHeight }}>
-          {rows.map((row) => {
-            const start = row.index * columns;
-            const cells = items.slice(start, Math.min(start + columns, loadedCount));
-
-            return (
-              <ListItem
-                key={row.key}
-                ref={measureRow}
-                className={styles.row}
-                data-index={row.index}
-                data-last={start + columns >= items.length || undefined}
-                role="presentation"
-                style={{ top: row.start }}
-                onFocusCapture={() => focusRow(row.index)}
-                onBlurCapture={releaseRow}
-              >
-                {cells.map((item, cellIndex) => {
-                  const index = start + cellIndex;
-                  return (
-                    <Layout
-                      key={getItemKey(item)}
-                      className={styles.cell}
-                      role="listitem"
-                      aria-setsize={paging?.total ?? items.length}
-                      aria-posinset={index + 1}
-                    >
-                      {renderItem(item, index)}
-                    </Layout>
-                  );
-                })}
-              </ListItem>
-            );
-          })}
-        </List>
-        {paging?.retryPage && <LoadMoreError retry={paging.retryPage} />}
-        {(paging ? paging.hasMore : loadedCount < items.length) && <Layout className={styles.end} ref={setEndElement} aria-hidden="true" />}
-      </Layout>
+      <VirtualList scroll="container" className={styles.scroller} cellClassName={styles.cell}
+        items={items} getItemKey={getItemKey} renderItem={renderItem} labelledBy={labelledBy}
+        columns={columns} estimateRowHeight={estimateRowHeight} paging={paging} pageSize={pageSize}
+        viewportRef={setViewport} initialPosition={initial} onViewportClick={restorationKey ? remember : undefined} />
     </Layout>
   );
 }

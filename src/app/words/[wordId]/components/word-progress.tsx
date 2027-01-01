@@ -46,10 +46,10 @@ export function WordProgress({ model }: { model: ReturnType<typeof getWordProfil
   return (
     <>
       <Layout className={styles.tags}>
-        <PaperTag className={stats ? styles.learned : undefined}>{stats ? "Đã học" : "Chưa học"}</PaperTag>
-        {isDue && <PaperTag className={styles.due}>Đến hạn ôn</PaperTag>}
-        {marked && <PaperTag>Đã đánh dấu</PaperTag>}
-        {answeredIncorrectly && <PaperTag>Trả lời sai</PaperTag>}
+        <PaperTag tone={stats ? "studied" : undefined}>{stats ? "Đã học" : "Chưa học"}</PaperTag>
+        {isDue && <PaperTag tone="due">Đến hạn ôn</PaperTag>}
+        {marked && <PaperTag tone="marked">Đã đánh dấu</PaperTag>}
+        {answeredIncorrectly && <PaperTag tone="incorrect">Trả lời sai</PaperTag>}
       </Layout>
       {items.length > 0 && <StatList className={styles.stats} items={items} />}
     </>

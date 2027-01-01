@@ -8,22 +8,27 @@
   text-wrap: balance;
 }
 .paper-kicker { margin: 0; font-size: .9rem; font-weight: 800; }
-.paper-panel { padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid var(--paper-line); border-radius: 1.35rem; background: var(--paper-white); color: inherit; font-size: inherit; line-height: inherit; }
-.paper-panel:where([data-paper-tone="mint"]) { background: var(--paper-mint); }
-.paper-panel:where([data-paper-tone="apricot"]) { background: var(--paper-apricot); }
-.paper-panel:where([data-paper-tone="lilac"]) { background: var(--paper-lilac); }
-.paper-panel:where([data-paper-tone="blue"]) { background: var(--paper-blue); }
-.paper-panel:where([data-paper-tone="lime"]) { background: var(--paper-lime); }
-.paper-panel:where([data-paper-tone="orange"]) { background: var(--paper-orange); }
+/* Give each paper surface its own tone before component variants add detail. */
+:where(.paper-panel) { --paper-surface-color: var(--paper-white); padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid var(--paper-line); border-radius: 1.35rem; background: var(--paper-surface-color); color: inherit; font-size: inherit; line-height: inherit; }
+:where([data-paper-tone="mint"]) { --paper-surface-color: var(--paper-mint); }
+:where([data-paper-tone="apricot"]) { --paper-surface-color: var(--paper-apricot); }
+:where([data-paper-tone="lilac"]) { --paper-surface-color: var(--paper-lilac); }
+:where([data-paper-tone="blue"]) { --paper-surface-color: var(--paper-blue); }
+:where([data-paper-tone="lime"]) { --paper-surface-color: var(--paper-lime); }
+:where([data-paper-tone="orange"]) { --paper-surface-color: var(--paper-orange); }
 .paper-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: color-mix(in srgb, var(--card) 66%, transparent); color: var(--ink); }
-.paper-tag { height: auto; max-width: 100%; padding: .18rem .57rem; border: 0; border-radius: .45rem; background: var(--muted); color: var(--ink); font-size: .75rem; font-weight: 650; white-space: normal; overflow-wrap: anywhere; }
-.paper-hero { padding: clamp(1.25rem, 4vw, 3.1rem); border-radius: clamp(1.3rem, 3vw, 2.2rem); background: var(--paper-blue); color: var(--ink); }
-.paper-hero-dark { background: var(--inverse-surface); color: var(--inverse-foreground); }
-.paper-hero-lime { background: var(--paper-lime); color: var(--ink); }
-.paper-hero-lilac { background: var(--paper-lilac); color: var(--ink); }
-.paper-hero-light { background: var(--accent); }
-.paper-hero-mint { background: var(--paper-mint); color: var(--ink); }
-.paper-hero-orange { background: var(--paper-orange); color: var(--ink); }
+:where(.paper-tag) { height: auto; max-width: 100%; padding: .18rem .57rem; border: 0; border-radius: .45rem; background: var(--muted); color: var(--ink); font-size: .75rem; font-weight: 650; white-space: normal; overflow-wrap: anywhere; }
+:where(.paper-tag[data-paper-tag-tone="studied"]) { background: var(--paper-lime); }
+:where(.paper-tag[data-paper-tag-tone="due"]) { background: var(--paper-apricot); }
+:where(.paper-tag[data-paper-tag-tone="incorrect"]) { background: var(--paper-pink); }
+:where(.paper-tag:is([data-paper-tag-tone="new"], [data-paper-tag-tone="marked"])) { background: var(--accent); }
+:where(.paper-hero) { padding: clamp(1.25rem, 4vw, 3.1rem); border-radius: clamp(1.3rem, 3vw, 2.2rem); background: var(--paper-blue); color: var(--ink); }
+:where(.paper-hero-dark) { background: var(--inverse-surface); color: var(--inverse-foreground); }
+:where(.paper-hero-lime) { background: var(--paper-lime); color: var(--ink); }
+:where(.paper-hero-lilac) { background: var(--paper-lilac); color: var(--ink); }
+:where(.paper-hero-light) { background: var(--accent); }
+:where(.paper-hero-mint) { background: var(--paper-mint); color: var(--ink); }
+:where(.paper-hero-orange) { background: var(--paper-orange); color: var(--ink); }
 .paper-hero .back-link { max-width: 100%; color: inherit; text-decoration: underline; text-underline-offset: .17em; overflow-wrap: anywhere; }
 .paper-action { border-radius: 2rem; background: var(--primary); color: var(--primary-foreground); }
 .paper-action:hover { background: var(--primary-hover); }

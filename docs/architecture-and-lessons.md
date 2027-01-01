@@ -16,6 +16,8 @@ On narrow screens, the exit and demo mode controls sit immediately above the cen
 
 `VirtualCabinet` provides the scroll region for topic folders and word cards. Paged catalogs request their next cursor near the bottom of the cabinet and virtualize the rows already fetched. Keep row measurement independent of entry motion, and use persistent IDs for list keys. Reset the cabinet when the query or word filter changes so the new results start at the top.
 
+Shared theme tokens live in `globals.css`. A route panel uses its own custom properties for its border and shadow so nested components can use the theme values. Folder tabs inherit the background color of their cover. Paper surfaces share their tone styles, and `PaperTag` supplies the same status colors in the catalog and word profile.
+
 Keep the current workspace visible while the next tab opens so the virtual list can measure its rows. A folder click saves the loaded range, measured heights and both scroll offsets for one return from that topic in the same account. The scroll animation moves the cells while the measured rows stay stationary.
 
 ## Workspace data and cache lifetime

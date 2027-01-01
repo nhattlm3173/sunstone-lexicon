@@ -12,6 +12,7 @@ const heroTones = {
   blue: undefined, mint: "paper-hero-mint", orange: "paper-hero-orange",
 };
 export type PaperTone = "mint" | "apricot" | "lilac" | "blue" | "lime" | "orange";
+export type PaperTagTone = "studied" | "due" | "new" | "incorrect" | "marked";
 
 type StyledContent = { className?: string; children: ReactNode };
 
@@ -52,8 +53,8 @@ export function PaperLink({ href, tone, className, children }: StyledContent & {
   );
 }
 
-export function PaperTag({ lang, className, children }: StyledContent & { lang?: string }) {
-  return <Badge variant="secondary" className={cn("paper-tag", className)} lang={lang}>{children}</Badge>;
+export function PaperTag({ lang, className, children, tone }: StyledContent & { lang?: string; tone?: PaperTagTone }) {
+  return <Badge variant="secondary" className={cn("paper-tag", className)} lang={lang} data-paper-tag-tone={tone}>{children}</Badge>;
 }
 
 export function PaperIcon({ className, children }: StyledContent) {

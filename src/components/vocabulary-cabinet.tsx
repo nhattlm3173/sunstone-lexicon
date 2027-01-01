@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import { PaperLink, PaperTag } from "@/components/paper";
+import { PaperLink, PaperTag, type PaperTagTone } from "@/components/paper";
 import { Text } from "@/components/ui/typography";
 import { Layout } from "@/components/ui/layout";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -17,7 +17,7 @@ export type VocabularyTile = {
   meaning: string;
   part?: string;
   partLanguage?: string;
-  tags?: readonly { label: string; tone?: "studied" | "due" | "new" }[];
+  tags?: readonly { label: string; tone?: PaperTagTone }[];
 };
 
 export function VocabularyCabinetSkeleton() {
@@ -66,7 +66,7 @@ function WordTile({ word }: { word: VocabularyTile }) {
       <ArrowUpRight className={styles.arrow} aria-hidden="true" size={16} />
       <Text as="small" className={styles.partOfSpeech} lang={word.partLanguage ?? locales.english}>{word.part}</Text>
       <Text as="p" className={styles.meaning}>{word.meaning}</Text>
-      {word.tags?.map(({ label, tone }) => <PaperTag key={label} className={tone && styles[tone]}>{label}</PaperTag>)}
+      {word.tags?.map(({ label, tone }) => <PaperTag key={label} tone={tone}>{label}</PaperTag>)}
     </PaperLink>
   );
 }

@@ -23,11 +23,11 @@ export function MotionMain(props: ComponentProps<typeof m.main>) {
   );
 }
 
-export function MotionListItem({ index, ...props }: ComponentProps<typeof m.li> & { index: number }) {
+export function MotionListContent({ index, ...props }: ComponentProps<typeof m.div> & { index: number }) {
   const reducedMotion = useReducedMotion();
 
   return (
-    <m.li
+    <m.div
       {...props}
       data-motion-entry=""
       initial={revealStart}

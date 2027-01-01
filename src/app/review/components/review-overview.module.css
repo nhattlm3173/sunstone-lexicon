@@ -39,13 +39,17 @@
   border-top: 1px dashed color-mix(in srgb, var(--inverse-foreground) 33%, transparent);
 }
 .days {
+  --virtual-list-columns: 7;
+  --virtual-list-row-gap: .4rem;
+  --virtual-list-column-gap: .16rem;
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: .4rem .16rem;
+  grid-template-columns: repeat(var(--virtual-list-columns), minmax(0, 1fr));
+  gap: var(--virtual-list-row-gap) var(--virtual-list-column-gap);
   padding: 0;
   margin: 0;
   list-style: none;
 }
+.days > [role="list"] { grid-column: 1 / -1; }
 .day {
   display: grid;
   justify-items: center;
@@ -110,8 +114,8 @@
 .queueDrawer, .confusionFolder {
   position: relative;
   isolation: isolate;
-  border-color: var(--folder-border);
-  box-shadow: 0 .33rem 0 var(--folder-edge), 0 .68rem 1.15rem color-mix(in srgb, var(--shadow-color) 9%, transparent);
+  border-color: var(--review-panel-border);
+  box-shadow: 0 .33rem 0 var(--review-panel-edge), 0 .68rem 1.15rem color-mix(in srgb, var(--shadow-color) 9%, transparent);
 }
 .queueDrawer::before, .confusionFolder::before {
   content: "";
@@ -121,35 +125,48 @@
   left: clamp(.85rem, 4vw, 2rem);
   width: min(37%, 7rem);
   height: 1.1rem;
-  border: 1px solid var(--folder-border);
+  border: 1px solid var(--review-panel-border);
   border-bottom: 0;
   border-radius: .56rem .56rem 0 0;
-  background: var(--folder-tab);
+  background-color: inherit;
 }
 .queueDrawer {
-  --folder-border: var(--line);
-  --folder-edge: var(--line);
-  --folder-tab: var(--accent);
+  --review-panel-border: var(--line);
+  --review-panel-edge: var(--line);
+  --paper-surface-color: var(--accent);
 }
-.panel.queueDrawer { background: var(--card); }
-.queueDrawer .icon { color: var(--primary); background: var(--accent); }
+.queueDrawer .icon { color: var(--primary); }
 
 .confusionFolder {
-  --folder-border: var(--folder-peach-border);
-  --folder-edge: var(--folder-peach-edge);
-  --folder-tab: var(--paper-peach);
+  --review-panel-border: var(--folder-peach-border);
+  --review-panel-edge: var(--folder-peach-edge);
 }
 .confusionFolder .icon { background: color-mix(in srgb, var(--paper-detail) 65%, transparent); }
-.queueAction { border-radius: 2rem; border-color: var(--line); background: var(--accent-soft); color: var(--primary); }
-.queueAction:hover { background: var(--accent); color: var(--link-hover); }
+.queueAction {
+  border-color: var(--input);
+  border-radius: .75rem;
+  background: var(--card);
+  color: var(--primary);
+}
+.queueAction:hover {
+  border-color: var(--primary);
+  color: var(--link-hover);
+}
 
 .pairShelf {
+  position: relative;
+  container-type: inline-size;
   max-height: 55svh;
   overflow-y: auto;
   overscroll-behavior: contain;
   margin: .65rem -.3rem 0;
   padding: .3rem;
 }
+.pairShelf > [role="list"] { --virtual-list-row-gap: .9rem; --virtual-list-column-gap: .9rem; }
+@container (min-width: 44.9rem) {
+  .pairShelf > [role="list"] { --virtual-list-columns: 2; }
+}
+.pairShelf > [role="list"] { margin-bottom: .2rem; }
 .pairs {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
@@ -158,7 +175,7 @@
   padding: 0;
   margin: 0;
 }
-.pairs .pairLink {
+.pairShelf .pairLink {
   display: grid;
   height: 100%;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -168,7 +185,7 @@
   border: 1px solid var(--folder-peach-border);
   border-radius: .8rem;
   background: var(--paper-stock);
-  box-shadow: 0 3px var(--folder-edge);
+  box-shadow: 0 3px var(--review-panel-edge);
   color: var(--ink);
 }
 .pairWord { display: grid; align-content: start; gap: .3rem; padding: .9rem; overflow-wrap: anywhere; }
@@ -190,7 +207,7 @@
 .practiceActions { display: flex; flex-wrap: wrap; align-items: center; gap: .42rem 1rem; }
 
 @media (min-width: 720px) {
-  .days { grid-template-columns: repeat(var(--review-calendar-days), minmax(0, 1fr)); gap: .45rem; }
+  .days { --virtual-list-columns: var(--review-calendar-days); --virtual-list-row-gap: .45rem; --virtual-list-column-gap: .45rem; }
   .day { padding: .38rem; }
   .stack { gap: 1.55rem; }
 }

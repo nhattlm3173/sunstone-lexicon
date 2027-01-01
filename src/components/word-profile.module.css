@@ -126,9 +126,7 @@
 }
 
 .sensesHeading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; }
-.senseGroup { margin-top: .7rem; }
-.senseGroup h3 { margin: 0 0 .3rem; color: var(--text-muted); font-size: .82rem; }
-.senseList { margin: 0; padding: 0; list-style: none; }
+.senseGroup { margin: 0 0 .3rem; padding-top: .7rem; color: var(--text-muted); font-size: .82rem; }
 .senseItem { min-height: 44px; }
 .senseItem:hover { background: var(--muted); }
 .senseItem [data-slot="item-content"] { min-width: 0; }
@@ -145,13 +143,6 @@
   text-underline-offset: 4px;
 }
 
-.learned {
-  background: var(--paper-mint);
-}
-
-.due {
-  background: var(--paper-apricot);
-}
 
 .stats {
   margin: 14px 0 0;

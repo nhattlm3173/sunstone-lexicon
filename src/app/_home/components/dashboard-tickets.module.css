@@ -1,5 +1,14 @@
-.tickets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.7rem, 2vw, 1.25rem); list-style: none; padding: 0; margin: 0; }
-.ticketItem { min-width: 0; }
+.tickets {
+  --virtual-list-columns: 3;
+  --virtual-list-row-gap: clamp(.7rem, 2vw, 1.25rem);
+  --virtual-list-column-gap: var(--virtual-list-row-gap);
+  display: grid;
+  grid-template-columns: repeat(var(--virtual-list-columns), minmax(0, 1fr));
+  gap: var(--virtual-list-row-gap);
+  min-width: 0;
+}
+.tickets > [role="list"] { grid-column: 1 / -1; }
+.ticketItem { min-width: 0; height: 100%; }
 .tickets .ticket {
   --stub-height: 3.35rem;
   position: relative;
@@ -35,5 +44,5 @@
 .fold .ticketBody { position: relative; }
 .fold .ticketBody::after { content: ""; position: absolute; right: 0; top: 0; width: 1.9rem; aspect-ratio: 1; background: color-mix(in srgb, var(--ink) 16%, transparent); clip-path: polygon(100% 0, 100% 100%, 0 0); border-top-right-radius: 1.18rem; }
 
-@media (max-width: 900px) { .tickets { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 620px) { .tickets { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .tickets { --virtual-list-columns: 2; } }
+@media (max-width: 620px) { .tickets { --virtual-list-columns: 1; } }

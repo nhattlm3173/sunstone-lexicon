@@ -3,10 +3,11 @@ import { topicHref } from "@/lib/vocabulary-path";
 import { ArrowRight } from "lucide-react";
 import { AppLink } from "@/components/app-link";
 import { ContentSection } from "@/components/content-section";
-import { MotionListItem } from "@/components/motion-elements";
+import { MotionListContent } from "@/components/motion-elements";
 import { PaperLink } from "@/components/paper";
-import { Layout, List } from "@/components/ui/layout";
+import { Layout } from "@/components/ui/layout";
 import { Heading, Text } from "@/components/ui/typography";
+import { VirtualList } from "@/components/virtual-list/virtual-list";
 import { getTopicAppearance } from "@/lib/topic-appearance";
 import type { getHomeStats } from "../lib/get-home-stats";
 import styles from "./dashboard-tickets.module.css";
@@ -18,7 +19,7 @@ function StudyTicket({ ticket, index }: { ticket: TopicTicket; index: number }) 
   const progress = ticket.studied === ticket.count ? "Học lại" : ticket.studied ? "Học tiếp" : "Bắt đầu học";
 
   return (
-    <MotionListItem className={styles.ticketItem} index={index}>
+    <MotionListContent className={styles.ticketItem} index={index}>
       <PaperLink className={[styles.ticket, styles[detail]].filter(Boolean).join(" ")} tone={tone} href={topicHref(ticket.id)}>
         <Layout className={styles.ticketBody}>
           <Heading as="h3" className={styles.topic}>{ticket.name}</Heading>
@@ -30,7 +31,7 @@ function StudyTicket({ ticket, index }: { ticket: TopicTicket; index: number }) 
           <ArrowRight aria-hidden="true" size={17} />
         </Layout>
       </PaperLink>
-    </MotionListItem>
+    </MotionListContent>
   );
 }
 
@@ -41,9 +42,8 @@ export function DashboardTickets({ tickets }: { tickets: TopicTicket[] }) {
       title="Mở ngăn học tiếp"
       action={<AppLink className="text-link" href={appRoutes.library}>Xem cả bộ từ <ArrowRight size={16} aria-hidden="true" /></AppLink>}
     >
-      <List className={styles.tickets} role="list">
-        {tickets.map((ticket, index) => <StudyTicket key={ticket.id} ticket={ticket} index={index} />)}
-      </List>
+      <VirtualList className={styles.tickets} labelledBy="desk-topics-title" items={tickets} estimateRowHeight={205}
+        getItemKey={({ id }) => id} renderItem={(ticket, index) => <StudyTicket ticket={ticket} index={index} />} />
     </ContentSection>
   );
 }

@@ -27,13 +27,13 @@
   inset: -4px 4px 0 3px;
   background: var(--paper-yellow);
   transform: rotate(-.35deg);
-  box-shadow: 0 0 0 1.5px var(--cabinet-ink), 0 calc(-4px - var(--lift, 0px) * .5) color-mix(in srgb, var(--shadow-color) 13%, transparent);
+  box-shadow: 0 0 0 1.5px var(--ink), 0 calc(-4px - var(--lift, 0px) * .5) color-mix(in srgb, var(--shadow-color) 13%, transparent);
 }
 .wordCard::after {
   z-index: -1;
   inset: 0 0 -1rem;
   background: var(--paper-stock);
-  box-shadow: 0 0 0 1.5px var(--cabinet-ink);
+  box-shadow: 0 0 0 1.5px var(--ink);
 }
 .wordCard:hover .term { color: var(--primary); }
 .wordCard:focus-visible { outline: 2px solid var(--primary); outline-offset: -3px; }
@@ -58,6 +58,3 @@
   line-height: 1.35;
   font-variant-numeric: tabular-nums;
 }
-.wordCard .studied { background: var(--paper-lime); }
-.wordCard .due { background: var(--paper-pink); }
-.wordCard .new { background: var(--accent); }

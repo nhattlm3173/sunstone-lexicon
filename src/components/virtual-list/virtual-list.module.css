@@ -1,0 +1,11 @@
+.list { position: relative; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.row {
+  position: absolute;
+  inset-inline: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--virtual-list-columns, 1), minmax(0, 1fr));
+  column-gap: var(--virtual-list-column-gap, 0px);
+  padding-inline: var(--virtual-list-inline-padding, 0px);
+}
+.row[data-more] { padding-bottom: var(--virtual-list-row-gap, 0px); }
+.cell { min-width: 0; }

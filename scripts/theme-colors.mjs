@@ -7,6 +7,7 @@ const hexColor = /#[\da-f]{3,8}\b/i;
 const colorFunction = /\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(\s*[\d.]/i;
 const namedColor = /(?:^|[\s:(,])(?:white|black|red|blue|green|yellow|gray|grey|purple|orange|pink)\s*(?=[\s;),}"'])/i;
 const tailwindColor = /\b(?:bg|text|border|ring|outline|fill|stroke|shadow|from|via|to)-(?:white|black|(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|mauve|olive|mist|taupe)-\d{2,3})\b/;
+const cssVariable = /(?:^|[;{])\s*--([\w-]+)\s*:/g;
 
 function palette(selector) {
   const block = source.split(`\n${selector} {`)[1]?.split("\n}")[0];
@@ -95,7 +96,15 @@ for (const path of await readdir("src", { recursive: true })) {
   if (outputs.has(file)) continue;
   let content = await readFile(file, "utf8");
   if (file === stylesheet) content = content.replace(/(?:^|\n)(?::root|\.dark) \{[\s\S]*?\n\}/g, block => block.replace(/[^\n]/g, ""));
+  if (file.endsWith(".css")) content = content.replace(/\/\*[\s\S]*?\*\//g, block => block.replace(/[^\n]/g, ""));
   for (const [index, line] of content.split("\n").entries()) {
+    if (file.endsWith(".css")) {
+      for (const [, name] of line.matchAll(cssVariable)) {
+        if (Object.hasOwn(dark, name)) {
+          errors.push(`${file}:${index + 1} --${name} belongs to the global theme. Use a component-specific variable for local styles.`);
+        }
+      }
+    }
     const code = line.replace(/--[\w-]+/g, "--token");
     if (hexColor.test(code) || colorFunction.test(code) || tailwindColor.test(line)
       || (/\.(?:css|tsx)$/.test(file) && namedColor.test(code) && /(?:[:=]|\bfill\b)/.test(code))) {
