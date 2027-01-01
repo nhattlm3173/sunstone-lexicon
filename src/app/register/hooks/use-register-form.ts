@@ -9,13 +9,13 @@ import { registerSchema, type RegisterCredentials } from "../lib/register-schema
 
 export function useRegisterForm() {
   const form = useForm<RegisterCredentials>({
-    defaultValues: { email: "", password: "" },
+    defaultValues: { email: "", password: "", confirmPassword: "", name: "" },
     resolver: zodResolver(registerSchema),
   });
 
-  async function onSubmit({ email, password }: RegisterCredentials) {
+  async function onSubmit({ email, password, name }: RegisterCredentials) {
     try {
-      const { data, error } = await authClient.signUp.email({ email, password, name: email.split("@")[0] });
+      const { data, error } = await authClient.signUp.email({ email, password, name: name || "Người học" });
       if (data) {
         window.location.assign(data.token ? appRoutes.home : `${appRoutes.login}?notice=${authConfig.checkEmailNotice}`);
         return;
