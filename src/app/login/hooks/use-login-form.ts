@@ -4,10 +4,8 @@ import { appRoutes, authConfig } from "@/lib/app-config";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useCallback, useRef, useTransition } from "react";
 import { useForm } from "react-hook-form";
-import { createAuthClient } from "better-auth/client";
+import { authClient } from "@/lib/auth/client";
 import { loginSchema, type LoginFormInput, type LoginFormOutput } from "../lib/login-schema";
-
-const auth = createAuthClient({ basePath: appRoutes.authApi });
 
 type AuthMode = "signin" | "signup";
 
@@ -26,10 +24,14 @@ export function useLoginForm() {
     startTransition(async () => {
       try {
         const { data, error } = mode === "signup"
-          ? await auth.signUp.email({ email, password, name: email.split("@")[0] })
-          : await auth.signIn.email({ email, password });
+          ? await authClient.signUp.email({ email, password, name: email.split("@")[0] })
+          : await authClient.signIn.email({ email, password });
         if (error || !data) {
-          form.setError("root", { message: "Không thể đăng nhập. Hãy kiểm tra email và mật khẩu hoặc thử lại." });
+          form.setError("root", {
+            message: error?.code === "EMAIL_NOT_VERIFIED"
+              ? "Email chưa được xác minh. Hãy kiểm tra hộp thư để tiếp tục."
+              : "Không thể đăng nhập. Hãy kiểm tra email và mật khẩu hoặc thử lại.",
+          });
           return;
         }
         window.location.assign(data.token ? appRoutes.home : `${appRoutes.login}?notice=${authConfig.checkEmailNotice}`);

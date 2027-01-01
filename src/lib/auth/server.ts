@@ -5,13 +5,19 @@ import { nextCookies } from "better-auth/next-js";
 import { headers } from "next/headers";
 import { appRoutes, authConfig, siteConfig } from "@/lib/app-config";
 import { getServerEnv } from "@/lib/server-env";
+import { createAuthMailer } from "./resend";
 
 export async function getAuthContext() {
-  const { db, authSecret, authOrigin, preview } = await getServerEnv();
+  const { db, authSecret, authOrigin, preview, emailFrom, resendApiKey, waitUntil } = await getServerEnv();
   if (!db || !authOrigin || !authSecret) return null;
+
+  const sendEmail = createAuthMailer(resendApiKey, emailFrom, authOrigin);
+  const canRegister = preview || Boolean(sendEmail);
 
   return {
     db,
+    canRegister,
+    canRecoverPassword: Boolean(sendEmail),
     auth: betterAuth({
       appName: siteConfig.name,
       baseURL: authOrigin,
@@ -21,13 +27,29 @@ export async function getAuthContext() {
       emailAndPassword: {
         enabled: true,
         minPasswordLength: authConfig.minimumPasswordLength,
-        disableSignUp: !preview,
+        disableSignUp: !canRegister,
         requireEmailVerification: !preview,
+        resetPasswordTokenExpiresIn: authConfig.emailLinkExpiresInSeconds,
+        revokeSessionsOnPasswordReset: true,
+        ...(sendEmail && {
+          sendResetPassword: ({ user, url }) => sendEmail("recovery", user.email, url),
+        }),
+      },
+      emailVerification: sendEmail && {
+        sendOnSignUp: !preview,
+        sendOnSignIn: !preview,
+        expiresIn: authConfig.emailLinkExpiresInSeconds,
+        async sendVerificationEmail({ user, url }) {
+          const link = new URL(url);
+          link.searchParams.set("callbackURL", `${appRoutes.login}?notice=${authConfig.emailVerifiedNotice}`);
+          await sendEmail("verification", user.email, link.href);
+        },
       },
       rateLimit: { storage: "database" },
       advanced: {
         database: { generateId: "uuid" },
         ipAddress: { ipAddressHeaders: [authConfig.clientIpHeader] },
+        backgroundTasks: { handler: waitUntil },
       },
       plugins: [nextCookies()],
     }),

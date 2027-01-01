@@ -18,12 +18,17 @@ export const authConfig = {
   minimumPasswordLength: 8,
   clientIpHeader: "cf-connecting-ip",
   checkEmailNotice: "check-email",
+  emailVerifiedNotice: "email-verified",
+  passwordResetNotice: "password-reset",
+  emailLinkExpiresInSeconds: 60 * 60,
+  emailRequestTimeoutMs: 10_000,
 } as const;
 
 export const appRoutes = {
   home: "/",
   demo: "/demo",
   login: "/login",
+  passwordRecovery: "/login/recover",
   library: "/library",
   learn: "/learn",
   words: "/words",

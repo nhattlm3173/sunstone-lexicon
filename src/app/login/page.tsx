@@ -10,5 +10,16 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const { context, user } = await getViewer();
   if (user) redirect(appRoutes.home);
 
-  return <LoginView configured={Boolean(context)} error={null} checkEmail={params.notice === authConfig.checkEmailNotice} />;
+  const notices: Record<string, string> = {
+    [authConfig.checkEmailNotice]: "Kiểm tra hộp thư để xác minh email trước khi đăng nhập.",
+    [authConfig.emailVerifiedNotice]: "Email đã được xác minh. Bạn có thể đăng nhập.",
+    [authConfig.passwordResetNotice]: "Đã cập nhật mật khẩu. Hãy đăng nhập bằng mật khẩu mới.",
+  };
+  const error = params.error ? "Liên kết xác minh không hợp lệ hoặc đã hết hạn." : null;
+
+  return <LoginView
+    configured={Boolean(context)} canRegister={context?.canRegister ?? false}
+    canRecoverPassword={context?.canRecoverPassword ?? false} error={error}
+    notice={!error && params.notice && Object.hasOwn(notices, params.notice) ? notices[params.notice] : null}
+  />;
 }

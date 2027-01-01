@@ -10,11 +10,11 @@ Loading screens use a compact page-turn animation built with Motion. Switching t
 
 1. Run `npm install`.
 2. Apply the D1 migrations with `npx wrangler d1 migrations apply DB --local`.
-3. Add the values from `.env.example` to `.env.local`. Generate a secret with `node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"`.
+3. Copy `.env.example` to `.dev.vars`. Generate `BETTER_AUTH_SECRET` with `node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"`.
 4. Import the starter vocabulary with `npm run import:vocab -- data/toeic-starter-50.csv`.
 5. Run `npm run dev` and open [localhost:3000](http://localhost:3000).
 
-The demo is available before setting the auth secret. Local development uses Wrangler's local D1 data.
+The demo is available before setting the auth secret. Local development uses Wrangler's local D1 data. Keep secret values in `.dev.vars` for local development and in Workers runtime secrets for deployed environments. OpenNext packages values from Next.js `.env` files into the Worker bundle.
 
 ## Starter vocabulary
 
@@ -93,6 +93,16 @@ npx wrangler secret put BETTER_AUTH_SECRET
 ```
 
 Preview permits unverified test accounts. Production setup requires its own D1 binding, Worker secret, email verification and recovery delivery, and a decision on importing existing users and study records. The old Supabase migrations remain under `supabase/migrations` as the reference schema for an eventual data export.
+
+### Account emails with Resend
+
+Verify `sunstonelexicon.cv` in Resend using the DNS records it provides. The production Worker uses `no-reply@sunstonelexicon.cv` as its sender. Add a Resend key with Sending access as the `RESEND_API_KEY` runtime secret, alongside that Worker's `BETTER_AUTH_SECRET`.
+
+```sh
+npx wrangler secret put RESEND_API_KEY --env production
+```
+
+For local email testing, set `AUTH_EMAIL_FROM` and `RESEND_API_KEY` in `.dev.vars`. Set `BETTER_AUTH_PREVIEW=false` there to require verification for local sign-ups. The sign-in page offers password recovery when delivery is enabled.
 
 ### GitHub builds on Cloudflare
 

@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { authConfig } from "@/lib/app-config";
 import { useLoginForm } from "../hooks/use-login-form";
 
-export function LoginForm() {
+export function LoginForm({ canRegister }: { canRegister: boolean }) {
   const { form, isPending, chooseMode, onSubmit } = useLoginForm();
   const minimum = authConfig.minimumPasswordLength;
   return (
@@ -27,7 +27,9 @@ export function LoginForm() {
       </FieldGroup>
       <Layout className="auth-form-actions">
         <Button name="mode" value="signin" type="submit" className="auth-submit" size="lg" disabled={isPending} onClick={() => chooseMode("signin")}>Đăng nhập <ArrowRight size={17} aria-hidden="true" /></Button>
-        <Button name="mode" value="signup" type="submit" variant="outline" className="auth-submit" size="lg" disabled={isPending} onClick={() => chooseMode("signup")}>Tạo tài khoản</Button>
+        {canRegister && (
+          <Button name="mode" value="signup" type="submit" variant="outline" className="auth-submit" size="lg" disabled={isPending} onClick={() => chooseMode("signup")}>Tạo tài khoản</Button>
+        )}
       </Layout>
     </Form>
   );
