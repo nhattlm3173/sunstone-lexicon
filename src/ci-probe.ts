@@ -1,2 +1,1 @@
-/* eslint no-debugger: "error" */
-debugger;
+export const ciProbe: number = "fail";
