@@ -1,141 +1,149 @@
-# Từ vựng TOEIC
+# Sunstone Lexicon
 
-Next.js App Router web app for learning vocabulary by topic, answering short quizzes, and reviewing words on a schedule. The Cloudflare preview runs on Workers via OpenNext, stores data in D1, and uses Better Auth for accounts and sessions.
+<img src="public/sunstone-lexicon-icon.webp" alt="Sunstone Lexicon icon" width="80" height="80" align="right">
 
-The interface uses source-owned shadcn/ui components (Radix preset), Tailwind CSS 4, and React Compiler. Add more core components with `npx shadcn@latest add <name>`. Shared custom components and hooks live in `src/components/`; route-specific UI, hooks, and pure data preparation live beside their route in `components/`, `hooks/`, and `lib/`. The reusable React Hook Form wrapper adapted from BonVoye is `src/components/ui/form.tsx`; the sign-in form uses it in `src/app/login/components/login-form.tsx`.
+Sunstone Lexicon helps Vietnamese learners build English vocabulary for TOEIC with topic-based flashcards, short quizzes, and spaced repetition.
 
-Loading screens use a compact page-turn animation built with Motion. Switching tabs keeps the header and navigation visible. Opening a focused study screen uses a translucent overlay when a previous page is available. The site icon is `public/sunstone-lexicon-icon.webp`. See the [architecture and lessons learned](docs/architecture-and-lessons.md) for the UI, navigation, and study interaction conventions.
+[Open Sunstone Lexicon](https://sunstonelexicon.cv) · [Try a lesson without an account](https://sunstonelexicon.cv/demo) · [Preview site](https://sunstone-lexicon-preview.toeic-learning.workers.dev)
+
+[Learning flow](#learning-flow) · [Local setup](#local-setup) · [Vocabulary data](#vocabulary-data) · [GitHub workflow](#github-workflow) · [Cloudflare deployment](#cloudflare-deployment)
+
+## Learning flow
+
+| Feature | How it works |
+| --- | --- |
+| **Topics and flashcards** | Study up to 10 new words per round. Pull a corner of the paper ticket, click **Xé vé xem nghĩa**, or activate the button with the keyboard to reveal the meaning. Revisit studied topics in flashcard or quiz mode. |
+| **Bilingual library** | Search English headwords or Vietnamese meanings, including Vietnamese queries without accents. Each word profile groups meanings by part of speech and shows available examples, collocations, and progress for each meaning. Choose **Luyện các nghĩa** to practice a word in context. |
+| **Quizzes** | Get immediate feedback. The app saves a completed round together and can safely retry a failed save. Context questions show the English example first and reveal the Vietnamese translation with feedback. |
+| **Scheduled review** | Review up to 20 due words per round. Correct answers reschedule a word after 1, 3, 7, 14, 30, 60, then 90 days. Incorrect answers return in 10 minutes. The calendar covers 14 days in Vietnam time and includes overdue words in today's total. |
+| **Difficult words and extra practice** | Revisit incorrect answers, bookmark words, or run a 5- or 10-question practice round. Practice can add difficult words and help distinguish commonly confused pairs while preserving the scheduled review dates. |
 
 ## Local setup
 
-1. Run `npm install`.
-2. Apply the D1 migrations with `npx wrangler d1 migrations apply DB --local`.
-3. Copy `.env.example` to `.dev.vars`. Generate `BETTER_AUTH_SECRET` with `node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"`.
-4. Import the starter vocabulary with `npm run import:vocab -- data/toeic-starter-50.csv`.
-5. Run `npm run dev` and open [localhost:3000](http://localhost:3000).
-
-The demo is available before setting the auth secret. Local development uses Wrangler's local D1 data. Keep secret values in `.dev.vars` for local development and in Workers runtime secrets for deployed environments. OpenNext packages values from Next.js `.env` files into the Worker bundle.
-
-## GitHub workflow
-
-`dev` is the default branch for clones and new pull requests. Start each change on a topic branch from `dev` and open a pull request back into `dev`. To release, open a pull request from this repository's `dev` into `main`.
-
-| Active ruleset | Target | Requirements |
-| --- | --- | --- |
-| **Only owner can merge** | `dev`, `main` | **Restrict updates** limits merge access to the actors on this ruleset's bypass list. Use that access through pull requests. The other rulesets still apply. |
-| **Protect dev** | `dev` | Requires a pull request, an up-to-date branch and a passing **Lint and build** check. Keeps a linear history with **Squash** or **Rebase**. Blocks force pushes and branch deletion. |
-| **Protect main** | `main` | Requires a pull request and passing **Lint and build** and **Release source** checks. Allows **Merge** commits to preserve ancestry between `dev` and `main`. Blocks force pushes and branch deletion. |
-
-Both protected branches set **Required approvals** to `0`. **Lint and build** runs `npm ci`, ESLint and the OpenNext build on pull requests to either branch. **Release source** checks that a pull request into `main` comes from `dev` in this repository. GitHub automatically deletes eligible source branches after merge.
-
-After merge, Cloudflare Workers Builds deploys `dev` to `sunstone-lexicon-preview` and `main` to production at `sunstonelexicon.cv`. Check **Cloudflare Build Status** in GitHub Actions for the deployment result.
-
-## Starter vocabulary
-
-[`data/toeic-starter-50.csv`](data/toeic-starter-50.csv) contains 10 words each for office communication, hiring, orders and shipping, travel, and finance. The headwords and ranks come from [TOEIC Service List 1.2](https://www.newgeneralservicelist.com/toeic-service-list) by Charles Browne and Brent Culligan, using the [publisher's CSV](https://www.newgeneralservicelist.com/s/TSL_12_stats.csv). The selection, topic labels, difficulty levels, Vietnamese meanings, collocations, and example sentences were added for this app. The ranking reflects the source corpus, and the difficulty labels are editorial.
-
-The adapted CSV is available under [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/). It is a practice set based on an independent vocabulary list.
+Use Node.js 24 to match the GitHub Actions environment.
 
 ```sh
-npm run validate:vocab -- data/toeic-starter-50.csv
+npm ci
+npx wrangler d1 migrations apply DB --local
 npm run import:vocab -- data/toeic-starter-50.csv
+npm run dev
 ```
 
-### General English and multiple meanings
+Open [localhost:3000](http://localhost:3000). For the demo, run `npm ci` and `npm run dev`, then open [localhost:3000/demo](http://localhost:3000/demo).
 
-[`data/vocabulary-context-starter.csv`](data/vocabulary-context-starter.csv) contains original bilingual examples for multiple senses of common words. The [Vietnamese Wiktionary expansion](data/vocabulary-viwiktionary.md) combines general, TOEIC, and business headwords with Vietnamese definitions. Its entries are filtered from dictionary data and the contextual starter is written for practice. The [frequency registry](data/vocabulary-frequency.md) keeps each headword's rank in each source.
+### Local accounts and email
 
-After applying the D1 migrations, validate and import the additional sets. Each file uses stable sense keys.
+Copy [`.env.example`](.env.example) to `.dev.vars`. For account testing, generate a secret and put the output in `BETTER_AUTH_SECRET` in that file.
 
 ```sh
-npm run validate:vocab -- data/vocabulary-context-starter.csv
-npm run validate:vocab -- data/vocabulary-viwiktionary.csv
-npm run import:vocab -- data/vocabulary-context-starter.csv
-npm run import:vocab -- data/vocabulary-viwiktionary.csv
+node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"
 ```
 
-## Import your own vocabulary
-
-The operator imports from their local machine; there is no public upload endpoint. Copy [`data/vocabulary-template.csv`](data/vocabulary-template.csv) and add rows, or use a JSON array with the same field names. Required fields:
-
-| Field | Meaning |
+| Setting | Purpose |
 | --- | --- |
-| `key` | Stable, unique lowercase ID (`a-z`, `0-9`, `-`); reusing it updates that word |
+| `BETTER_AUTH_SECRET` | Enables local accounts and sessions. The demo works before you set it. |
+| `AUTH_EMAIL_FROM` and `RESEND_API_KEY` | Enable account email delivery through Resend. Use a sender on a verified Resend domain. |
+| `BETTER_AUTH_PREVIEW=false` | Require email verification for local sign-ups. Configure Resend before testing registration in this mode. |
+
+Restart the dev server after updating `.dev.vars`. If you use a different local port, set the `BETTER_AUTH_URL` environment variable to the matching origin before starting the server.
+
+Store local secrets in `.dev.vars` and deployed secrets in Cloudflare Workers. OpenNext can package values from Next.js `.env` files into the Worker bundle.
+
+## Vocabulary data
+
+Start with the [50-word TOEIC set](data/toeic-starter-50.csv), which covers office communication, hiring, orders and shipping, travel, and finance. Headwords and ranks come from [TOEIC Service List 1.2](https://www.newgeneralservicelist.com/toeic-service-list) by Charles Browne and Brent Culligan. The app adds topic labels, difficulty levels, Vietnamese meanings, collocations, and example sentences. The adapted starter CSV is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Publisher's CSV](https://www.newgeneralservicelist.com/s/TSL_12_stats.csv)
+
+The [context starter](data/vocabulary-context-starter.csv) adds original bilingual examples for multiple senses. The [Vietnamese Wiktionary expansion](data/vocabulary-viwiktionary.md) covers general, TOEIC, and business vocabulary. The [frequency registry](data/vocabulary-frequency.md) records headword ranks by source.
+
+### Import a vocabulary set
+
+Copy [`data/vocabulary-template.csv`](data/vocabulary-template.csv) or use a JSON array with the same fields.
+
+| Required field | Meaning |
+| --- | --- |
+| `key` | Stable lowercase ID using letters, digits, and hyphens. Reusing a key updates the same entry. |
 | `term` | English word or phrase |
-| `part_of_speech` | Part of speech, e.g. `noun` |
+| `part_of_speech` | Part of speech, such as `noun` |
 | `meaning_vi` | Vietnamese meaning in the intended context |
 | `topic` | Topic shown in the library |
 | `level` | `basic`, `intermediate`, `advanced`, or `unrated` |
 
-Optional columns: `example_en`, `example_vi`, `ipa`, `collocation`, `source_title`, `source_url` (http/https), and `source_license`. Keep the CSV header exactly as in the template. Quote values containing commas or line breaks using normal CSV quoting. Record attribution and license details for content copied from open sources.
-
-First validate, then import:
+Optional fields include `example_en`, `example_vi`, `ipa`, `collocation`, `source_title`, `source_url`, and `source_license`. Keep the CSV header from the template. Use standard CSV quoting for commas or line breaks, and record attribution for material you import.
 
 ```sh
 npm run validate:vocab -- data/your-words.csv
 npm run import:vocab -- data/your-words.csv
 ```
 
-The importer validates the entire file and upserts by `key`, preserving IDs on reimport. It writes to local D1 by default. Pass `--remote` to target the Cloudflare preview database configured in Wrangler.
+The importer validates the whole file and preserves entry IDs on reimport. Imports use local D1 by default. Add `--remote` to target the preview D1 binding in [`wrangler.jsonc`](wrangler.jsonc).
 
-## Learning flow
+## Project structure
 
-- A signed-in learner chooses a topic and studies up to 10 unseen words at a time. Each topic has a stable ID in its URL. Learners can revisit studied words in separate flashcard and quiz modes.
-- To reveal a flashcard, pull one of its four corners toward the center. The torn edge follows the paper as the meaning below is exposed. Clicking **Xé vé xem nghĩa** or activating it with the keyboard also reveals the meaning. Try it on `/demo` without signing in.
-- The library searches English headwords and Vietnamese meanings, including Vietnamese queries without accents. Each word profile shows its meaning, available examples and collocations, and the learner’s progress.
-- Multiple meanings live under one headword and are grouped by part of speech. Use **Luyện các nghĩa** to practice that word. Context questions show the English example first and reveal the Vietnamese translation with feedback. Progress and bookmarks belong to the individual meaning.
-- The quiz asks for the Vietnamese meaning using distractors from the imported set. With only one distinct meaning available, it switches to self-check mode. Feedback appears immediately; answers are sent together at the end of the round. Leaving before finishing discards that round's unsaved answers. If the save fails, the result screen offers a retry using the same attempt IDs.
-- In new-word sessions and scheduled review, correct answers schedule reviews after 1, 3, 7, 14, 30, 60, then 90 days. Incorrect answers return in 10 minutes. D1 records each attempt and updates its progress in a single transaction. A repeated attempt ID returns the stored result.
-- The review page separates scheduled review (up to 20 due words per session) from the learner's list of difficult words. Wrong quiz answers join the list automatically. Learners can also bookmark a word from its card or quiz. A correct answer from the list clears the wrong-answer entry and keeps any bookmark until the learner removes it.
-- Review rounds shuffle the questions and answer positions. At the results screen, learners can repeat the same set of words in a new shuffled round. The review calendar shows 14 days in Vietnam time and includes overdue words in today’s total.
-- Quick practice offers up to 5 or 10 questions from learned words, difficult words, or the learned words in one topic. Extra quizzes can add words to the difficult-word list while leaving saved learning progress and scheduled review dates intact.
-- The review page offers two-choice practice for word pairs confused at least twice. It counts wrong choices from rounds completed after the confused word pairs migration when the selected meaning identifies a single published word.
+The app uses Next.js App Router and React Compiler, with Tailwind CSS, source-owned shadcn/ui components, and Motion for the ticket interaction. OpenNext runs the app on Cloudflare Workers. D1 stores vocabulary, accounts, and study progress. Better Auth manages sessions, Resend delivers account emails, and SWR caches learner-specific data in the browser.
 
-The Worker validates the Better Auth session and scopes every learner query to that session's user ID. SWR keeps user-scoped data in the browser. Server requests read vocabulary directly from D1 with a projection and filter for each view.
+| Path | Contents |
+| --- | --- |
+| [`src/app/`](src/app) | Routes, feature components, hooks, and validation schemas |
+| [`src/components/`](src/components) | Shared UI and study interactions |
+| [`src/lib/app-config.ts`](src/lib/app-config.ts) | Branding, routes, and study settings |
+| [`src/lib/server-env.ts`](src/lib/server-env.ts) | Worker bindings and server environment |
+| [`d1/migrations/`](d1/migrations) | Auth and vocabulary schema migrations |
+| [`data/`](data) · [`scripts/`](scripts) | Vocabulary sets, import templates, and import tooling |
 
-## Deploy the Cloudflare preview
+See the [architecture notes](docs/architecture-and-lessons.md) for UI conventions, data access, and the study interaction design.
 
-The Worker and D1 binding in `wrangler.jsonc` target the [practice preview](https://sunstone-lexicon-preview.toeic-learning.workers.dev). For a new account, create a database with `npx wrangler d1 create sunstone-lexicon-preview` and update the binding ID and `BETTER_AUTH_URL` before deploying.
+The interface follows the device's light or dark appearance. The web manifest supplies launcher icons, Next.js serves the browser and Apple touch icons, and shared links use the Sunny preview image. The palette lives in [`src/app/globals.css`](src/app/globals.css). Run `npm run theme:sync` after changing the palette or the [Sunny master artwork](public/sunny.webp).
+
+## GitHub workflow
+
+`dev` is the default branch for clones and new pull requests. Start changes on a topic branch from the latest `dev`. After verifying the changes locally, share them for the user's review. Wait for the user to request each follow-up action, including staging, committing, pushing, opening or updating a pull request, merging, and releasing. Feature pull requests target `dev`. Release pull requests go from this repository's `dev` into `main`.
+
+| Active ruleset | Target | Requirements |
+| --- | --- | --- |
+| **Only owner can merge** | `dev`, `main` | **Restrict updates** limits merge access to the ruleset's bypass list. Use that access through pull requests. The other rulesets still apply. |
+| **Protect dev** | `dev` | Requires a pull request, an up-to-date branch, and **Lint and build**. Allows **Squash** or **Rebase** to keep linear history. Blocks force pushes and branch deletion. |
+| **Protect main** | `main` | Requires a pull request and passing **Lint and build** and **Release source** checks. Allows **Merge** commits to preserve ancestry between the branches. Blocks force pushes and branch deletion. |
+
+Both protected branches set **Required approvals** to `0`. **Lint and build** installs dependencies, runs the palette check and ESLint, then builds with OpenNext on PRs to either branch. **Release source** checks the source branch and repository for PRs into `main`. GitHub deletes eligible source branches automatically after merge.
+
+## Cloudflare deployment
+
+Cloudflare Workers Builds runs `npm run lint && npm run build:cloudflare` from the repository root, then deploys the Worker for the branch that was updated. **Cloudflare Build Status** in GitHub Actions shows the deployment result and links to the Cloudflare build log.
+
+| Branch | Worker | Deploy command |
+| --- | --- | --- |
+| `dev` | `sunstone-lexicon-preview` | `npm run deploy:preview` |
+| `main` | `sunstone-lexicon` | `npx opennextjs-cloudflare deploy --env production` |
+
+For a manual deploy, run `npm run build:cloudflare` before the deploy command. The Workers use separate D1 databases. For a new Cloudflare account, create both databases and update their binding IDs and URLs in [`wrangler.jsonc`](wrangler.jsonc). Apply D1 migrations separately when the schema changes.
 
 ```sh
-npx wrangler login
 npx wrangler d1 migrations apply DB --remote
-npm run import:vocab -- data/toeic-starter-50.csv --remote
-npm run build:cloudflare
-npm run deploy:preview
-npx wrangler secret put BETTER_AUTH_SECRET
+npx wrangler d1 migrations apply DB --remote --env production
 ```
 
-Preview permits unverified test accounts. Production uses its own D1 database for vocabulary and learner accounts. New production accounts require email verification.
+### Production accounts and email
 
-### Account emails with Resend
+Set a separate `BETTER_AUTH_SECRET` on each Worker. The preview permits unverified test accounts. Production requires verification for new sign-ups and uses `no-reply@sunstonelexicon.cv` for account verification and password recovery.
 
-Verify `sunstonelexicon.cv` in Resend using the DNS records it provides. The production Worker uses `no-reply@sunstonelexicon.cv` as its sender. Add a Resend key with Sending access as the `RESEND_API_KEY` runtime secret, alongside that Worker's `BETTER_AUTH_SECRET`.
+Verify `sunstonelexicon.cv` in Resend using the DNS records it provides. Configure a Resend key with Sending access as a production Worker secret.
 
 ```sh
+npx wrangler secret put BETTER_AUTH_SECRET
+npx wrangler secret put BETTER_AUTH_SECRET --env production
 npx wrangler secret put RESEND_API_KEY --env production
 ```
 
-For local email testing, set `AUTH_EMAIL_FROM` and `RESEND_API_KEY` in `.dev.vars`. Set `BETTER_AUTH_PREVIEW=false` there to require verification for local sign-ups. The sign-in page offers password recovery when delivery is enabled.
-
-### GitHub builds on Cloudflare
-
-In Cloudflare Workers Builds, connect the GitHub repository to the existing `sunstone-lexicon-preview` Worker. Set the deployment branch to `dev` and use the repository root.
-
-| Setting | Value |
-| --- | --- |
-| Build command | `npm run lint && npm run build:cloudflare` |
-| Deploy command | `npm run deploy:preview` |
-| Builds for other branches | Disabled |
-
-Set `BETTER_AUTH_SECRET` in the Worker's runtime secrets. Apply D1 migrations separately when the schema changes so the build only publishes the application.
-
-The **Cloudflare Build Status** workflow mirrors Workers Builds in GitHub Actions. Pushes to `main` show the production build for `sunstone-lexicon`, and pushes to `dev` show the preview build for `sunstone-lexicon-preview`. Cloudflare runs the build and deploy commands. Open the workflow summary for the Cloudflare build log link.
-
 ## Commands
 
-- `npm run dev` — local development
-- `npm run lint` — ESLint
-- `npx tsc --noEmit` — type check
-- `npm run build` — production build
-- `npm run validate:vocab -- path/to/file.csv` — validate import without writing
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the local app |
+| `npm run lint` | Check theme colors and run ESLint |
+| `npm run theme:sync` | Regenerate logo and favicon exports, launcher icons, and email palettes |
+| `npx tsc --noEmit` | Check TypeScript types |
+| `npm run build` | Build the Next.js app |
+| `npm run build:cloudflare` | Build the OpenNext Worker |
+| `npm run preview:cloudflare` | Run the built Worker locally |
+| `npm run validate:vocab -- path/to/file.csv` | Validate a vocabulary set |
+| `npm run import:vocab -- path/to/file.csv` | Import vocabulary into local D1 |

@@ -18,7 +18,8 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Git and release workflow
 
-- Start changes on a topic branch from the latest `dev`. Open a pull request into `dev`. Both `dev` and `main` require pull requests and block force pushes and deletion.
+- Finish and verify changes locally, then present them for the user's review. Wait for an explicit user instruction for each follow-up action, including staging, committing, pushing, creating or updating a pull request, merging, and releasing.
+- Start changes on a topic branch from the latest `dev`. When the user asks for a pull request, target `dev`. Both `dev` and `main` require pull requests and block force pushes and deletion.
 - Follow the **Only owner can merge** ruleset on both protected branches. Use merge access through pull requests. The separate branch rulesets still enforce their checks.
 - Keep pull requests into `dev` up to date with `dev`. Wait for **Lint and build** to pass, then use **Squash** or **Rebase** to preserve linear history.
 - Release through a pull request from `dev` in this repository into `main`. Wait for **Lint and build** and **Release source** to pass, then use **Merge** to create a merge commit. GitHub requires zero approving reviews on both branches.
