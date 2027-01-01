@@ -1,10 +1,10 @@
 import { Layout } from "@/components/ui/layout";
 import { Text } from "@/components/ui/typography";
 import { AppLink as Link } from "@/components/app-link";
-import { PaperStapler } from "@/components/paper-stapler";
+import { AppBrand } from "@/components/app-brand";
 import { SignOutForm } from "@/components/sign-out-form";
 import type { SiteSection } from "@/components/workspace-navigation";
-import { appRoutes, siteConfig } from "@/lib/app-config";
+import { appRoutes } from "@/lib/app-config";
 import { BookOpen, LayoutGrid, RotateCcw, Zap } from "lucide-react";
 import styles from "./workspace-shell.module.css";
 
@@ -32,10 +32,7 @@ export function SiteHeader({ email, current }: { email?: string; current?: SiteS
   return (
     <Layout as="header" className={`site-header ${styles.header}`} data-workspace-header="">
       <Layout className={`header-inner ${styles.headerInner}`}>
-        <Layout className={styles.brand}>
-          <PaperStapler />
-          <Text>{siteConfig.title}</Text>
-        </Layout>
+        <AppBrand />
         <SiteTabs current={current} />
         <Layout className={styles.account}>
           {email && <Text className={styles.email} title={email}>{email}</Text>}

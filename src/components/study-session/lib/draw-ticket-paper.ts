@@ -5,6 +5,40 @@ type Local = { u: number; v: number };
 const halfPi = Math.PI / 2;
 const notch = 9.6;
 
+function readTicketPalette(root: HTMLElement) {
+  const styles = getComputedStyle(root);
+  const color = (name: string) => styles.getPropertyValue(name).trim();
+  const channels = (name: string) => {
+    const value = Number.parseInt(color(name).slice(1), 16);
+    return [value >> 16, (value >> 8) & 255, value & 255] as const;
+  };
+  return {
+    surface: color("--ticket-surface"),
+    fiber: channels("--ticket-fiber").join(" "),
+    fold: channels("--ticket-fold").join(" "),
+    highlight: channels("--ticket-highlight").join(" "),
+    shadow: channels("--ticket-shadow").join(" "),
+    core: color("--ticket-core"),
+    light: channels("--ticket-surface"),
+    dark: channels("--ticket-mesh-dark"),
+  };
+}
+
+type TicketPalette = ReturnType<typeof readTicketPalette>;
+const palettes = new WeakMap<HTMLCanvasElement, { dark: boolean; colors: TicketPalette }>();
+
+function getTicketPalette(canvas: HTMLCanvasElement) {
+  const root = document.documentElement;
+  const dark = root.classList.contains("dark");
+  const cached = palettes.get(canvas);
+  if (cached?.dark === dark) return cached.colors;
+
+  // Resolve CSS tokens once per color scheme, outside the mesh rendering loop.
+  const colors = readTicketPalette(root);
+  palettes.set(canvas, { dark, colors });
+  return colors;
+}
+
 // u runs from the crease toward the free edge. v runs along the crease.
 // Roll the first part of the flap around a cylinder, then let the sheet bow.
 // Perspective is centered on the grasp so the corner stays under the pointer.
@@ -89,7 +123,7 @@ function outline(points: Local[], vertex: (u: number, v: number) => Vertex) {
 
 // Shade the mesh from its surface normals. The bend needs more rows than
 // the broad, nearly flat part of the paper.
-function paperColor(a: Vertex, b: Vertex, c: Vertex) {
+function paperColor(a: Vertex, b: Vertex, c: Vertex, palette: TicketPalette) {
   const ux = b.x - a.x, uy = b.y - a.y, uz = b.z - a.z;
   const vx = c.x - a.x, vy = c.y - a.y, vz = c.z - a.z;
   const x = uy * vz - uz * vy;
@@ -98,10 +132,14 @@ function paperColor(a: Vertex, b: Vertex, c: Vertex) {
   const light = (0.38 * x - 0.32 * y + 0.87 * z) / (Math.hypot(x, y, z) || 1);
   const highlight = 14 * Math.exp(-Math.pow((a.z - 22) / 7, 2));
   const shade = 73 * (1 - Math.max(0, light)) + 15 * Math.exp(-a.z / 6) - highlight;
-  return `rgb(${Math.round(263 - shade)} ${Math.round(255 - shade * 1.12)} ${Math.round(245 - shade * 1.16)})`;
+  const shadeWeight = Math.min(1, Math.max(0, shade / 85));
+  const channels = palette.light.map((channel, index) =>
+    Math.round(channel + (palette.dark[index] - channel) * shadeWeight),
+  );
+  return `rgb(${channels.join(" ")})`;
 }
 
-function shadeMesh(ctx: CanvasRenderingContext2D, points: Local[], surface: ReturnType<typeof paperSurface>) {
+function shadeMesh(ctx: CanvasRenderingContext2D, points: Local[], surface: ReturnType<typeof paperSurface>, palette: TicketPalette) {
   const { vertex, arc } = surface;
   const min = Math.min(...points.map(p => p.v)) - 1;
   const max = Math.max(...points.map(p => p.v)) + 1;
@@ -120,7 +158,7 @@ function shadeMesh(ctx: CanvasRenderingContext2D, points: Local[], surface: Retu
     ctx.beginPath();
     for (let j = 0; j <= columns; j++) {
       const k = Math.min(j, columns - 1);
-      gradient.addColorStop(j / columns, paperColor(prev[k], next[k], prev[k + 1]));
+      gradient.addColorStop(j / columns, paperColor(prev[k], next[k], prev[k + 1], palette));
       ctx.lineTo(prev[j].x, prev[j].y);
     }
     for (let j = columns; j >= 0; j--) ctx.lineTo(next[j].x, next[j].y);
@@ -132,10 +170,10 @@ function shadeMesh(ctx: CanvasRenderingContext2D, points: Local[], surface: Retu
   }
 }
 
-function drawGrain(ctx: CanvasRenderingContext2D, fold: TicketFold, { local, vertex }: ReturnType<typeof paperSurface>) {
+function drawGrain(ctx: CanvasRenderingContext2D, fold: TicketFold, { local, vertex }: ReturnType<typeof paperSurface>, palette: TicketPalette) {
   // Anchor the grain to the material so it travels with the bent sheet.
   ctx.beginPath();
-  ctx.fillStyle = "#83523e20";
+  ctx.fillStyle = `rgb(${palette.fiber} / 0.125)`;
   for (let y = 5; y < fold.height; y += 13) {
     for (let x = 3; x < fold.width; x += 11) {
       const { u, v } = local({ x: x + 2 * Math.sin(y + x), y });
@@ -147,7 +185,7 @@ function drawGrain(ctx: CanvasRenderingContext2D, fold: TicketFold, { local, ver
   ctx.fill();
 }
 
-function shadeLip(ctx: CanvasRenderingContext2D, fold: TicketFold) {
+function shadeLip(ctx: CanvasRenderingContext2D, fold: TicketFold, palette: TicketPalette) {
   if (fold.torn < notch || fold.torn >= fold.width) return;
   // Fade the shading into the stationary paper above the cut.
   for (let i = fold.lip.length - 1; i > 0; i--) {
@@ -158,9 +196,9 @@ function shadeLip(ctx: CanvasRenderingContext2D, fold: TicketFold) {
     const height = Math.max(0, (a.z + b.z) / 2);
     if (height < 0.1) continue;
     const light = ctx.createLinearGradient(0, -11, 0, 5);
-    light.addColorStop(0, "rgba(231,207,181,0)");
-    light.addColorStop(0.58, `rgba(231,207,181,${height * 0.038})`);
-    light.addColorStop(1, `rgba(255,254,248,${height * 0.075})`);
+    light.addColorStop(0, `rgb(${palette.fold} / 0)`);
+    light.addColorStop(0.58, `rgb(${palette.fold} / ${height * 0.038})`);
+    light.addColorStop(1, `rgb(${palette.highlight} / ${height * 0.075})`);
     ctx.beginPath();
     ctx.moveTo(a.x, -11);
     ctx.lineTo(b.x, -11);
@@ -171,7 +209,7 @@ function shadeLip(ctx: CanvasRenderingContext2D, fold: TicketFold) {
   }
 }
 
-function drawStrands(ctx: CanvasRenderingContext2D, fold: TicketFold, { local, vertex }: ReturnType<typeof paperSurface>) {
+function drawStrands(ctx: CanvasRenderingContext2D, fold: TicketFold, { local, vertex }: ReturnType<typeof paperSurface>, palette: TicketPalette) {
   // Only the broken edge exposes the pale paper core. The crease is continuous.
   ctx.beginPath();
   for (const p of fold.teeth) {
@@ -182,7 +220,7 @@ function drawStrands(ctx: CanvasRenderingContext2D, fold: TicketFold, { local, v
     ctx.lineTo(end.x, end.y);
   }
   ctx.lineWidth = 1.3;
-  ctx.strokeStyle = "#fffdf7";
+  ctx.strokeStyle = palette.core;
   ctx.stroke();
   if (fold.torn >= fold.width) return;
   ctx.beginPath();
@@ -203,7 +241,7 @@ function drawStrands(ctx: CanvasRenderingContext2D, fold: TicketFold, { local, v
     ctx.quadraticCurveTo((start.x + end.x) / 2, (start.y + end.y) / 2 + slack, end.x, end.y);
   }
   ctx.lineWidth = 0.85;
-  ctx.strokeStyle = "#fffcf5";
+  ctx.strokeStyle = palette.surface;
   ctx.stroke();
 }
 
@@ -240,23 +278,24 @@ export function drawTicketPaper(canvas: HTMLCanvasElement, fold: TicketFold) {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.save();
   ctx.setTransform(density, 0, 0, density, -left * density, -top * density);
-  shadeLip(ctx, fold);
+  const palette = getTicketPalette(canvas);
+  shadeLip(ctx, fold, palette);
   const path = outline(points, surface.vertex);
   // Cast the shadow from the paper silhouette alone, never from the
   // translucent strands, lip shading or the changing canvas bounds.
   ctx.save();
-  ctx.shadowColor = "rgba(95,61,46,0.27)";
+  ctx.shadowColor = `rgb(${palette.shadow} / 0.27)`;
   ctx.shadowBlur = density * fold.lift * 10;
   ctx.shadowOffsetX = density * fold.lift * fold.normal.x * 4;
   ctx.shadowOffsetY = density * fold.lift * (fold.normal.y * 4 + 3);
-  ctx.fillStyle = "#faf0e4";
+  ctx.fillStyle = palette.surface;
   ctx.fill(path);
   ctx.restore();
   ctx.save();
   ctx.clip(path);
-  shadeMesh(ctx, points, surface);
-  drawGrain(ctx, fold, surface);
+  shadeMesh(ctx, points, surface, palette);
+  drawGrain(ctx, fold, surface, palette);
   ctx.restore();
-  drawStrands(ctx, fold, surface);
+  drawStrands(ctx, fold, surface, palette);
   ctx.restore();
 }

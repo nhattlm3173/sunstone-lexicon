@@ -9,7 +9,8 @@
     "build:cloudflare": "opennextjs-cloudflare build",
     "preview:cloudflare": "opennextjs-cloudflare preview",
     "deploy:preview": "opennextjs-cloudflare deploy",
-    "lint": "eslint",
+    "lint": "node scripts/theme-colors.mjs --check && eslint",
+    "theme:sync": "node scripts/theme-colors.mjs",
     "import:vocab": "tsx scripts/import-vocabulary.ts",
     "validate:vocab": "tsx scripts/import-vocabulary.ts --check-only"
   },

@@ -61,31 +61,31 @@ function CalendarSkeleton() {
       <Layout className={styles.days}>
         {Array.from({ length: studyConfig.reviewCalendarDays }, (_, index) => (
           <Layout className={styles.day} key={index}>
-            <Skeleton className="h-3 w-3 bg-white/20 motion-reduce:animate-none" />
+            <Skeleton className="h-3 w-3 bg-inverse-foreground/20 motion-reduce:animate-none" />
             <Layout className={styles.staples} />
-            <Skeleton className="h-7 w-5 bg-white/20 motion-reduce:animate-none" />
+            <Skeleton className="h-7 w-5 bg-inverse-foreground/20 motion-reduce:animate-none" />
           </Layout>
         ))}
       </Layout>
-      <Skeleton className="mt-3 h-4 w-3/4 max-w-60 bg-white/20 motion-reduce:animate-none" />
+      <Skeleton className="mt-3 h-4 w-3/4 max-w-60 bg-inverse-foreground/20 motion-reduce:animate-none" />
     </Layout>
   );
 }
 
 function ReviewHero({ dueCount, calendar, loading }: Partial<Pick<Review, "dueCount" | "calendar">> & { loading: boolean }) {
   return (
-    <PaperHero labelledBy="review-title" tone="plum" className={styles.hero}>
+    <PaperHero labelledBy="review-title" tone="dark" className={styles.hero}>
       <Layout as="header" className={styles.heroHeader}>
         <Layout className={styles.heroCopy}>
           <Layout className={styles.heroKicker}>
             <CalendarDays size={17} aria-hidden="true" /> <Text>Ôn tập</Text>
           </Layout>
           <PaperHeading as="h1" id="review-title">Lịch ghim {studyConfig.reviewCalendarDays} ngày tới</PaperHeading>
-          {loading && <Skeleton className="h-5 w-44 bg-white/20 motion-reduce:animate-none" aria-hidden="true" />}
+          {loading && <Skeleton className="h-5 w-44 bg-inverse-foreground/20 motion-reduce:animate-none" aria-hidden="true" />}
           {dueCount !== undefined && <Text as="p">{dueCount ? `${dueCount} từ đã tới thời điểm ôn.` : "Chưa có từ đến hạn ôn."}</Text>}
         </Layout>
         {dueCount !== undefined && dueCount > 0 && (
-          <ActionLink href={reviewHref("scheduled")} className="paper-button-lime">
+          <ActionLink href={reviewHref("scheduled")} className="paper-action">
             Bắt đầu ôn <ArrowRight aria-hidden="true" />
           </ActionLink>
         )}

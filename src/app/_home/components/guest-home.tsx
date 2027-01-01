@@ -7,7 +7,7 @@ import { AppBrand } from "@/components/app-brand";
 import { AppLink } from "@/components/app-link";
 import { PageMain } from "@/components/page-main";
 import { PaperHeading, PaperHero } from "@/components/paper";
-import { PaperStapler } from "@/components/paper-stapler";
+import { BrandMark } from "@/components/brand-mark";
 import { TopicPreviewSection } from "@/components/topic-cards";
 import { demoWords } from "@/lib/demo-words";
 import { DeskPapers } from "./desk-papers";
@@ -31,13 +31,13 @@ function GuestHero({ configured }: { configured: boolean }) {
         <Layout className="guest-hero-copy">
           <PaperHeading as="h1" id="welcome-title">Ghim từ TOEIC vào đầu</PaperHeading>
           <Text as="p">Xé vé để mở nghĩa, tự kiểm tra và ôn lại từ theo lịch. Học qua những bối cảnh quen thuộc như email, chuyến đi và đơn hàng.</Text>
-          <ActionLink className="button paper-button-lime" href={appRoutes.demo}>Học thử {demoWords.length} từ <ArrowRight aria-hidden="true" /></ActionLink>
+          <ActionLink className="button paper-action" href={appRoutes.demo}>Học thử {demoWords.length} từ <ArrowRight aria-hidden="true" /></ActionLink>
           <Text className="guest-demo-note">Không cần tài khoản</Text>
         </Layout>
         <DeskPapers
           word={{ topic: "Đi lại & du lịch", term: "departure", meaning: "sự khởi hành" }}
           supportingWord={{ topic: "Tài chính & kế toán", term: "invoice", meaning: "hóa đơn" }}
-        ><PaperStapler lime /></DeskPapers>
+        ><BrandMark /></DeskPapers>
       </Layout>
     </PaperHero>
   );

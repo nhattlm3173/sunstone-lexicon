@@ -35,7 +35,7 @@
 .folders [data-index] { pointer-events: none; }
 
 .folders .folder {
-  --back: color-mix(in srgb, var(--stock), #674368 10%);
+  --back: color-mix(in srgb, var(--stock), var(--ink) 10%);
   --overlap: 3.25rem;
   --inset: clamp(.95rem, 3.2vw, 2rem);
   position: relative;
@@ -44,7 +44,7 @@
   background: none;
   border: 0;
   border-radius: .55rem;
-  color: var(--paper-plum);
+  color: var(--ink);
 }
 
 .folders [data-last] .folder { --overlap: .4rem; }
@@ -58,7 +58,7 @@
   padding-inline: 3%;
   background: var(--back);
   border-radius: .55rem;
-  box-shadow: 0 0 0 1.5px var(--cabinet-ink), 0 calc(-5px - var(--lift, 0px) * .5) 0 #39184021;
+  box-shadow: 0 0 0 1.5px var(--cabinet-ink), 0 calc(-5px - var(--lift, 0px) * .5) 0 color-mix(in srgb, var(--shadow-color) 13%, transparent);
 }
 
 .back[data-tab="1"] { justify-content: center; }
@@ -78,7 +78,7 @@
   border-radius: .75rem .75rem 0 0;
   background: var(--back);
   box-shadow: 0 -1.5px var(--cabinet-ink);
-  color: #35242d;
+  color: var(--ink);
   font: 700 .68rem/1 ui-monospace, Consolas, monospace;
   letter-spacing: .1em;
   isolation: isolate;
@@ -98,7 +98,7 @@
 .tab::after {
   inset: .26rem 10% .33rem;
   border-radius: 4px;
-  background: #fffaf0;
+  background: var(--paper-stock);
   transform: rotate(-1.5deg);
 }
 
@@ -110,15 +110,15 @@
   inset-inline: 3% 5%;
   height: 2.5rem;
   border-radius: 3px;
-  background: #fffdf5;
+  background: var(--paper-white);
   transform: rotate(-.35deg);
-  box-shadow: 0 0 0 1px #593852;
+  box-shadow: 0 0 0 1px var(--ink);
 }
 .back::after {
   inset-inline: 5% 2%;
   top: .57rem;
   transform: translateY(calc(var(--lift, 0px) * -.53)) rotate(.27deg);
-  background: #fff9e7;
+  background: var(--paper-stock);
 }
 
 .cover {
@@ -138,8 +138,8 @@
   inset: 0 0 calc(-1 * var(--overlap));
   border: 1.5px solid var(--cabinet-ink);
   border-radius: .85rem .85rem .5rem .5rem;
-  background: color-mix(in srgb, var(--stock), #fff8ef 16%);
-  box-shadow: inset 0 3px #fff6;
+  background: color-mix(in srgb, var(--stock), var(--paper-stock) 16%);
+  box-shadow: inset 0 3px color-mix(in srgb, var(--inverse-foreground) 28%, transparent);
 }
 
 .folderTitle {
@@ -168,7 +168,7 @@
 }
 .arrow { position: absolute; top: 1rem; right: var(--inset); }
 .folder:is(:hover, :focus-visible) .folderTitle { text-decoration: underline; text-underline-offset: .18em; }
-.folder:focus-visible .cover::before { outline: 3px solid var(--paper-cherry); outline-offset: -4px; }
+.folder:focus-visible .cover::before { outline: 3px solid var(--primary); outline-offset: -4px; }
 
 @media (min-width: 720px) {
   .cover {

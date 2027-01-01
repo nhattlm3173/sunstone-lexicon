@@ -44,7 +44,7 @@ export function CachedTopic({ userId, email, topicId }: Viewer & { topicId: stri
           <BackLink href={appRoutes.library} prefetch={true} className={styles.back}>Tủ hồ sơ từ</BackLink>
           <PaperHeading as="h1" id="topic-title">{title}</PaperHeading>
           {summary ? <TopicProgress topicId={topicId} title={title} studied={summary.studied} count={summary.count} /> : !error && (
-            <Layout className="w-full text-[var(--paper-plum)]" aria-hidden="true">
+            <Layout className="w-full text-[var(--ink)]" aria-hidden="true">
               <Skeleton className="my-4 h-5 w-56 max-w-full bg-current/15 motion-reduce:animate-none" />
               <Skeleton className="h-2.5 w-1/2 bg-current/15 motion-reduce:animate-none" />
               <Skeleton className="mt-4 h-11 w-44 max-w-full rounded-full bg-current/15 motion-reduce:animate-none" />
