@@ -1,1 +1,1 @@
-export const ciProbe: number = "fail";
+export const ciProbe = 1;
