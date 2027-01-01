@@ -116,7 +116,7 @@ In Cloudflare Workers Builds, connect the GitHub repository to the existing `sun
 
 Set `BETTER_AUTH_SECRET` in the Worker's runtime secrets. Apply D1 migrations separately when the schema changes so the build only publishes the application.
 
-The **Cloudflare Preview Status** workflow mirrors the Workers Builds result for each push to `cloudflare-preview` in GitHub Actions. Open the workflow summary for the Cloudflare build log link. Cloudflare runs the build and deploy commands.
+The **Cloudflare Build Status** workflow mirrors Workers Builds in GitHub Actions. Pushes to `main` show the production build for `sunstone-lexicon`, and pushes to `cloudflare-preview` show the preview build for `sunstone-lexicon-preview`. Cloudflare runs the build and deploy commands. Open the workflow summary for the Cloudflare build log link.
 
 ## Commands
 
