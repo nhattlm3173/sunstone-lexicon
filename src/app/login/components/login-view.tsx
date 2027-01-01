@@ -25,9 +25,10 @@ export function LoginView({ configured, canRegister, canRecoverPassword, error, 
       {configured ? <>
         {notice && <LoginNotice>{notice}</LoginNotice>}
         {error && <LoginNotice variant="destructive">{error}</LoginNotice>}
-        <LoginForm canRegister={canRegister} />
+        <LoginForm />
       </> : <LoginNotice>Tính năng đăng nhập chưa được thiết lập.</LoginNotice>}
       <Layout className="flex flex-wrap gap-x-4">
+        {canRegister && <Link className="auth-demo-link" href={appRoutes.register}>Tạo tài khoản</Link>}
         {canRecoverPassword && <Link className="auth-demo-link" href={appRoutes.passwordRecovery}>Quên mật khẩu?</Link>}
         <Link className="auth-demo-link" href={appRoutes.demo}>Xem thử bài học <ArrowRight size={16} aria-hidden="true" /></Link>
       </Layout>

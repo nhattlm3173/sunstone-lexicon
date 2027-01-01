@@ -1,9 +1,10 @@
 import { z } from "zod";
-import { loginSchema } from "../../lib/login-schema";
+import { authEmailSchema, newPasswordSchema } from "@/lib/auth/credentials-schema";
 
-export const recoveryRequestSchema = loginSchema.pick({ email: true });
+export const recoveryRequestSchema = z.object({ email: authEmailSchema });
 
-export const passwordResetSchema = loginSchema.pick({ password: true }).extend({
+export const passwordResetSchema = z.object({
+  password: newPasswordSchema,
   confirmPassword: z.string().min(1, "Vui lòng nhập lại mật khẩu."),
 }).refine(({ password, confirmPassword }) => password === confirmPassword, {
   path: ["confirmPassword"],
