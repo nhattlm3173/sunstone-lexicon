@@ -2,13 +2,14 @@ import "server-only";
 
 import type { D1Database } from "@cloudflare/workers-types";
 import { redirect } from "next/navigation";
+import { cache } from "react";
 import { appRoutes, locales, studyConfig, workspaceConfig } from "@/lib/app-config";
 import { getViewer } from "@/lib/auth/server";
+import { catalogSearch } from "@/lib/catalog-search";
 import type { Progress, ReviewWord, Vocabulary } from "@/lib/types";
 
 type TopicSummary = { id: string; name: string; count: number; studied: number; terms: string[] };
 export type VocabularyPreview = Pick<Vocabulary, "id" | "topic_id" | "topic" | "term" | "meaning_vi">;
-type VocabularySearch = Pick<Vocabulary, "id" | "headword_id" | "term" | "part_of_speech" | "meaning_vi" | "topic">;
 
 const vocabularyFields = `
   v.id, v.key, v.term, v.headword_id, v.part_of_speech, v.meaning_vi, v.example_en,
@@ -16,11 +17,11 @@ const vocabularyFields = `
   v.level, v.source_title, v.source_url, v.source_license
 `;
 
-export async function requireUser() {
+export const requireUser = cache(async () => {
   const { context, user } = await getViewer();
   if (!context || !user) redirect(appRoutes.login);
   return { db: context.db, user };
-}
+});
 
 async function readVocabulary<Row extends { id: string }>(
   db: D1Database, projection: string, condition: string, values: string[],
@@ -45,35 +46,47 @@ export function getVocabularyPreview(db: D1Database) {
   return readVocabulary<VocabularyPreview>(db, "v.id, v.topic_id, t.name AS topic, v.term, v.meaning_vi", "1", []);
 }
 
-export function getVocabularySearch(db: D1Database) {
-  return readVocabulary<VocabularySearch>(
-    db, "v.id, v.headword_id, v.term, v.part_of_speech, v.meaning_vi, t.name AS topic", "1", [],
-  );
-}
-
-export async function getTopicVocabulary(db: D1Database, topic: string) {
+export const getTopicIdentity = cache(async (db: D1Database, topic: string) => {
   let decoded = topic;
   try { decoded = decodeURIComponent(topic); } catch { /* Existing links can contain a literal percent. */ }
-  const match = await db.prepare(`
-    SELECT coalesce(
+  return db.prepare(`
+    SELECT t.id, t.name FROM vocabulary_topics t WHERE t.id = coalesce(
       (SELECT id FROM vocabulary_topics WHERE id = ?1),
       (SELECT id FROM vocabulary_topics WHERE name = ?2),
       (SELECT id FROM vocabulary_topics WHERE name = ?3),
       (SELECT topic_id FROM vocabulary WHERE is_published = 1 AND topic IN (?2, ?3) ORDER BY id LIMIT 1)
-    ) AS id
-  `).bind(topic.toLowerCase(), topic, decoded).first<{ id: string | null }>();
-  if (!match?.id) return [];
+    ) AND EXISTS (SELECT 1 FROM vocabulary v WHERE v.topic_id = t.id AND v.is_published = 1)
+  `).bind(topic.toLowerCase(), topic, decoded).first<{ id: string; name: string }>();
+});
+
+export async function getTopicVocabulary(db: D1Database, topic: string) {
+  const match = await getTopicIdentity(db, topic);
+  if (!match) return [];
   return readVocabulary<Vocabulary>(db, vocabularyFields, "v.topic_id = ?", [match.id]);
 }
 
-export function getWordVocabulary(db: D1Database, id: string) {
+export const getWordVocabulary = cache((db: D1Database, id: string) => {
   return readVocabulary<Vocabulary>(db, vocabularyFields, `
     v.headword_id = coalesce((SELECT headword_id FROM vocabulary WHERE id = ? AND is_published = 1), ?)
   `, [id, id]);
-}
+});
 
 export function getVocabularyByIds(db: D1Database, ids: readonly string[]) {
   return readVocabulary<Vocabulary>(db, vocabularyFields, "v.id IN (SELECT value FROM json_each(?))", [JSON.stringify(ids)]);
+}
+
+// Apply the catalog filter before selecting a round, including matches beyond the visible page.
+export function getFilteredReviewVocabulary(db: D1Database, userId: string, query: string) {
+  const args = [userId];
+  const { join, where } = catalogSearch(query, args);
+  return readVocabulary<Vocabulary>(db, vocabularyFields, `
+    v.id IN (
+      SELECT r.word_id FROM user_review_words r
+      JOIN catalog_search_entries s ON s.kind = 'word' AND s.id = r.word_id
+      ${join}
+      WHERE r.user_id = ?1 AND ${where}
+    )
+  `, args);
 }
 
 export function getStudyVocabulary(db: D1Database, userId: string, extraIds: string[] = []) {

@@ -144,28 +144,7 @@
 .queueAction { border-radius: 2rem; border-color: var(--line); background: var(--accent-soft); color: var(--primary); }
 .queueAction:hover { background: var(--accent); color: var(--link-hover); }
 
-.queueList, .pairs { list-style: none; margin: .8rem 0 0; padding: 0; }
-.queueList li { border-top: 1px dashed var(--line); }
-.queueRow {
-  justify-content: space-between;
-  flex-wrap: nowrap;
-  gap: .65rem;
-  padding: .64rem 0;
-  border: 0;
-  border-radius: 0;
-  font-size: inherit;
-  line-height: inherit;
-}
-.wordLabel, .pairLink > span { min-width: 0; overflow-wrap: anywhere; }
-.wordLabel strong, .pairLink strong { font-weight: 800; }
-.wordLabel small, .pairLink small { display: block; margin-top: .13rem; font-size: .78rem; line-height: 1.4; }
-.wordLabel small { color: var(--text-muted); }
-.reasons { display: flex; flex-wrap: wrap; justify-content: end; gap: .25rem; flex-shrink: 0; max-width: 40%; }
-.reasons .wrongTag, .reasons .manualTag { padding: .13rem .38rem; border-radius: 2rem; font-size: .71rem; white-space: nowrap; }
-.reasons .wrongTag { color: var(--destructive-text); background: var(--destructive-soft); }
-.reasons .manualTag { color: var(--primary); background: var(--accent-soft); }
-
-.pairs { display: grid; gap: .4rem; }
+.pairs { display: grid; gap: .4rem; list-style: none; margin: .8rem 0 0; padding: 0; }
 .pairLink {
   justify-content: space-between;
   flex-wrap: nowrap;
@@ -178,6 +157,9 @@
   font-size: inherit;
   line-height: inherit;
 }
+.pairLink > span { min-width: 0; overflow-wrap: anywhere; }
+.pairLink strong { font-weight: 800; }
+.pairLink small { display: block; margin-top: .13rem; font-size: .78rem; line-height: 1.4; }
 .pairLink:hover { background: color-mix(in srgb, var(--paper-detail) 67%, transparent); }
 .pairLink:hover strong { text-decoration: underline; }
 .practicePanel { box-shadow: 0 .32rem .85rem color-mix(in srgb, var(--shadow-color) 5%, transparent); }

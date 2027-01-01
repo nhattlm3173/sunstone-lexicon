@@ -16,11 +16,9 @@ import styles from "./practice-view.module.css";
 export function CachedPractice({ userId, email, topic }: Partial<Viewer> & { topic?: string }) {
   return (
     <PracticeFrame email={email} navigationKey={`${appRoutes.practice}:${topic ?? ""}`}>
-      <WorkspaceDataView userId={userId} view="practice" label="Đang tải nhóm từ…" fallback={<PracticeSkeleton />}>
-        {({ scopes, initialScope }) => {
-          const selected = scopes.find((scope) => scope.kind === "topic" && scope.id === topic)?.id ?? initialScope;
-          return <PracticeSetup key={selected} scopes={scopes} initialScope={selected} initialCount={studyConfig.practiceRoundCounts[0]} />;
-        }}
+      <WorkspaceDataView userId={userId} view="practice" id={topic} label="Đang tải nhóm từ…" fallback={<PracticeSkeleton />}>
+        {({ initial, canPractice }) => userId && <PracticeSetup key={initial.id} userId={userId} initialScope={initial}
+          canPractice={canPractice} initialCount={studyConfig.practiceRoundCounts[0]} />}
       </WorkspaceDataView>
     </PracticeFrame>
   );
@@ -62,21 +60,23 @@ function PracticeFrame({ email, navigationKey, children }: { email?: string; nav
   );
 }
 
-export function PracticeView({ email, scopes, initialScope, initialCount, pairUnavailable }: {
+export function PracticeView({ userId, email, initialScope, initialCount, canPractice, pairUnavailable }: {
+  userId: string;
   email?: string;
-  scopes: PracticeScope[];
-  initialScope: string;
+  initialScope: PracticeScope;
   initialCount: PracticeRoundCount;
+  canPractice: boolean;
   pairUnavailable: boolean;
 }) {
   return (
-    <PracticeFrame email={email} navigationKey={`${appRoutes.practice}:${initialScope}:${initialCount}:${pairUnavailable}`}>
+    <PracticeFrame email={email} navigationKey={`${appRoutes.practice}:${initialScope.id}:${initialCount}:${pairUnavailable}`}>
       {pairUnavailable && (
         <PaperPanel tone="apricot" className={styles.unavailable}>
           <Text as="p">Cặp từ này không còn sẵn để luyện. Bạn có thể chọn một nhóm từ bên dưới.</Text>
         </PaperPanel>
       )}
-      <PracticeSetup key={`${initialScope}:${initialCount}`} scopes={scopes} initialScope={initialScope} initialCount={initialCount} />
+      <PracticeSetup key={`${initialScope.id}:${initialCount}`} userId={userId} initialScope={initialScope}
+        canPractice={canPractice} initialCount={initialCount} />
     </PracticeFrame>
   );
 }

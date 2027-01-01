@@ -1,6 +1,7 @@
 "use client";
 
 import { appRoutes, httpStatus, workspaceConfig } from "@/lib/app-config";
+import { catalogRefreshEvent } from "@/lib/catalog-pagination";
 import { useSyncExternalStore } from "react";
 import useSWR, { mutate, unload } from "swr";
 import type { WorkspaceData } from "@/app/api/workspace/readers";
@@ -48,9 +49,10 @@ export function clearWorkspaceData() {
 
 export function refreshStudyData() {
   clearSnapshots();
+  window.dispatchEvent(new Event(catalogRefreshEvent));
   // Discard requests started before the write, but keep the previous UI until
   // the next response. Inactive views revalidate on their next mount.
-  void mutate((key) => Array.isArray(key) && key[0] === workspaceConfig.cacheKey && key[2] !== "search",
+  void mutate((key) => Array.isArray(key) && key[0] === workspaceConfig.cacheKey,
     (previous: unknown) => previous, { revalidate: true });
 }
 
@@ -88,7 +90,7 @@ export function useWorkspaceData<V extends View>(userId: string, view: V, id = "
   const key: Key | null = enabled && userId ? [workspaceConfig.cacheKey, userId, view, id] : null;
   const result = useSWR<WorkspaceData[V], WorkspaceError>(key, fetchWorkspace<WorkspaceData[V]>, {
     fallbackData,
-    dedupingInterval: view === "search" ? workspaceConfig.searchDedupingIntervalMs : workspaceConfig.dedupingIntervalMs,
+    dedupingInterval: workspaceConfig.dedupingIntervalMs,
     revalidateOnMount: true,
     errorRetryCount: workspaceConfig.errorRetryCount,
     shouldRetryOnError: (error) => !error.status || error.status >= httpStatus.internalServerError,

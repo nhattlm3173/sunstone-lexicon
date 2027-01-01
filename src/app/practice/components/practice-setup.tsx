@@ -12,19 +12,20 @@ import { PracticeRoundOptions } from "./practice-round-options";
 import { PracticeScopePicker } from "./practice-scope-picker";
 import styles from "./practice-view.module.css";
 
-export function PracticeSetup({ scopes, initialScope, initialCount }: {
-  scopes: PracticeScope[];
-  initialScope: string;
+export function PracticeSetup({ userId, initialScope, initialCount, canPractice }: {
+  userId: string;
+  initialScope: PracticeScope;
   initialCount: PracticeRoundCount;
+  canPractice: boolean;
 }) {
-  const { scope, count, actualCount, selectScope, selectCount, startHref } = usePracticeSetup(scopes, initialScope, initialCount);
+  const { scope, count, actualCount, selectScope, selectCount, startHref } = usePracticeSetup(initialScope, initialCount);
 
-  if (!scopes.some((option) => option.count > 0)) return <PracticeEmpty />;
+  if (!canPractice) return <PracticeEmpty />;
 
   return (
     <Layout className={styles.setup}>
-      <PracticeScopePicker scopes={scopes} selected={scope} onSelect={selectScope} />
-      <PracticeRoundOptions count={count} actualCount={actualCount} startHref={startHref} onSelect={selectCount} />
+      <PracticeScopePicker userId={userId} selected={scope.id} onSelect={selectScope} />
+      <PracticeRoundOptions scopeName={scope.name} count={count} actualCount={actualCount} startHref={startHref} onSelect={selectCount} />
     </Layout>
   );
 }

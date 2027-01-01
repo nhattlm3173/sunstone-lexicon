@@ -1,11 +1,12 @@
 "use client";
 
-import { appRoutes, httpStatus, locales } from "@/lib/app-config";
+import { appRoutes } from "@/lib/app-config";
+import { CatalogStatus } from "@/components/catalog-status";
 import { EmptyState } from "@/components/empty-state";
+import { useSearchPage } from "@/components/hooks/use-search-page";
 import { SignedInPage } from "@/components/signed-in-page";
-import { TopicSection } from "@/components/topic-cards";
-import { useWorkspaceData, type Viewer } from "@/components/workspace-data/use-workspace-data";
-import { WorkspaceDataStatus } from "@/components/workspace-data/workspace-data-view";
+import { TopicSection, type CabinetTopic } from "@/components/topic-cards";
+import type { Viewer } from "@/components/workspace-data/use-workspace-data";
 import { LibrarySearch } from "./library-search";
 import { FolderSkeleton } from "./library-skeletons";
 
@@ -20,20 +21,17 @@ export function LibraryView({ userId, email }: Partial<Viewer>) {
 }
 
 function LibraryTopics({ userId }: { userId?: string }) {
-  const { data, error, mutate } = useWorkspaceData(userId ?? "", "overview");
-  const topics = data && error?.status !== httpStatus.unauthorized
-    ? [...data.tickets].sort((a, b) => a.name.localeCompare(b.name, locales.vietnamese))
-    : undefined;
-
-  return (
+  const result = useSearchPage<CabinetTopic>({ scope: "library-folders", userId, enabled: Boolean(userId) });
+  return <>
     <TopicSection
       id="library-topics"
       restorationKey={userId}
-      topics={topics ?? []}
-      meta={topics?.length ? `${topics.length} chủ đề` : undefined}
-      emptyState={topics
-        ? <EmptyState title="Chưa có chủ đề để học">Chủ đề sẽ xuất hiện ở đây khi bộ từ được bổ sung.</EmptyState>
-        : <WorkspaceDataStatus label="Đang xếp bộ từ vựng…" fallback={<FolderSkeleton />} error={error} retry={() => void mutate()} />}
+      topics={result.entries}
+      paging={result}
+      meta={result.total ? `${result.total} chủ đề` : undefined}
+      emptyState={!userId || result.loading ? <FolderSkeleton /> : !result.error &&
+        <EmptyState title="Chưa có chủ đề để học">Chủ đề sẽ xuất hiện ở đây khi bộ từ được bổ sung.</EmptyState>}
     />
-  );
+    <CatalogStatus result={result} />
+  </>;
 }

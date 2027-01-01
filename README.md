@@ -115,12 +115,39 @@ Cloudflare Workers Builds runs `npm run lint && npm run build:cloudflare` from t
 | `dev` | `sunstone-lexicon-preview` | `npm run deploy:preview` |
 | `main` | `sunstone-lexicon` | `npx opennextjs-cloudflare deploy --env production` |
 
-For a manual deploy, run `npm run build:cloudflare` before the deploy command. The Workers use separate D1 databases. For a new Cloudflare account, create both databases and update their binding IDs and URLs in [`wrangler.jsonc`](wrangler.jsonc). Apply D1 migrations separately when the schema changes.
+Workers Builds supplies [`WORKERS_CI_BRANCH`](https://developers.cloudflare.com/changelog/post/2025-06-10-default-env-vars/). Only `main` builds publish sitemap entries and allow indexing of public pages on `sunstonelexicon.cv`. Dev and preview pages send `noindex` in the HTTP header and HTML. Allow crawling in `robots.txt` so crawlers can read that directive.
+
+For a manual deploy, run `npm run build:cloudflare` before the deploy command. When building production outside Workers Builds, set `SITE_INDEXING=true` in the build environment for that command only. Without a branch or explicit opt-in, manual builds default to preview. Worker runtime variables do not change prerendered metadata.
+
+The Workers use separate D1 databases. For a new Cloudflare account, create both databases and update their binding IDs and URLs in [`wrangler.jsonc`](wrangler.jsonc). Apply D1 migrations separately when the schema changes.
 
 ```sh
 npx wrangler d1 migrations apply DB --remote
 npx wrangler d1 migrations apply DB --remote --env production
 ```
+
+Apply migrations through `0004_catalog_fts.sql` on each database before deploying the catalog API. Migration 0004 rebuilds the derived search entries, indexes existing vocabulary and topics using FTS5 trigrams, and installs synchronization triggers. For an existing local database, run `npx wrangler d1 migrations apply DB --local`. Run `npm run check:catalog` to exercise the migration and triggers against an in-memory SQLite database.
+
+Global word search uses the beginning of the English term for one or two characters. Longer searches match a literal substring of the term or Vietnamese meaning, ignoring case, accents and common punctuation. Topic and review searches also allow short substrings. Each API page returns at most 20 results.
+
+### Search visibility after release
+
+- Verify that HTTP and `www` redirect to the HTTPS apex while preserving the path and query. Check that Cloudflare serves [robots.txt](https://sunstonelexicon.cv/robots.txt) with the sitemap line and that preview HTML sends `X-Robots-Tag: noindex`. Leave the preview crawlable so search engines can see that header.
+- Verify the `sunstonelexicon.cv` Domain property in Google Search Console using the DNS TXT record it supplies. Submit [sitemap.xml](https://sunstonelexicon.cv/sitemap.xml) and use URL Inspection on the home page, demo and a representative topic and word. Check the rendered page, indexability and Google-selected canonical. [Search Console URL Inspection](https://support.google.com/webmasters/answer/9012289)
+- After about four weeks, compare clicks, impressions and non-brand queries from Vietnam, and review Core Web Vitals when field data is available. [Search Console Performance report](https://support.google.com/webmasters/answer/7576553)
+
+For demo engagement after a Google referral, query the production Workers Analytics Engine dataset `sunstone_search_funnel`. It stores the event name only. Each event counts at most once per browser tab session, and visits without a usable referrer or browser storage are excluded. Treat these counts as estimates rather than Search Console equivalents.
+
+```sql
+SELECT blob1 AS event, SUM(_sample_interval) AS sessions
+FROM sunstone_search_funnel
+WHERE timestamp >= NOW() - INTERVAL '28' DAY
+GROUP BY blob1
+```
+
+`landing` counts recognized Google referrals to public content, `demo_start` counts the first reveal or answer, and `demo_complete` counts reaching the results. Compare starts to landings and completions to starts. [Cloudflare Analytics Engine SQL](https://developers.cloudflare.com/analytics/analytics-engine/sql-api/)
+
+The public routes and sitemap use [`src/lib/public-vocabulary.ts`](src/lib/public-vocabulary.ts). Each topic’s `checks` array defines its self-check prompts. Add entries with a stable `id`, `question`, and `answer`. Keep published topic and word IDs stable. Run `npm run vocab:sync-public` after editing the curated starter CSV to refresh the public copy and its attribution. Account-specific study and review use the separate D1 vocabulary store.
 
 ### Production accounts and email
 

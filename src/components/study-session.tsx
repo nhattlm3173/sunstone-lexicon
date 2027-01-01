@@ -21,7 +21,7 @@ export function StudySession(props: Props) {
 
   const wordCount = words.length;
   const note = demo
-    ? <Text as="p" className="demo-note">{wordCount} từ minh họa · Không lưu tiến độ</Text>
+    ? <Text as="p" className="demo-note">{wordCount} thẻ minh họa · Không lưu tiến độ</Text>
     : !savesProgress && !cardsOnly && <Text as="p" className="demo-note">Luyện thêm · Không đổi lịch ôn</Text>;
 
   if (!word || !question) {
@@ -67,6 +67,7 @@ export function StudySession(props: Props) {
         position={position}
         wordCount={wordCount}
         progress={Math.round(completedCount / wordCount * 100)}
+        unit={demo ? "Thẻ" : "Từ"}
         bookmark={demo ? undefined : { marked, pending: markPending, error: markError, toggle: toggleDifficultWord }}
       />
       {phase === "flash" ? (

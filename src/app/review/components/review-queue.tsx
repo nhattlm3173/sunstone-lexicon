@@ -1,56 +1,32 @@
-import { locales, reviewHref } from "@/lib/app-config";
+"use client";
+
 import { ArrowRight, Bookmark } from "lucide-react";
 import { ActionLink } from "@/components/action-link";
-import { PaperTag } from "@/components/paper";
-import { Item } from "@/components/ui/item";
-import { List, ListItem } from "@/components/ui/layout";
-import { Text } from "@/components/ui/typography";
-import type { ReviewWordReason, Vocabulary } from "@/lib/types";
+import { CatalogStatus } from "@/components/catalog-status";
+import { useSearchPage } from "@/components/hooks/use-search-page";
+import { VocabularyCabinet, VocabularyCabinetEmpty, VocabularyCabinetSkeleton, type VocabularyTile } from "@/components/vocabulary-cabinet";
+import { SearchInput } from "@/components/vocabulary-search";
+import { reviewHref } from "@/lib/app-config";
 import { ReviewPanel } from "./review-panel";
 import styles from "./review-overview.module.css";
 
-export function ReviewQueue({ words, reasonsByWord }: {
-  words: Vocabulary[];
-  reasonsByWord: Map<string, Set<ReviewWordReason>>;
-}) {
-  const description = words.length
-    ? `${words.length} từ làm sai hoặc được đánh dấu khó.`
-    : "Từ làm sai và từ bạn đánh dấu khó sẽ xuất hiện ở đây.";
-  const action = words.length > 0 && (
-    <ActionLink href={reviewHref("queue")} variant="outline" className={styles.queueAction}>Ôn danh sách này <ArrowRight aria-hidden="true" /></ActionLink>
-  );
-
+export function ReviewQueue({ userId }: { userId: string }) {
+  const search = useSearchPage<VocabularyTile>({ scope: "review-words", userId });
+  const hasWords = search.total > 0 || Boolean(search.query);
+  const canReview = search.total > 0 && !search.waiting && !search.loading && !search.error;
+  const href = reviewHref("queue") + (search.query ? `&${new URLSearchParams({ q: search.query })}` : "");
   return (
-    <ReviewPanel
-      id="review-queue-title"
-      title="Từ cần ôn lại"
-      className={styles.queueDrawer}
-      description={description}
+    <ReviewPanel id="review-queue-title" title="Từ cần ôn lại" className={styles.queueDrawer}
+      description={search.total > 0 ? `${search.total} từ làm sai hoặc được đánh dấu khó.`
+        : !hasWords && !search.loading && !search.error ? "Từ làm sai và từ bạn đánh dấu khó sẽ xuất hiện ở đây." : undefined}
       icon={<Bookmark size={21} aria-hidden="true" />}
-      action={action}
+      action={canReview && <ActionLink href={href} prefetch={false} variant="outline" className={styles.queueAction}>Ôn danh sách này <ArrowRight aria-hidden="true" /></ActionLink>}
     >
-      {words.length > 0 && (
-        <List className={styles.queueList}>
-          {words.map((word) => <QueueWord key={word.id} word={word} reasons={reasonsByWord.get(word.id)} />)}
-        </List>
-      )}
+      {hasWords && <SearchInput value={search.value} onChange={search.setValue} busy={search.busy} label="Tìm trong từ cần ôn lại" />}
+      {search.entries.length ? <VocabularyCabinet labelledBy="review-queue-title" resetKey={search.resetKey} words={search.entries} paging={search} />
+        : search.loading ? <VocabularyCabinetSkeleton />
+          : !search.error && search.query && <VocabularyCabinetEmpty hint="Thử một từ hoặc nghĩa khác." />}
+      <CatalogStatus result={search} />
     </ReviewPanel>
-  );
-}
-
-function QueueWord({ word, reasons }: { word: Vocabulary; reasons?: Set<ReviewWordReason> }) {
-  return (
-    <Item asChild className={styles.queueRow}>
-      <ListItem>
-        <Text className={styles.wordLabel}>
-          <Text as="strong" lang={locales.english}>{word.term}</Text>
-          <Text as="small">{word.meaning_vi}</Text>
-        </Text>
-        <Text className={styles.reasons}>
-          {reasons?.has("incorrect") && <PaperTag className={styles.wrongTag}>Trả lời sai</PaperTag>}
-          {reasons?.has("manual") && <PaperTag className={styles.manualTag}>Đã đánh dấu</PaperTag>}
-        </Text>
-      </ListItem>
-    </Item>
   );
 }

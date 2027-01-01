@@ -1,6 +1,6 @@
 import "server-only";
 
-import type { D1Database } from "@cloudflare/workers-types";
+import type { AnalyticsEngineDataset, D1Database } from "@cloudflare/workers-types";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { runtimeConfig } from "@/lib/app-config";
 
@@ -12,6 +12,7 @@ declare global {
     BETTER_AUTH_PREVIEW?: string;
     AUTH_EMAIL_FROM?: string;
     RESEND_API_KEY?: string;
+    SEARCH_ANALYTICS?: AnalyticsEngineDataset;
   }
 }
 
@@ -26,6 +27,7 @@ export async function getServerEnv() {
     preview: env.BETTER_AUTH_PREVIEW === "true",
     emailFrom: env.AUTH_EMAIL_FROM,
     resendApiKey: env.RESEND_API_KEY,
+    searchAnalytics: env.SEARCH_ANALYTICS,
     waitUntil: (promise: Promise<unknown>) => ctx.waitUntil(promise),
   };
 }

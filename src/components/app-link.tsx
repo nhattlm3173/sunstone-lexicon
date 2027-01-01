@@ -4,6 +4,7 @@ import Link, { type LinkProps } from "next/link";
 import type { ComponentProps } from "react";
 import { useNavigationActions } from "@/components/navigation-loading-context";
 import { getWorkspaceDestination } from "@/components/workspace-navigation";
+import { appRoutes } from "@/lib/app-config";
 
 export function AppLink({ children, onNavigate, href, ...props }: ComponentProps<typeof Link>) {
   const { start, cancel } = useNavigationActions();
@@ -22,6 +23,10 @@ export function AppLink({ children, onNavigate, href, ...props }: ComponentProps
       const fromWorkspace = document.querySelector("[data-workspace-page], [data-inline-pending]");
       if (section && fromWorkspace) {
         start({ presentation: "inline", section });
+        return;
+      }
+      if (window.location.pathname === appRoutes.home && target.pathname === appRoutes.publicVocabulary) {
+        start({ presentation: "overlay", filingTopics: true });
         return;
       }
     }

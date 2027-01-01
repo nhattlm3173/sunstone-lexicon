@@ -3,17 +3,33 @@ import { FocusedStudyView } from "@/components/focused-study-view";
 import { getQuizSessionOptions } from "@/components/study-session/lib/get-quiz-session-options";
 import { CachedTopic } from "./components/topic-overview";
 import { getTopicModel } from "./lib/get-topic-model";
-import { getProgress, getQuizVocabulary, getReviewWords, getTopicVocabulary, requireUser } from "@/lib/data";
+import { getProgress, getQuizVocabulary, getReviewWords, getTopicIdentity, getTopicVocabulary, requireUser } from "@/lib/data";
 import { createQuizSeed, shuffleWithSeed } from "@/lib/quiz-shuffle";
 import { isTopicStudyMode, studyConfig, topicStudyModes, uuidPattern } from "@/lib/app-config";
 import { topicHref } from "@/lib/vocabulary-path";
+import { getViewer } from "@/lib/auth/server";
+import { privateMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export default async function LearnPage({ params, searchParams }: {
+type LearnProps = {
   params: Promise<{ topic: string }>;
   searchParams: Promise<{ mode?: string | string[] }>;
-}) {
+};
+
+const studyTitles = { new: "Học từ mới", cards: "Flashcard", quiz: "Trắc nghiệm" };
+
+export async function generateMetadata({ params, searchParams }: LearnProps) {
+  const [{ topic }, { mode }, { context, user }] = await Promise.all([params, searchParams, getViewer()]);
+  if (!context || !user) return privateMetadata("Chủ đề từ vựng TOEIC");
+  const identity = await getTopicIdentity(context.db, topic);
+  if (!identity) return privateMetadata("Không tìm thấy chủ đề");
+  return privateMetadata(isTopicStudyMode(mode)
+    ? `${studyTitles[mode]} · ${identity.name}`
+    : `${identity.name} · Bộ từ TOEIC`);
+}
+
+export default async function LearnPage({ params, searchParams }: LearnProps) {
   const [{ topic: topicParam }, { mode: modeParam }] = await Promise.all([params, searchParams]);
   const mode = isTopicStudyMode(modeParam) ? modeParam : undefined;
   const { db, user } = await requireUser();

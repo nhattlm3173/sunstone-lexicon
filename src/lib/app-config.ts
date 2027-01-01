@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: "Sunstone Lexicon",
-  title: "Từ vựng TOEIC",
-  description: "Học từ vựng theo chủ đề, luyện nhớ và ôn lại đúng lúc.",
+  homeTitle: "Học từ vựng TOEIC theo chủ đề với flashcard",
+  description: "Học từ vựng TOEIC theo chủ đề văn phòng, tuyển dụng và du lịch. Xé thẻ xem nghĩa tiếng Việt, làm trắc nghiệm và ôn lại theo lịch.",
   origin: "https://sunstonelexicon.cv",
   logo: "/logo.webp",
   mascot: "/sunny.webp",
@@ -25,6 +25,9 @@ export const authConfig = {
 export const appRoutes = {
   home: "/",
   demo: "/demo",
+  publicVocabulary: "/tu-vung-toeic",
+  publicTopics: "/chu-de",
+  publicWords: "/tu-vung",
   login: "/login",
   register: "/register",
   passwordRecovery: "/login/recover",
@@ -35,6 +38,7 @@ export const appRoutes = {
   review: "/review",
   authApi: "/api/auth",
   workspaceApi: "/api/workspace",
+  searchMeasurementApi: "/api/search-measurement",
 } as const;
 
 export const topicStudyModes = {
@@ -74,8 +78,6 @@ export const studyConfig = {
   incorrectReviewDelayMinutes: 10,
   incorrectChoice: "__incorrect__",
   minConfusionCount: 2,
-  confusionQueryLimit: 12,
-  confusionDisplayLimit: 4,
 } as const;
 
 export type PracticeRoundCount = (typeof studyConfig.practiceRoundCounts)[number];
@@ -88,18 +90,16 @@ export function parsePracticeRoundCount(value: unknown): PracticeRoundCount | un
 
 export const workspaceConfig = {
   userHeader: "X-Workspace-User",
-  storagePrefix: "toeic:workspace:v1:",
+  storagePrefix: "toeic:workspace:v2:",
   cacheKey: "workspace",
   snapshotLifetimeMs: 30 * 60_000,
   snapshotMaxLength: 500_000,
   dedupingIntervalMs: 1_000,
-  searchDedupingIntervalMs: 300_000,
   errorRetryCount: 2,
   requestCacheMode: "no-store",
   responseCacheControl: "private, no-store",
   navigationTimeoutMs: 20_000,
   vocabularyPageSize: 1_000,
-  librarySearchPageSize: 30,
 } as const;
 
 export const httpStatus = {

@@ -1,0 +1,752 @@
+{
+  "tsl-memo": {
+    "term": "memo",
+    "topic": "Văn phòng & lịch họp",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "thông báo nội bộ ngắn",
+    "example": "The manager sent a memo about the new office hours.",
+    "translation": "Quản lý gửi thông báo nội bộ về giờ làm việc mới.",
+    "phrase": "send a memo",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 6 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-workshop": {
+    "term": "workshop",
+    "topic": "Văn phòng & lịch họp",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "buổi học thực hành",
+    "example": "We will hold a workshop on writing clearer emails.",
+    "translation": "Chúng tôi sẽ tổ chức một buổi thực hành viết email rõ ràng hơn.",
+    "phrase": "hold a workshop",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 16 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-deadline": {
+    "term": "deadline",
+    "topic": "Văn phòng & lịch họp",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "hạn chót",
+    "example": "The deadline for submitting the report is Friday.",
+    "translation": "Hạn chót nộp báo cáo là thứ Sáu.",
+    "phrase": "meet a deadline",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 18 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-seminar": {
+    "term": "seminar",
+    "topic": "Văn phòng & lịch họp",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "buổi hội thảo chuyên đề",
+    "example": "I signed up for a seminar on workplace safety.",
+    "translation": "Tôi đã đăng ký dự hội thảo chuyên đề về an toàn nơi làm việc.",
+    "phrase": "attend a seminar",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 29 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-notify": {
+    "term": "notify",
+    "topic": "Văn phòng & lịch họp",
+    "ipa": "",
+    "part": "verb",
+    "meaning": "thông báo cho ai biết",
+    "example": "Please notify the front desk if a visitor arrives early.",
+    "translation": "Vui lòng báo cho lễ tân nếu khách đến sớm.",
+    "phrase": "notify someone of a change",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 50 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-postpone": {
+    "term": "postpone",
+    "topic": "Văn phòng & lịch họp",
+    "ipa": "",
+    "part": "verb",
+    "meaning": "hoãn sang thời điểm muộn hơn",
+    "example": "We need to postpone the meeting until next week.",
+    "translation": "Chúng ta cần hoãn cuộc họp đến tuần sau.",
+    "phrase": "postpone a meeting",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 65 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-reschedule": {
+    "term": "reschedule",
+    "topic": "Văn phòng & lịch họp",
+    "ipa": "",
+    "part": "verb",
+    "meaning": "đổi lịch đã hẹn",
+    "example": "Could we reschedule the interview for Wednesday morning?",
+    "translation": "Chúng ta có thể đổi lịch phỏng vấn sang sáng thứ Tư không?",
+    "phrase": "reschedule an interview",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 77 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-attendee": {
+    "term": "attendee",
+    "topic": "Văn phòng & lịch họp",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "người tham dự sự kiện",
+    "example": "Each attendee will receive a copy of the agenda.",
+    "translation": "Mỗi người tham dự sẽ nhận một bản chương trình làm việc.",
+    "phrase": "a list of attendees",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 102 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-venue": {
+    "term": "venue",
+    "topic": "Văn phòng & lịch họp",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "địa điểm tổ chức sự kiện",
+    "example": "The conference venue is a short walk from the station.",
+    "translation": "Địa điểm tổ chức hội nghị cách nhà ga vài phút đi bộ.",
+    "phrase": "conference venue",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 175 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-correspondence": {
+    "term": "correspondence",
+    "topic": "Văn phòng & lịch họp",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "thư từ trao đổi",
+    "example": "Please save all correspondence with the supplier in this folder.",
+    "translation": "Vui lòng lưu toàn bộ thư từ trao đổi với nhà cung cấp vào thư mục này.",
+    "phrase": "business correspondence",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 284 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-supervisor": {
+    "term": "supervisor",
+    "topic": "Tuyển dụng & nhân sự",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "người quản lý trực tiếp",
+    "example": "Ask your supervisor before switching shifts.",
+    "translation": "Hãy hỏi quản lý trực tiếp trước khi đổi ca.",
+    "phrase": "immediate supervisor",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 13 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-resume-noun": {
+    "term": "résumé",
+    "topic": "Tuyển dụng & nhân sự",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "bản tóm tắt kinh nghiệm và kỹ năng để xin việc",
+    "example": "Please attach your résumé to the application email.",
+    "translation": "Vui lòng đính kèm CV trong email ứng tuyển.",
+    "phrase": "attach a résumé",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 26 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-applicant": {
+    "term": "applicant",
+    "topic": "Tuyển dụng & nhân sự",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "người nộp đơn ứng tuyển",
+    "example": "Each applicant must provide two references.",
+    "translation": "Mỗi ứng viên phải cung cấp thông tin của hai người giới thiệu.",
+    "phrase": "job applicant",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 28 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-eligible": {
+    "term": "eligible",
+    "topic": "Tuyển dụng & nhân sự",
+    "ipa": "",
+    "part": "adjective",
+    "meaning": "đủ điều kiện",
+    "example": "Employees who complete the training are eligible for a bonus.",
+    "translation": "Nhân viên hoàn thành khóa đào tạo đủ điều kiện nhận tiền thưởng.",
+    "phrase": "eligible for a bonus",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 150 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-overtime": {
+    "term": "overtime",
+    "topic": "Tuyển dụng & nhân sự",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "thời gian làm thêm ngoài giờ",
+    "example": "Overtime must be approved by your supervisor.",
+    "translation": "Việc làm thêm giờ phải được quản lý trực tiếp phê duyệt.",
+    "phrase": "approve overtime",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 164 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-trainee": {
+    "term": "trainee",
+    "topic": "Tuyển dụng & nhân sự",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "người đang được đào tạo để làm việc",
+    "example": "Each trainee will spend a week with the support team.",
+    "translation": "Mỗi người đang được đào tạo sẽ làm việc một tuần cùng nhóm hỗ trợ.",
+    "phrase": "management trainee",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 237 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-intern": {
+    "term": "intern",
+    "topic": "Tuyển dụng & nhân sự",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "thực tập sinh",
+    "example": "The marketing team hired a summer intern.",
+    "translation": "Nhóm tiếp thị đã tuyển một thực tập sinh cho kỳ hè.",
+    "phrase": "summer intern",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 307 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-vacancy": {
+    "term": "vacancy",
+    "topic": "Tuyển dụng & nhân sự",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "vị trí việc làm còn trống",
+    "example": "There is a vacancy in our accounting department.",
+    "translation": "Phòng kế toán của chúng tôi đang có một vị trí còn trống.",
+    "phrase": "fill a vacancy",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 339 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-orientation": {
+    "term": "orientation",
+    "topic": "Tuyển dụng & nhân sự",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "buổi giới thiệu và hướng dẫn cho nhân viên mới",
+    "example": "New employees attend an orientation on their first day.",
+    "translation": "Nhân viên mới tham gia buổi giới thiệu và hướng dẫn vào ngày làm việc đầu tiên.",
+    "phrase": "employee orientation",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 356 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-recruitment": {
+    "term": "recruitment",
+    "topic": "Tuyển dụng & nhân sự",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "việc tuyển dụng nhân sự",
+    "example": "The recruitment process includes a short interview.",
+    "translation": "Quy trình tuyển dụng có một buổi phỏng vấn ngắn.",
+    "phrase": "recruitment process",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 645 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-refund": {
+    "term": "refund",
+    "topic": "Đơn hàng & vận chuyển",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "khoản tiền được hoàn lại",
+    "example": "The customer requested a refund for the damaged item.",
+    "translation": "Khách hàng yêu cầu hoàn tiền cho món hàng bị hư hỏng.",
+    "phrase": "request a refund",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 14 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-goods": {
+    "term": "goods",
+    "topic": "Đơn hàng & vận chuyển",
+    "ipa": "",
+    "part": "plural noun",
+    "meaning": "hàng hóa",
+    "example": "Please inspect the goods before signing the delivery receipt.",
+    "translation": "Vui lòng kiểm tra hàng hóa trước khi ký biên nhận giao hàng.",
+    "phrase": "inspect goods",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 15 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-shipment": {
+    "term": "shipment",
+    "topic": "Đơn hàng & vận chuyển",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "lô hàng được gửi đi",
+    "example": "The shipment of office chairs arrived this morning.",
+    "translation": "Lô ghế văn phòng đã đến sáng nay.",
+    "phrase": "track a shipment",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 38 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-warranty": {
+    "term": "warranty",
+    "topic": "Đơn hàng & vận chuyển",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "chế độ bảo hành",
+    "example": "This printer comes with a two-year warranty.",
+    "translation": "Máy in này được bảo hành hai năm.",
+    "phrase": "under warranty",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 42 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-inventory": {
+    "term": "inventory",
+    "topic": "Đơn hàng & vận chuyển",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "lượng hàng tồn kho",
+    "example": "The store has enough inventory to fill the order today.",
+    "translation": "Cửa hàng có đủ hàng tồn kho để đáp ứng đơn hàng hôm nay.",
+    "phrase": "manage inventory",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 60 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-warehouse": {
+    "term": "warehouse",
+    "topic": "Đơn hàng & vận chuyển",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "nhà kho",
+    "example": "The boxes are stored in a warehouse near the airport.",
+    "translation": "Các thùng hàng được cất trong một nhà kho gần sân bay.",
+    "phrase": "store goods in a warehouse",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 131 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-defective": {
+    "term": "defective",
+    "topic": "Đơn hàng & vận chuyển",
+    "ipa": "",
+    "part": "adjective",
+    "meaning": "có lỗi hoặc không hoạt động đúng",
+    "example": "We replaced the defective charger at no cost.",
+    "translation": "Chúng tôi đã thay miễn phí bộ sạc bị lỗi.",
+    "phrase": "defective product",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 290 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-retailer": {
+    "term": "retailer",
+    "topic": "Đơn hàng & vận chuyển",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "đơn vị bán lẻ",
+    "example": "The retailer sells office supplies directly to customers.",
+    "translation": "Đơn vị bán lẻ này bán đồ dùng văn phòng trực tiếp cho khách hàng.",
+    "phrase": "online retailer",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 338 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-distributor": {
+    "term": "distributor",
+    "topic": "Đơn hàng & vận chuyển",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "nhà phân phối",
+    "example": "A regional distributor supplies coffee to the shops.",
+    "translation": "Một nhà phân phối trong khu vực cung cấp cà phê cho các cửa hàng.",
+    "phrase": "regional distributor",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 815 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-dispatch": {
+    "term": "dispatch",
+    "topic": "Đơn hàng & vận chuyển",
+    "ipa": "",
+    "part": "verb",
+    "meaning": "gửi hàng đi",
+    "example": "We will dispatch the replacement tomorrow morning.",
+    "translation": "Chúng tôi sẽ gửi sản phẩm thay thế vào sáng mai.",
+    "phrase": "dispatch an order",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 971 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-airport": {
+    "term": "airport",
+    "topic": "Đi lại & du lịch",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "sân bay",
+    "example": "The hotel offers a free ride to the airport.",
+    "translation": "Khách sạn có xe đưa khách ra sân bay miễn phí.",
+    "phrase": "ride to the airport",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 5 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-reservation": {
+    "term": "reservation",
+    "topic": "Đi lại & du lịch",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "việc đặt chỗ trước",
+    "example": "I made a reservation for two nights at the hotel.",
+    "translation": "Tôi đã đặt phòng hai đêm tại khách sạn.",
+    "phrase": "make a reservation",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 7 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-fare": {
+    "term": "fare",
+    "topic": "Đi lại & du lịch",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "giá vé đi lại",
+    "example": "The train fare is lower if you book online.",
+    "translation": "Giá vé tàu thấp hơn nếu bạn đặt trực tuyến.",
+    "phrase": "train fare",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 32 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-luggage": {
+    "term": "luggage",
+    "topic": "Đi lại & du lịch",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "hành lý",
+    "example": "Guests may leave their luggage at the front desk.",
+    "translation": "Khách có thể gửi hành lý ở quầy lễ tân.",
+    "phrase": "leave your luggage",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 37 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-destination": {
+    "term": "destination",
+    "topic": "Đi lại & du lịch",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "điểm đến",
+    "example": "The island is a popular destination for company retreats.",
+    "translation": "Hòn đảo là điểm đến được nhiều công ty chọn cho các chuyến nghỉ tập thể.",
+    "phrase": "popular destination",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 63 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-departure": {
+    "term": "departure",
+    "topic": "Đi lại & du lịch",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "sự khởi hành",
+    "example": "Please arrive at the station 30 minutes before departure.",
+    "translation": "Vui lòng đến ga trước giờ khởi hành 30 phút.",
+    "phrase": "before departure",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 113 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-itinerary": {
+    "term": "itinerary",
+    "topic": "Đi lại & du lịch",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "lịch trình chuyến đi",
+    "example": "The travel agent emailed us the updated itinerary.",
+    "translation": "Nhân viên đại lý du lịch đã gửi cho chúng tôi lịch trình mới qua email.",
+    "phrase": "updated itinerary",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 146 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-terminal": {
+    "term": "terminal",
+    "topic": "Đi lại & du lịch",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "nhà ga hành khách",
+    "example": "The international terminal is a ten-minute walk from here.",
+    "translation": "Từ đây đi bộ đến nhà ga quốc tế mất mười phút.",
+    "phrase": "international terminal",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 193 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-shuttle": {
+    "term": "shuttle",
+    "topic": "Đi lại & du lịch",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "xe đưa đón theo tuyến",
+    "example": "The airport shuttle leaves the hotel every half hour.",
+    "translation": "Xe đưa đón ra sân bay rời khách sạn mỗi nửa giờ.",
+    "phrase": "airport shuttle",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 204 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-commute": {
+    "term": "commute",
+    "topic": "Đi lại & du lịch",
+    "ipa": "",
+    "part": "verb",
+    "meaning": "đi lại giữa nhà và nơi làm việc",
+    "example": "I commute to work by train three days a week.",
+    "translation": "Tôi đi tàu đến chỗ làm ba ngày mỗi tuần.",
+    "phrase": "commute to work",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 220 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-invoice": {
+    "term": "invoice",
+    "topic": "Tài chính & kế toán",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "hóa đơn yêu cầu thanh toán",
+    "example": "Please send the invoice to our accounting team by Friday.",
+    "translation": "Vui lòng gửi hóa đơn cho bộ phận kế toán chậm nhất vào thứ Sáu.",
+    "phrase": "send an invoice",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 19 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-accountant": {
+    "term": "accountant",
+    "topic": "Tài chính & kế toán",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "kế toán viên",
+    "example": "Our accountant checks the expense reports each month.",
+    "translation": "Kế toán viên của chúng tôi kiểm tra báo cáo chi phí mỗi tháng.",
+    "phrase": "company accountant",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 22 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-receipt": {
+    "term": "receipt",
+    "topic": "Tài chính & kế toán",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "biên lai thanh toán",
+    "example": "Keep the receipt so you can claim the taxi fare later.",
+    "translation": "Hãy giữ lại biên lai để làm thủ tục hoàn lại tiền taxi.",
+    "phrase": "keep the receipt",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 33 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-audit": {
+    "term": "audit",
+    "topic": "Tài chính & kế toán",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "cuộc kiểm toán",
+    "example": "The finance team is gathering documents for the annual audit.",
+    "translation": "Bộ phận tài chính đang tập hợp giấy tờ cho cuộc kiểm toán hằng năm.",
+    "phrase": "annual audit",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 187 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-transaction": {
+    "term": "transaction",
+    "topic": "Tài chính & kế toán",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "giao dịch",
+    "example": "The customer disputed a transaction shown on her bank statement.",
+    "translation": "Khách hàng khiếu nại về một giao dịch trên sao kê ngân hàng của mình.",
+    "phrase": "bank transaction",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 238 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-overdue": {
+    "term": "overdue",
+    "topic": "Tài chính & kế toán",
+    "ipa": "",
+    "part": "adjective",
+    "meaning": "quá hạn",
+    "example": "The payment is now ten days overdue.",
+    "translation": "Khoản thanh toán hiện đã quá hạn mười ngày.",
+    "phrase": "overdue payment",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 348 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-deduction": {
+    "term": "deduction",
+    "topic": "Tài chính & kế toán",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "khoản khấu trừ",
+    "example": "The new deduction will appear on your next payslip.",
+    "translation": "Khoản khấu trừ mới sẽ xuất hiện trên phiếu lương kỳ tới của bạn.",
+    "phrase": "payroll deduction",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 363 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-reimburse": {
+    "term": "reimburse",
+    "topic": "Tài chính & kế toán",
+    "ipa": "",
+    "part": "verb",
+    "meaning": "hoàn lại chi phí đã chi",
+    "example": "The company will reimburse staff for approved travel expenses.",
+    "translation": "Công ty sẽ hoàn lại cho nhân viên các chi phí đi lại đã được duyệt.",
+    "phrase": "reimburse staff for expenses",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 375 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-dividend": {
+    "term": "dividend",
+    "topic": "Tài chính & kế toán",
+    "ipa": "",
+    "part": "noun",
+    "meaning": "cổ tức",
+    "example": "The board approved a dividend of 25 cents per share.",
+    "translation": "Hội đồng quản trị đã thông qua mức cổ tức 25 xu trên mỗi cổ phiếu.",
+    "phrase": "approve a dividend",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 416 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "tsl-payable": {
+    "term": "payable",
+    "topic": "Tài chính & kế toán",
+    "ipa": "",
+    "part": "adjective",
+    "meaning": "phải thanh toán",
+    "example": "The full amount is payable within 30 days.",
+    "translation": "Toàn bộ số tiền phải được thanh toán trong vòng 30 ngày.",
+    "phrase": "payable within 30 days",
+    "source": {
+      "title": "TOEIC Service List 1.2, rank 686 (Charles Browne & Brent Culligan)",
+      "href": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "license": "CC BY-SA 4.0"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { getHeadwordKey } from "@/components/study-session/lib/quiz-question";
-import type { getTopicWordList } from "../lib/get-topic-model";
+import { useSearchPage } from "@/components/hooks/use-search-page";
+import type { VocabularyTile } from "@/components/vocabulary-cabinet";
 
 const filters = [
   { value: "all", label: "Tất cả" },
@@ -10,20 +10,14 @@ const filters = [
 
 type WordFilter = (typeof filters)[number]["value"];
 
-export function useTopicWordFilter(words: ReturnType<typeof getTopicWordList>) {
+export function useTopicWordFilter(userId: string, topicId: string) {
   const [filter, setFilter] = useState<WordFilter>("all");
-  const matching = filter === "all" ? words : words.filter((word) => word.studied === (filter === "studied"));
-  const byHeadword = new Map<string, (typeof words)[number]>();
-  for (const word of matching) {
-    const headword = word.headword_id ?? getHeadwordKey(word.term);
-    if (!byHeadword.has(headword)) byHeadword.set(headword, word);
-  }
-  const visible = [...byHeadword.values()];
+  const search = useSearchPage<VocabularyTile>({ scope: "topic-words", userId, id: topicId, filter, enabled: Boolean(userId && topicId) });
 
   function selectFilter(value: string) {
     const next = filters.find((option) => option.value === value);
     if (next) setFilter(next.value);
   }
 
-  return { filter, filters, selectFilter, visible };
+  return { filter, filters, selectFilter, search };
 }

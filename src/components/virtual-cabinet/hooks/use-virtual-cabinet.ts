@@ -1,16 +1,18 @@
 import { defaultRangeExtractor, useVirtualizer } from "@tanstack/react-virtual";
-import { useEffect, useState, type FocusEvent, type MouseEvent } from "react";
+import { useEffect, useEffectEvent, useState, type FocusEvent, type MouseEvent } from "react";
+import type { CatalogPaging } from "@/lib/catalog-pagination";
 import { useFolderReturn } from "./use-folder-return";
 
 const initialViewport = { width: 360, height: 520 };
 
-export function useVirtualCabinet<T>({ items, getItemKey, columns, pageSize, estimateRowHeight, restorationKey }: {
+export function useVirtualCabinet<T>({ items, getItemKey, columns, pageSize, estimateRowHeight, restorationKey, paging }: {
   items: readonly T[];
   getItemKey(item: T): string;
   columns: number;
   pageSize: number;
   estimateRowHeight: number;
   restorationKey?: string;
+  paging?: CatalogPaging;
 }) {
   // TanStack Virtual updates its instance without changing its identity.
   "use no memo";
@@ -20,7 +22,12 @@ export function useVirtualCabinet<T>({ items, getItemKey, columns, pageSize, est
   const { initial, remember } = useFolderReturn(restorationKey, scrollElement);
   const [loadedLimit, setLoadedLimit] = useState(initial?.loadedCount ?? pageSize);
   const [focusedRow, setFocusedRow] = useState<number | null>(null);
-  const loadedCount = Math.min(items.length, loadedLimit);
+  const loadedCount = paging ? items.length : Math.min(items.length, loadedLimit);
+  const hasMore = paging ? paging.hasMore : loadedCount < items.length;
+  const loadMore = useEffectEvent(() => {
+    if (paging) paging.loadMore();
+    else setLoadedLimit((current) => Math.max(current, loadedCount + pageSize));
+  });
   const rowCount = Math.ceil(loadedCount / columns);
   // eslint-disable-next-line react-hooks/incompatible-library -- Measured virtualizer state must stay outside compiler memoization.
   const virtualizer = useVirtualizer<HTMLDivElement, HTMLLIElement, string>({
@@ -41,16 +48,14 @@ export function useVirtualCabinet<T>({ items, getItemKey, columns, pageSize, est
   });
 
   useEffect(() => {
-    if (!scrollElement || !endElement || loadedCount >= items.length) return;
+    if (!scrollElement || !endElement || !hasMore || typeof IntersectionObserver === "undefined") return;
 
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setLoadedLimit((current) => Math.max(current, loadedCount + pageSize));
-      }
+      if (entry.isIntersecting) loadMore();
     }, { root: scrollElement, rootMargin: "0px 0px 160px" });
     observer.observe(endElement);
     return () => observer.disconnect();
-  }, [endElement, items.length, loadedCount, pageSize, scrollElement]);
+  }, [endElement, hasMore, loadedCount, scrollElement]);
 
   function releaseRow(event: FocusEvent<HTMLLIElement>) {
     if (!event.currentTarget.contains(event.relatedTarget)) setFocusedRow(null);

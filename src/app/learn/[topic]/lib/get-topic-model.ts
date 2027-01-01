@@ -1,4 +1,3 @@
-import { locales } from "@/lib/app-config";
 import type { Progress, Vocabulary } from "@/lib/types";
 import { dayDuration, vietnamDateKey } from "@/lib/vietnam-date";
 import { topicHref } from "@/lib/vocabulary-path";
@@ -21,7 +20,7 @@ export function getTopicModel(words: Vocabulary[], progress: Progress[], topicPa
   return { topic, topicHref: topicHref(topic.topic_id), topicWords, learned, studiedWords };
 }
 
-function getWordStatus(progress: Progress | undefined, now: Date, today: number) {
+function getWordStatus(progress: Pick<Progress, "due_at"> | undefined, now: Date, today: number) {
   if (!progress) return { tone: "new", label: "Từ mới" } as const;
   const due = new Date(progress.due_at);
   if (!Number.isFinite(due.getTime())) return { tone: "studied", label: "Đã học" } as const;
@@ -31,11 +30,6 @@ function getWordStatus(progress: Progress | undefined, now: Date, today: number)
   return { tone: "studied", label: days > 0 ? `Ôn sau ${days} ngày` : "Ôn hôm nay" } as const;
 }
 
-export function getTopicWordList(words: Vocabulary[], progress: Progress[], now = new Date()) {
-  const progressById = new Map(progress.map((row) => [row.word_id, row]));
-  const today = Date.parse(vietnamDateKey(now));
-  return words.map(({ id, headword_id, term, part_of_speech, meaning_vi }) => ({
-    id, headword_id, term, part_of_speech, meaning_vi, studied: progressById.has(id), status: getWordStatus(progressById.get(id), now, today),
-  }))
-    .sort((a, b) => a.term.localeCompare(b.term, locales.english));
+export function getTopicWordStatus(dueAt: string | null, now: Date) {
+  return getWordStatus(dueAt === null ? undefined : { due_at: dueAt }, now, Date.parse(vietnamDateKey(now)));
 }

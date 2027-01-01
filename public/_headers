@@ -1,0 +1,3 @@
+# Cloudflare serves static assets directly, before Next.js can apply headers.
+https://sunstone-lexicon-preview.toeic-learning.workers.dev/*
+  X-Robots-Tag: noindex

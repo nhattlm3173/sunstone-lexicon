@@ -1,0 +1,32 @@
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .48rem;
+  margin-block: 0 .65rem;
+  color: var(--text-muted);
+  font-size: .82rem;
+}
+
+.breadcrumbs li:not(:last-child)::after {
+  content: "/";
+  margin-inline-start: .48rem;
+}
+
+.breadcrumbs a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.checks {
+  display: grid;
+  gap: .7rem;
+}
+
+.check summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.check p {
+  margin-block-start: .55rem;
+}

@@ -1,7 +1,9 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useSyncExternalStore, type ReactNode } from "react";
+import { CabinetMessage } from "@/components/cabinet-message";
 import { Layout, List, ListItem } from "@/components/ui/layout";
+import type { CatalogPaging } from "@/lib/catalog-pagination";
 import { useCabinetPhysics } from "./virtual-cabinet/hooks/use-cabinet-physics";
 import { useVirtualCabinet } from "./virtual-cabinet/hooks/use-virtual-cabinet";
 import styles from "./virtual-cabinet.module.css";
@@ -15,17 +17,15 @@ export function CabinetSkeleton({ variant, children }: { variant: "folders" | "w
   );
 }
 
-export function VirtualCabinet<T>({
-  items,
-  getItemKey,
-  renderItem,
-  labelledBy,
-  restorationKey,
-  columns = 1,
-  pageSize = 24,
-  estimateRowHeight = 160,
-  variant = "words",
-}: {
+export function CabinetEmpty({ children }: { children: ReactNode }) {
+  return (
+    <Layout className={styles.cabinet} data-variant="words" data-cabinet-empty="">
+      <Layout className={`${styles.scroller} ${styles.emptyDrawer}`}>{children}</Layout>
+    </Layout>
+  );
+}
+
+type CabinetProps<T> = {
   items: readonly T[];
   getItemKey(item: T): string;
   renderItem(item: T, index: number): ReactNode;
@@ -35,12 +35,46 @@ export function VirtualCabinet<T>({
   pageSize?: number;
   estimateRowHeight?: number;
   variant?: "folders" | "words";
-}) {
+  prerenderAll?: boolean;
+  paging?: CatalogPaging;
+};
+
+const subscribe = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
+
+export function VirtualCabinet<T>(props: CabinetProps<T>) {
+  const hydrated = useSyncExternalStore(subscribe, getClientSnapshot, getServerSnapshot);
+  if (!props.prerenderAll || hydrated) return <InteractiveCabinet {...props} />;
+  const { items, getItemKey, renderItem, labelledBy, columns = 1, variant = "words" } = props;
+  return (
+    <Layout className={styles.cabinet} data-variant={variant} data-columns={columns}>
+      <Layout className={styles.scroller} role="region" aria-labelledby={labelledBy} tabIndex={0}>
+        <List className={styles.staticList} role="list">
+          {items.map((item, index) => <ListItem key={getItemKey(item)} className={styles.cell}>{renderItem(item, index)}</ListItem>)}
+        </List>
+      </Layout>
+    </Layout>
+  );
+}
+
+function InteractiveCabinet<T>({
+  items,
+  getItemKey,
+  renderItem,
+  labelledBy,
+  restorationKey,
+  columns = 1,
+  pageSize = 24,
+  estimateRowHeight = 160,
+  variant = "words",
+  paging,
+}: CabinetProps<T>) {
   const {
     scrollElement, setScrollElement, setEndElement, loadedCount, rows, totalHeight,
     measureRow, focusRow, releaseRow, rememberPosition,
   } = useVirtualCabinet({
-    items, getItemKey, columns, pageSize, estimateRowHeight, restorationKey,
+    items, getItemKey, columns, pageSize, estimateRowHeight, restorationKey, paging,
   });
   useCabinetPhysics(scrollElement, variant);
 
@@ -78,7 +112,7 @@ export function VirtualCabinet<T>({
                       key={getItemKey(item)}
                       className={styles.cell}
                       role="listitem"
-                      aria-setsize={items.length}
+                      aria-setsize={paging?.total ?? items.length}
                       aria-posinset={index + 1}
                     >
                       {renderItem(item, index)}
@@ -89,7 +123,8 @@ export function VirtualCabinet<T>({
             );
           })}
         </List>
-        {loadedCount < items.length && <Layout className={styles.end} ref={setEndElement} aria-hidden="true" />}
+        {paging?.retryPage && <CabinetMessage title="Chưa tải được thêm" hint="Các mục đã tải vẫn ở phía trên." retry={paging.retryPage} />}
+        {(paging ? paging.hasMore : loadedCount < items.length) && <Layout className={styles.end} ref={setEndElement} aria-hidden="true" />}
       </Layout>
     </Layout>
   );

@@ -37,5 +37,9 @@ export function getHomeStats(words: VocabularyPreview[], progress: Progress[]) {
   const supporting = words.find((word) => word.id !== featured?.id && word.topic_id !== featured?.topic_id)
     ?? words.find((word) => word.id !== featured?.id);
   const supportingWord = supporting ? { topic: supporting.topic, term: supporting.term, meaning: supporting.meaning_vi } : undefined;
-  return { wordCount: words.length, learnedCount, dueCount: dueIds.size, accuracy, tickets: getTopicTickets(words, publishedProgress, dueIds), featuredWord, supportingWord };
+  const tickets = getTopicTickets(words, publishedProgress, dueIds);
+  return {
+    wordCount: words.length, learnedCount, dueCount: dueIds.size, accuracy, topicCount: tickets.length,
+    tickets: tickets.slice(0, 5), featuredWord, supportingWord,
+  };
 }

@@ -49,10 +49,10 @@ export function StudyResult({
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2, ease: "easeOut" }}
       >
-        <Heading as="h1" id="session-title" tabIndex={-1} ref={focusAfterChange}>{title}</Heading>
+        <Heading as={demo ? "h2" : "h1"} id="session-title" tabIndex={-1} ref={focusAfterChange}>{title}</Heading>
         {cardsOnly
           ? <Text as="p">Bạn đã xem <Text as="strong">{wordCount}</Text> thẻ từ.</Text>
-          : <Text as="p">Bạn trả lời đúng <Text as="strong">{correctCount}/{wordCount}</Text> từ.</Text>}
+          : <Text as="p">Bạn trả lời đúng <Text as="strong">{correctCount}/{wordCount}</Text> {demo ? "câu" : "từ"}.</Text>}
         {savesProgress && correctCount < wordCount && <Text as="p">Từ chưa nhớ sẽ xuất hiện lại sớm hơn trong phần ôn tập.</Text>}
         {savePending && <Text as="p" role="status">Đang lưu toàn bộ câu trả lời của lượt này.</Text>}
         {saveError && (

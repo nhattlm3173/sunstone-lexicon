@@ -2,23 +2,40 @@ import { notFound, redirect } from "next/navigation";
 import { FocusedStudyView } from "@/components/focused-study-view";
 import { getQuizSessionOptions } from "@/components/study-session/lib/get-quiz-session-options";
 import { studyConfig } from "@/lib/app-config";
+import { getViewer } from "@/lib/auth/server";
 import { getQuizVocabulary, getReviewWords, getWordVocabulary, requireUser } from "@/lib/data";
+import { privateMetadata } from "@/lib/seo";
 import { wordProfileHref } from "@/lib/vocabulary-path";
 import { CachedWord } from "./components/word-profile";
 import { getWordDetails } from "./lib/get-word-profile-model";
 
 export const dynamic = "force-dynamic";
 
-export default async function WordPage({ params, searchParams }: {
+type WordProps = {
   params: Promise<{ wordId: string }>;
   searchParams: Promise<{ mode?: string | string[]; sense?: string | string[] }>;
-}) {
+};
+
+function findWord(words: Awaited<ReturnType<typeof getWordVocabulary>>, lookupId: string, sense: string | string[] | undefined) {
+  const siblings = words.filter(({ headword_id }) => headword_id === lookupId);
+  return siblings.find(({ id }) => id === sense) ?? siblings[0] ?? words.find(({ id }) => id === lookupId);
+}
+
+export async function generateMetadata({ params, searchParams }: WordProps) {
+  const [{ wordId }, { mode, sense }, { context, user }] = await Promise.all([params, searchParams, getViewer()]);
+  if (!context || !user) return privateMetadata("Chi tiết từ vựng");
+  const lookupId = wordId.toLowerCase();
+  const word = findWord(await getWordVocabulary(context.db, lookupId), lookupId, sense);
+  if (!word) return privateMetadata("Không tìm thấy từ");
+  return privateMetadata(mode === "quiz" ? `Luyện các nghĩa của ${word.term}` : `${word.term} · Nghĩa và ví dụ`);
+}
+
+export default async function WordPage({ params, searchParams }: WordProps) {
   const [{ wordId }, { mode, sense }] = await Promise.all([params, searchParams]);
   const { db, user } = await requireUser();
   const lookupId = wordId.toLowerCase();
   const words = await getWordVocabulary(db, lookupId);
-  const siblings = words.filter(({ headword_id }) => headword_id === lookupId);
-  const word = siblings.find(({ id }) => id === sense) ?? siblings[0] ?? words.find(({ id }) => id === lookupId);
+  const word = findWord(words, lookupId, sense);
   if (!word) notFound();
 
   const details = getWordDetails(word, words);

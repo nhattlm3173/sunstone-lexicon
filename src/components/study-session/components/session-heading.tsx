@@ -9,16 +9,17 @@ type Props = {
   position: number;
   wordCount: number;
   progress: number;
+  unit: "Từ" | "Thẻ";
   bookmark?: { marked: boolean; pending: boolean; error: boolean; toggle: () => void };
 };
 
-export function SessionHeading({ title, position, wordCount, progress, bookmark }: Props) {
+export function SessionHeading({ title, position, wordCount, progress, unit, bookmark }: Props) {
   return (
     <Layout className="session-context">
       <Layout className="session-heading">
-        <Heading as="h1" id="session-title">{title}</Heading>
+        <Heading as={unit === "Thẻ" ? "h2" : "h1"} id="session-title">{title}</Heading>
         <Layout className="session-heading-actions">
-          <Text className="session-count">Từ {position} / {wordCount}</Text>
+          <Text className="session-count">{unit} {position} / {wordCount}</Text>
           {bookmark && (
             <Button
               variant="ghost"
