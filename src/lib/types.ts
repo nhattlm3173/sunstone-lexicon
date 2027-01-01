@@ -1,8 +1,8 @@
-import type { ReviewWordReason } from "@/lib/study-schema";
+import type { ReviewWordReason } from '@/lib/study-schema';
 
-export type { ReviewWordReason, StudyAnswer } from "@/lib/study-schema";
+export type { ReviewWordReason, StudyAnswer } from '@/lib/study-schema';
 
-export type Level = "basic" | "intermediate" | "advanced" | "unrated";
+export type Level = 'basic' | 'intermediate' | 'advanced' | 'unrated';
 
 export type Vocabulary = {
   id: string;
@@ -42,8 +42,8 @@ export type ReviewWord = {
 };
 
 export const levelLabel: Record<Level, string> = {
-  basic: "Cơ bản",
-  intermediate: "Trung cấp",
-  advanced: "Nâng cao",
-  unrated: "Chưa phân mức",
+  basic: 'Cơ bản',
+  intermediate: 'Trung cấp',
+  advanced: 'Nâng cao',
+  unrated: 'Chưa phân mức',
 };

@@ -1,4 +1,4 @@
-import { Text } from "@/components/ui/typography";
+import { Text } from '@/components/ui/typography';
 
 export function PaperStapler() {
   return (

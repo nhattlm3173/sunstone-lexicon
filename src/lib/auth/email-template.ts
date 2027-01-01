@@ -1,22 +1,24 @@
-import { authConfig, locales, siteConfig } from "@/lib/app-config";
-import { emailColors } from "./email-colors.generated";
+import { authConfig, locales, siteConfig } from '@/lib/app-config';
+import { emailColors } from './email-colors.generated';
 
 const emailCopy = {
   verification: {
-    subject: "Xác minh email của bạn",
-    tab: "Đăng ký",
-    title: "Xác minh email",
-    description: "Xác nhận địa chỉ email này để mở sổ từ vựng và lưu tiến độ học của bạn.",
-    action: "Xác minh email",
-    footer: "Nếu bạn không tạo tài khoản này, bạn có thể bỏ qua email.",
+    subject: 'Xác minh email của bạn',
+    tab: 'Đăng ký',
+    title: 'Xác minh email',
+    description:
+      'Xác nhận địa chỉ email này để mở sổ từ vựng và lưu tiến độ học của bạn.',
+    action: 'Xác minh email',
+    footer: 'Nếu bạn không tạo tài khoản này, bạn có thể bỏ qua email.',
   },
   recovery: {
-    subject: "Đặt lại mật khẩu của bạn",
-    tab: "Bảo mật",
-    title: "Đặt lại mật khẩu",
-    description: "Bạn vừa yêu cầu đặt lại mật khẩu cho tài khoản. Dùng liên kết bên dưới để tạo mật khẩu mới.",
-    action: "Tạo mật khẩu mới",
-    footer: "Nếu bạn không yêu cầu đặt lại mật khẩu, bạn có thể bỏ qua email.",
+    subject: 'Đặt lại mật khẩu của bạn',
+    tab: 'Bảo mật',
+    title: 'Đặt lại mật khẩu',
+    description:
+      'Bạn vừa yêu cầu đặt lại mật khẩu cho tài khoản. Dùng liên kết bên dưới để tạo mật khẩu mới.',
+    action: 'Tạo mật khẩu mới',
+    footer: 'Nếu bạn không yêu cầu đặt lại mật khẩu, bạn có thể bỏ qua email.',
   },
 } as const;
 
@@ -24,11 +26,11 @@ export type AuthEmailKind = keyof typeof emailCopy;
 
 function escapeHtml(value: string) {
   return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
 }
 
 export function renderAuthEmail(kind: AuthEmailKind, actionUrl: string) {
@@ -36,10 +38,11 @@ export function renderAuthEmail(kind: AuthEmailKind, actionUrl: string) {
   const name = escapeHtml(siteConfig.name);
   const link = escapeHtml(actionUrl);
   const expiry = `Liên kết có hiệu lực trong ${authConfig.emailLinkExpiresInSeconds / 60} phút.`;
-  const font = "Arial, Helvetica, sans-serif";
+  const font = 'Arial, Helvetica, sans-serif';
   const { light, dark } = emailColors;
-  const folder = kind === "verification" ? "action" : "peach";
-  const table = 'role="presentation" cellspacing="0" cellpadding="0" border="0"';
+  const folder = kind === 'verification' ? 'action' : 'peach';
+  const table =
+    'role="presentation" cellspacing="0" cellpadding="0" border="0"';
 
   return {
     subject: `${copy.subject} · ${siteConfig.name}`,

@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { useReducedMotion } from "motion/react";
-import * as m from "motion/react-m";
-import type { ComponentProps } from "react";
-import { AppLink } from "@/components/app-link";
+import { useReducedMotion } from 'motion/react';
+import * as m from 'motion/react-m';
+import type { ComponentProps } from 'react';
+import { AppLink } from '@/components/app-link';
 
 const AnimatedAppLink = m.create(AppLink);
 const revealStart = { opacity: 0.86, y: 10 };
@@ -18,12 +18,15 @@ export function MotionMain(props: ComponentProps<typeof m.main>) {
       data-motion-entry=""
       initial={revealStart}
       animate={revealEnd}
-      transition={{ duration: reducedMotion ? 0 : 0.28, ease: "easeOut" }}
+      transition={{ duration: reducedMotion ? 0 : 0.28, ease: 'easeOut' }}
     />
   );
 }
 
-export function MotionListContent({ index, ...props }: ComponentProps<typeof m.div> & { index: number }) {
+export function MotionListContent({
+  index,
+  ...props
+}: ComponentProps<typeof m.div> & { index: number }) {
   const reducedMotion = useReducedMotion();
 
   return (
@@ -34,7 +37,11 @@ export function MotionListContent({ index, ...props }: ComponentProps<typeof m.d
       animate={reducedMotion ? revealEnd : undefined}
       whileInView={reducedMotion ? undefined : revealEnd}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: reducedMotion ? 0 : 0.3, delay: reducedMotion ? 0 : Math.min(index, 4) * 0.045, ease: "easeOut" }}
+      transition={{
+        duration: reducedMotion ? 0 : 0.3,
+        delay: reducedMotion ? 0 : Math.min(index, 4) * 0.045,
+        ease: 'easeOut',
+      }}
     />
   );
 }
@@ -48,7 +55,7 @@ export function MotionLink(props: ComponentProps<typeof AnimatedAppLink>) {
       tabIndex={props.tabIndex ?? 0}
       whileHover={reducedMotion ? undefined : { y: -3 }}
       whileTap={reducedMotion ? undefined : { scale: 0.98 }}
-      transition={{ duration: 0.16, ease: "easeOut" }}
+      transition={{ duration: 0.16, ease: 'easeOut' }}
     />
   );
 }

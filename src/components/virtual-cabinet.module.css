@@ -1,20 +1,23 @@
 .cabinet {
   --state-foreground: var(--inverse-foreground);
-  --rim: clamp(.42rem, 1.3vw, .75rem);
-  --virtual-list-column-gap: clamp(.55rem, 1.4vw, .95rem);
-  --virtual-list-inline-padding: clamp(.55rem, 1.6vw, 1.1rem);
+  --rim: clamp(0.42rem, 1.3vw, 0.75rem);
+  --virtual-list-column-gap: clamp(0.55rem, 1.4vw, 0.95rem);
+  --virtual-list-inline-padding: clamp(0.55rem, 1.6vw, 1.1rem);
   position: relative;
   width: 100%;
   padding: var(--rim) var(--rim) 2.1rem;
   border: 2px solid var(--ink);
-  border-radius: calc(var(--rim) + .8rem);
+  border-radius: calc(var(--rim) + 0.8rem);
   background: var(--cabinet-surface);
-  box-shadow: inset 0 3px color-mix(in srgb, var(--inverse-foreground) 25%, transparent), 0 3px var(--ink);
+  box-shadow:
+    inset 0 3px color-mix(in srgb, var(--inverse-foreground) 25%, transparent),
+    0 3px var(--ink);
 }
 
 /* The drawer front stays put while the files move behind it. */
-.cabinet::before, .cabinet::after {
-  content: "";
+.cabinet::before,
+.cabinet::after {
+  content: '';
   position: absolute;
   z-index: 1;
   pointer-events: none;
@@ -23,21 +26,27 @@
   inset: auto -2px -2px;
   height: 2.35rem;
   border: 2px solid var(--ink);
-  border-radius: .45rem .45rem calc(var(--rim) + .8rem) calc(var(--rim) + .8rem);
+  border-radius: 0.45rem 0.45rem calc(var(--rim) + 0.8rem)
+    calc(var(--rim) + 0.8rem);
   background: var(--cabinet-surface);
-  box-shadow: inset 0 3px color-mix(in srgb, var(--inverse-foreground) 25%, transparent);
+  box-shadow: inset 0 3px
+    color-mix(in srgb, var(--inverse-foreground) 25%, transparent);
 }
 .cabinet::after {
   width: clamp(5rem, 24%, 8rem);
-  height: .9rem;
-  bottom: .61rem;
+  height: 0.9rem;
+  bottom: 0.61rem;
   left: 50%;
   transform: translateX(-50%);
   border: 2px solid var(--ink);
   border-radius: 1rem;
   background:
-    radial-gradient(circle at .46rem 50%, var(--ink) 1.4px, transparent 1.7px),
-    radial-gradient(circle at calc(100% - .46rem) 50%, var(--ink) 1.4px, transparent 1.7px),
+    radial-gradient(circle at 0.46rem 50%, var(--ink) 1.4px, transparent 1.7px),
+    radial-gradient(
+      circle at calc(100% - 0.46rem) 50%,
+      var(--ink) 1.4px,
+      transparent 1.7px
+    ),
     var(--cabinet-handle);
   box-shadow: 0 2px var(--ink);
 }
@@ -48,11 +57,11 @@
   position: relative;
   min-width: 0;
   max-block-size: clamp(13rem, 58svh, 37rem);
-  padding-block: .95rem 1.4rem;
+  padding-block: 0.95rem 1.4rem;
   overflow: hidden auto;
   overscroll-behavior-y: contain;
   border: 2px solid var(--ink);
-  border-radius: .8rem;
+  border-radius: 0.8rem;
   background: var(--cabinet-inner);
   box-shadow: inset 0 5px var(--cabinet-inner-shadow);
 }
@@ -63,7 +72,7 @@
 }
 
 /* Let the files cross the rim from either side, then slide behind the drawer front. */
-[data-filing] .cabinet[data-variant="folders"] .scroller {
+[data-filing] .cabinet[data-variant='folders'] .scroller {
   overflow: visible;
   clip-path: inset(-100vh -100vw 2px);
   padding-inline-end: var(--filing-gutter);
@@ -71,8 +80,12 @@
 
 @media (max-width: 720px) {
   /* Leave the drawer pull above the fixed workspace tabs on phone screens. */
-  .cabinet[data-variant="folders"] .scroller {
-    max-block-size: clamp(14rem, 100svh - 23.25rem - var(--workspace-footer-space, 68px), 37rem);
+  .cabinet[data-variant='folders'] .scroller {
+    max-block-size: clamp(
+      14rem,
+      100svh - 23.25rem - var(--workspace-footer-space, 68px),
+      37rem
+    );
   }
 }
 
@@ -85,7 +98,7 @@
 
 .placeholder {
   overflow: clip;
-  filter: saturate(.68);
+  filter: saturate(0.68);
 }
 
 .emptyDrawer {
@@ -95,18 +108,23 @@
   min-height: clamp(14rem, 34vw, 18rem);
   max-block-size: none;
   overflow: visible;
-  padding: 1.25rem .8rem 1.65rem;
-  background: color-mix(in srgb, var(--cabinet-inner) 64%, var(--inverse-surface));
+  padding: 1.25rem 0.8rem 1.65rem;
+  background: color-mix(
+    in srgb,
+    var(--cabinet-inner) 64%,
+    var(--inverse-surface)
+  );
 }
 
-.placeholder, .staticList {
+.placeholder,
+.staticList {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   padding-inline: var(--virtual-list-inline-padding);
   column-gap: var(--virtual-list-column-gap);
 }
 
-.cabinet[data-columns="2"] :is(.placeholder, .staticList) {
+.cabinet[data-columns='2'] :is(.placeholder, .staticList) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -117,6 +135,5 @@
   transform-origin: 50% 90%;
   transform: perspective(950px)
     translateY(calc(var(--drift, 0px) - var(--lift, 0px)))
-    rotateX(var(--pitch, 0deg))
-    rotate(var(--rock, 0deg));
+    rotateX(var(--pitch, 0deg)) rotate(var(--rock, 0deg));
 }

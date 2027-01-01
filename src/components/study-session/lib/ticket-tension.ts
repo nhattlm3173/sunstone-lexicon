@@ -47,8 +47,10 @@ export function createTicketTension() {
       lift += liftVelocity * dt;
     }
 
-    const moving = Math.abs(velocity) + Math.abs(liftVelocity) > 0.6 ||
-      Math.abs(frontForce) > 70 || Math.abs(lipForce) > 70;
+    const moving =
+      Math.abs(velocity) + Math.abs(liftVelocity) > 0.6 ||
+      Math.abs(frontForce) > 70 ||
+      Math.abs(lipForce) > 70;
     return {
       lag: Math.max(0, Math.min(24, target - front)),
       lift: Math.max(-2, Math.min(12, lift)),

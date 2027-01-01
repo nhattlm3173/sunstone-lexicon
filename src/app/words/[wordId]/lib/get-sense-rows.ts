@@ -1,5 +1,5 @@
-import { partLabel } from "@/lib/part-of-speech";
-import type { Vocabulary } from "@/lib/types";
+import { partLabel } from '@/lib/part-of-speech';
+import type { Vocabulary } from '@/lib/types';
 
 export function getSenseRows(senses: readonly Vocabulary[]) {
   const groups = new Map<string, Vocabulary[]>();
@@ -9,8 +9,10 @@ export function getSenseRows(senses: readonly Vocabulary[]) {
     group.push(sense);
     groups.set(part, group);
   }
-  return Array.from(groups).flatMap(([part, entries]) => entries.map((sense, index) => ({
-    sense,
-    heading: index === 0 ? partLabel(part) : undefined,
-  })));
+  return Array.from(groups).flatMap(([part, entries]) =>
+    entries.map((sense, index) => ({
+      sense,
+      heading: index === 0 ? partLabel(part) : undefined,
+    })),
+  );
 }

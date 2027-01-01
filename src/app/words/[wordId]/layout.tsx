@@ -1,8 +1,11 @@
-import type { ReactNode } from "react";
-import { notFound } from "next/navigation";
-import { getWordVocabulary, requireUser } from "@/lib/data";
+import type { ReactNode } from 'react';
+import { notFound } from 'next/navigation';
+import { getWordVocabulary, requireUser } from '@/lib/data';
 
-export default async function WordLayout({ children, params }: {
+export default async function WordLayout({
+  children,
+  params,
+}: {
   children: ReactNode;
   params: Promise<{ wordId: string }>;
 }) {

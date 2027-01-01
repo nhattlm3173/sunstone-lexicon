@@ -1,5 +1,5 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps } from 'react';
 
-export function Anchor(props: ComponentProps<"a">) {
+export function Anchor(props: ComponentProps<'a'>) {
   return <a {...props} />;
 }

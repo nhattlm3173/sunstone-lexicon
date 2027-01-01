@@ -1,10 +1,15 @@
-.main { display: grid; align-content: start; gap: clamp(1.15rem, 2.6vw, 1.75rem); }
+.main {
+  display: grid;
+  align-content: start;
+  gap: clamp(1.15rem, 2.6vw, 1.75rem);
+}
 
 .hero {
   display: grid;
   gap: clamp(1rem, 2.6vw, 1.45rem);
   padding: clamp(1rem, 4vw, 2.2rem);
-  box-shadow: 0 .7rem 1.55rem color-mix(in srgb, var(--shadow-color) 13%, transparent);
+  box-shadow: 0 0.7rem 1.55rem
+    color-mix(in srgb, var(--shadow-color) 13%, transparent);
 }
 
 .heroHeader {
@@ -12,36 +17,45 @@
   align-items: end;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: .85rem 1.1rem;
+  gap: 0.85rem 1.1rem;
 }
 
-.heroCopy { min-width: 0; display: grid; gap: .42rem; }
+.heroCopy {
+  min-width: 0;
+  display: grid;
+  gap: 0.42rem;
+}
 .heroCopy h1 {
   max-width: 21ch;
   margin: 0;
   font-size: clamp(1.7rem, 6.2vw, 3.2rem);
   line-height: 1.06;
 }
-.heroCopy p { margin: 0; color: var(--inverse-muted); font-size: .9rem; }
+.heroCopy p {
+  margin: 0;
+  color: var(--inverse-muted);
+  font-size: 0.9rem;
+}
 .heroKicker {
   display: flex;
   align-items: center;
-  gap: .4rem;
+  gap: 0.4rem;
   width: fit-content;
   color: var(--inverse-accent);
-  font-size: .75rem;
+  font-size: 0.75rem;
   font-weight: 750;
 }
 
 .calendar {
   min-width: 0;
-  padding-top: .8rem;
-  border-top: 1px dashed color-mix(in srgb, var(--inverse-foreground) 33%, transparent);
+  padding-top: 0.8rem;
+  border-top: 1px dashed
+    color-mix(in srgb, var(--inverse-foreground) 33%, transparent);
 }
 .days {
   --virtual-list-columns: 7;
-  --virtual-list-row-gap: .4rem;
-  --virtual-list-column-gap: .16rem;
+  --virtual-list-row-gap: 0.4rem;
+  --virtual-list-column-gap: 0.16rem;
   display: grid;
   grid-template-columns: repeat(var(--virtual-list-columns), minmax(0, 1fr));
   gap: var(--virtual-list-row-gap) var(--virtual-list-column-gap);
@@ -49,26 +63,36 @@
   margin: 0;
   list-style: none;
 }
-.days > [role="list"] { grid-column: 1 / -1; }
+.days > [role='list'] {
+  grid-column: 1 / -1;
+}
 .day {
   display: grid;
   justify-items: center;
   min-width: 0;
-  padding: .27rem .08rem;
+  padding: 0.27rem 0.08rem;
   border: 1px solid transparent;
-  border-radius: .65rem;
+  border-radius: 0.65rem;
   color: var(--inverse-muted);
-  font-size: clamp(.6rem, 2.4vw, .77rem);
+  font-size: clamp(0.6rem, 2.4vw, 0.77rem);
   line-height: 1.12;
   text-align: center;
 }
-.day[data-today="true"] {
+.day[data-today='true'] {
   border-color: color-mix(in srgb, var(--inverse-accent) 60%, transparent);
   background: color-mix(in srgb, var(--inverse-accent) 11%, transparent);
   color: var(--inverse-accent);
 }
-.dayCount { min-height: 1em; color: var(--inverse-muted); font-weight: 550; font-variant-numeric: tabular-nums; }
-.day[data-due="true"] .dayCount { color: currentColor; font-weight: 800; }
+.dayCount {
+  min-height: 1em;
+  color: var(--inverse-muted);
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.day[data-due='true'] .dayCount {
+  color: currentColor;
+  font-weight: 800;
+}
 .staples {
   display: flex;
   flex-direction: column;
@@ -77,57 +101,90 @@
   gap: 2px;
   width: min(100%, 1.15rem);
   height: 2.38rem;
-  padding-bottom: .13rem;
-  margin: .22rem 0 .28rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--inverse-foreground) 27%, transparent);
+  padding-bottom: 0.13rem;
+  margin: 0.22rem 0 0.28rem;
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--inverse-foreground) 27%, transparent);
 }
 .staple {
   width: 91%;
-  height: .34rem;
+  height: 0.34rem;
   flex: none;
   border: 2px solid currentColor;
   border-bottom: 0;
-  border-radius: .22rem .22rem .08rem .08rem;
+  border-radius: 0.22rem 0.22rem 0.08rem 0.08rem;
 }
-.dayLabel { display: grid; justify-items: center; gap: .21rem; color: var(--inverse-muted); }
-.dayLabel strong { color: var(--inverse-foreground); font-variant-numeric: tabular-nums; }
-.day[data-today="true"] .dayLabel, .day[data-today="true"] .dayLabel strong { color: var(--inverse-accent); }
-.calendarNote { margin: .75rem 0 0; color: var(--inverse-muted); font-size: .75rem; }
+.dayLabel {
+  display: grid;
+  justify-items: center;
+  gap: 0.21rem;
+  color: var(--inverse-muted);
+}
+.dayLabel strong {
+  color: var(--inverse-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.day[data-today='true'] .dayLabel,
+.day[data-today='true'] .dayLabel strong {
+  color: var(--inverse-accent);
+}
+.calendarNote {
+  margin: 0.75rem 0 0;
+  color: var(--inverse-muted);
+  font-size: 0.75rem;
+}
 
-.stack { display: grid; gap: 1.4rem; padding-top: .5rem; }
-.panel { min-width: 0; }
+.stack {
+  display: grid;
+  gap: 1.4rem;
+  padding-top: 0.5rem;
+}
+.panel {
+  min-width: 0;
+}
 .panelHeading {
   display: flex;
   align-items: end;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: .7rem 1rem;
+  gap: 0.7rem 1rem;
 }
-.panelHeading h2 { margin: 0; font-size: clamp(1.35rem, 4.1vw, 1.95rem); }
-.panelHeading p { margin: .3rem 0 0; color: var(--text-muted); font-size: .875rem; }
+.panelHeading h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 4.1vw, 1.95rem);
+}
+.panelHeading p {
+  margin: 0.3rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
 .icon {
   width: 2.35rem;
   height: 2.35rem;
-  margin-bottom: .55rem;
+  margin-bottom: 0.55rem;
   background: color-mix(in srgb, var(--card) 53%, transparent);
 }
-.queueDrawer, .confusionFolder {
+.queueDrawer,
+.confusionFolder {
   position: relative;
   isolation: isolate;
   border-color: var(--review-panel-border);
-  box-shadow: 0 .33rem 0 var(--review-panel-edge), 0 .68rem 1.15rem color-mix(in srgb, var(--shadow-color) 9%, transparent);
+  box-shadow:
+    0 0.33rem 0 var(--review-panel-edge),
+    0 0.68rem 1.15rem color-mix(in srgb, var(--shadow-color) 9%, transparent);
 }
-.queueDrawer::before, .confusionFolder::before {
-  content: "";
+.queueDrawer::before,
+.confusionFolder::before {
+  content: '';
   position: absolute;
   z-index: -1;
-  top: -.57rem;
-  left: clamp(.85rem, 4vw, 2rem);
+  top: -0.57rem;
+  left: clamp(0.85rem, 4vw, 2rem);
   width: min(37%, 7rem);
   height: 1.1rem;
   border: 1px solid var(--review-panel-border);
   border-bottom: 0;
-  border-radius: .56rem .56rem 0 0;
+  border-radius: 0.56rem 0.56rem 0 0;
   background-color: inherit;
 }
 .queueDrawer {
@@ -135,16 +192,20 @@
   --review-panel-edge: var(--line);
   --paper-surface-color: var(--accent);
 }
-.queueDrawer .icon { color: var(--primary); }
+.queueDrawer .icon {
+  color: var(--primary);
+}
 
 .confusionFolder {
   --review-panel-border: var(--folder-peach-border);
   --review-panel-edge: var(--folder-peach-edge);
 }
-.confusionFolder .icon { background: color-mix(in srgb, var(--paper-detail) 65%, transparent); }
+.confusionFolder .icon {
+  background: color-mix(in srgb, var(--paper-detail) 65%, transparent);
+}
 .queueAction {
   border-color: var(--input);
-  border-radius: .75rem;
+  border-radius: 0.75rem;
   background: var(--card);
   color: var(--primary);
 }
@@ -159,18 +220,25 @@
   max-height: 55svh;
   overflow-y: auto;
   overscroll-behavior: contain;
-  margin: .65rem -.3rem 0;
-  padding: .3rem;
+  margin: 0.65rem -0.3rem 0;
+  padding: 0.3rem;
 }
-.pairShelf > [role="list"] { --virtual-list-row-gap: .9rem; --virtual-list-column-gap: .9rem; }
+.pairShelf > [role='list'] {
+  --virtual-list-row-gap: 0.9rem;
+  --virtual-list-column-gap: 0.9rem;
+}
 @container (min-width: 44.9rem) {
-  .pairShelf > [role="list"] { --virtual-list-columns: 2; }
+  .pairShelf > [role='list'] {
+    --virtual-list-columns: 2;
+  }
 }
-.pairShelf > [role="list"] { margin-bottom: .2rem; }
+.pairShelf > [role='list'] {
+  margin-bottom: 0.2rem;
+}
 .pairs {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-  gap: .9rem;
+  gap: 0.9rem;
   list-style: none;
   padding: 0;
   margin: 0;
@@ -183,31 +251,72 @@
   gap: 0;
   padding: 0;
   border: 1px solid var(--folder-peach-border);
-  border-radius: .8rem;
+  border-radius: 0.8rem;
   background: var(--paper-stock);
   box-shadow: 0 3px var(--review-panel-edge);
   color: var(--ink);
 }
-.pairWord { display: grid; align-content: start; gap: .3rem; padding: .9rem; overflow-wrap: anywhere; }
-.pairWord + .pairWord { border-left: 1px dashed var(--folder-peach-border); }
-.pairWord strong { font-size: clamp(1rem, 3vw, 1.25rem); font-weight: 800; }
-.pairWord > span { color: var(--text-muted); font-size: .86rem; }
-.pairFooter, .pairFooter strong { display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; }
+.pairWord {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  padding: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.pairWord + .pairWord {
+  border-left: 1px dashed var(--folder-peach-border);
+}
+.pairWord strong {
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  font-weight: 800;
+}
+.pairWord > span {
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+.pairFooter,
+.pairFooter strong {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
 .pairFooter {
   grid-column: 1 / -1;
   align-self: end;
   justify-content: space-between;
-  padding: .6rem .9rem;
+  padding: 0.6rem 0.9rem;
   border-top: 1px dashed var(--folder-peach-border);
   color: var(--primary);
 }
-.pairFooter small { color: var(--text-muted); font-size: .78rem; }
-.pairLink:hover .pairFooter strong { text-decoration: underline; }
-.practicePanel { box-shadow: 0 .32rem .85rem color-mix(in srgb, var(--shadow-color) 5%, transparent); }
-.practiceActions { display: flex; flex-wrap: wrap; align-items: center; gap: .42rem 1rem; }
+.pairFooter small {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+.pairLink:hover .pairFooter strong {
+  text-decoration: underline;
+}
+.practicePanel {
+  box-shadow: 0 0.32rem 0.85rem
+    color-mix(in srgb, var(--shadow-color) 5%, transparent);
+}
+.practiceActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem 1rem;
+}
 
 @media (min-width: 720px) {
-  .days { --virtual-list-columns: var(--review-calendar-days); --virtual-list-row-gap: .45rem; --virtual-list-column-gap: .45rem; }
-  .day { padding: .38rem; }
-  .stack { gap: 1.55rem; }
+  .days {
+    --virtual-list-columns: var(--review-calendar-days);
+    --virtual-list-row-gap: 0.45rem;
+    --virtual-list-column-gap: 0.45rem;
+  }
+  .day {
+    padding: 0.38rem;
+  }
+  .stack {
+    gap: 1.55rem;
+  }
 }

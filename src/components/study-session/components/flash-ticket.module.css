@@ -1,26 +1,55 @@
 .ticket {
   --ticket-radius: 1.45rem;
   --answer-height: 9.375rem;
-  --notch-inner: .57rem;
-  --notch-outer: .63rem;
+  --notch-inner: 0.57rem;
+  --notch-outer: 0.63rem;
   --paper-fibers:
-    radial-gradient(ellipse at 26% 38%, color-mix(in srgb, var(--ticket-fiber) 8%, transparent), transparent .8px) 0 0 / 11px 13px,
-    radial-gradient(ellipse at 64% 71%, color-mix(in srgb, var(--ticket-fiber) 7%, transparent), transparent 1px) 2px 4px / 17px 19px,
-    radial-gradient(ellipse at 52% 61%, color-mix(in srgb, var(--ticket-highlight) 45%, transparent), transparent .9px) 1px 2px / 7px 11px;
+    radial-gradient(
+        ellipse at 26% 38%,
+        color-mix(in srgb, var(--ticket-fiber) 8%, transparent),
+        transparent 0.8px
+      )
+      0 0 / 11px 13px,
+    radial-gradient(
+        ellipse at 64% 71%,
+        color-mix(in srgb, var(--ticket-fiber) 7%, transparent),
+        transparent 1px
+      )
+      2px 4px / 17px 19px,
+    radial-gradient(
+        ellipse at 52% 61%,
+        color-mix(in srgb, var(--ticket-highlight) 45%, transparent),
+        transparent 0.9px
+      )
+      1px 2px / 7px 11px;
   --scratch-shadow: color-mix(in srgb, var(--ticket-fiber) 20%, transparent);
-  --scratch-highlight: color-mix(in srgb, var(--ticket-highlight) 80%, transparent);
+  --scratch-highlight: color-mix(
+    in srgb,
+    var(--ticket-highlight) 80%,
+    transparent
+  );
   width: min(100%, 34rem);
   margin-inline: auto;
   border-radius: var(--ticket-radius);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--shadow-color) 19%, transparent), 0 7px 16px color-mix(in srgb, var(--shadow-color) 22%, transparent);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--shadow-color) 19%, transparent),
+    0 7px 16px color-mix(in srgb, var(--shadow-color) 22%, transparent);
   overflow-wrap: anywhere;
 }
 
 .upper,
 .surface {
   mask-image:
-    radial-gradient(circle at left var(--notch-edge), transparent var(--notch-inner), var(--foreground) var(--notch-outer)),
-    radial-gradient(circle at right var(--notch-edge), transparent var(--notch-inner), var(--foreground) var(--notch-outer));
+    radial-gradient(
+      circle at left var(--notch-edge),
+      transparent var(--notch-inner),
+      var(--foreground) var(--notch-outer)
+    ),
+    radial-gradient(
+      circle at right var(--notch-edge),
+      transparent var(--notch-inner),
+      var(--foreground) var(--notch-outer)
+    );
   mask-composite: intersect;
 }
 
@@ -29,46 +58,67 @@
   position: relative;
   display: grid;
   grid-template-rows: auto 1fr;
-  gap: .85rem;
+  gap: 0.85rem;
   min-height: clamp(10.5rem, 42vw, 14.375rem);
   padding: clamp(1rem, 4vw, 1.65rem) clamp(1.2rem, 5vw, 2rem);
   border-radius: var(--ticket-radius) var(--ticket-radius) 0 0;
   background:
-    linear-gradient(171deg, transparent 37%, var(--scratch-shadow) 48% 53%, var(--scratch-highlight) 58%, transparent 68%) 92% 76% / 1.9rem .36rem no-repeat,
-    linear-gradient(160deg, transparent 32%, var(--scratch-shadow) 46% 52%, transparent 62%) 9% 86% / .85rem .32rem no-repeat,
+    linear-gradient(
+        171deg,
+        transparent 37%,
+        var(--scratch-shadow) 48% 53%,
+        var(--scratch-highlight) 58%,
+        transparent 68%
+      )
+      92% 76% / 1.9rem 0.36rem no-repeat,
+    linear-gradient(
+        160deg,
+        transparent 32%,
+        var(--scratch-shadow) 46% 52%,
+        transparent 62%
+      )
+      9% 86% / 0.85rem 0.32rem no-repeat,
     var(--paper-fibers),
-    linear-gradient(151deg, var(--ticket-surface) 0%, var(--ticket-surface) 49%, color-mix(in srgb, var(--ticket-surface) 73%, var(--ticket-back)) 100%);
+    linear-gradient(
+      151deg,
+      var(--ticket-surface) 0%,
+      var(--ticket-surface) 49%,
+      color-mix(in srgb, var(--ticket-surface) 73%, var(--ticket-back)) 100%
+    );
   box-shadow: inset 0 1px 0 var(--ticket-highlight);
 }
 
 .metadata {
   display: flex;
   flex-wrap: wrap;
-  gap: .4rem;
+  gap: 0.4rem;
 }
 
-.metadata [data-slot="badge"] {
+.metadata [data-slot='badge'] {
   height: auto;
   min-height: 1.25rem;
   max-width: 100%;
-  border-radius: .45rem;
+  border-radius: 0.45rem;
   white-space: normal;
 }
 
-.prompt { align-self: center; text-align: center; }
+.prompt {
+  align-self: center;
+  text-align: center;
+}
 
 .term {
   margin: 0;
   font-size: clamp(2.15rem, 8vw, 4.4rem);
   font-weight: 900;
   line-height: 1.04;
-  letter-spacing: -.065em;
+  letter-spacing: -0.065em;
 }
 
 .ipa {
-  margin: .5rem 0 0;
+  margin: 0.5rem 0 0;
   color: var(--text-muted);
-  font-size: .95rem;
+  font-size: 0.95rem;
 }
 
 .lower {
@@ -84,7 +134,13 @@
   position: relative;
   overflow: hidden;
   border-radius: inherit;
-  background: var(--paper-fibers), linear-gradient(90deg, var(--ticket-surface), color-mix(in srgb, var(--ticket-surface) 73%, var(--ticket-back)));
+  background:
+    var(--paper-fibers),
+    linear-gradient(
+      90deg,
+      var(--ticket-surface),
+      color-mix(in srgb, var(--ticket-surface) 73%, var(--ticket-back))
+    );
 }
 
 .tearButton {
@@ -101,8 +157,13 @@
   touch-action: pan-y;
 }
 
-.tearButton:hover { background: transparent; }
-.tearButton:focus-visible { outline: 2px solid var(--link-hover); outline-offset: -4px; }
+.tearButton:hover {
+  background: transparent;
+}
+.tearButton:focus-visible {
+  outline: 2px solid var(--link-hover);
+  outline-offset: -4px;
+}
 
 .cornerTarget,
 .cornerMark {
@@ -111,11 +172,17 @@
   left: 0;
 }
 
-.cornerTarget[data-corner$="right"],
-.cornerMark[data-corner$="right"] { left: auto; right: 0; }
+.cornerTarget[data-corner$='right'],
+.cornerMark[data-corner$='right'] {
+  left: auto;
+  right: 0;
+}
 
-.cornerTarget[data-corner^="bottom"],
-.cornerMark[data-corner^="bottom"] { top: auto; bottom: 0; }
+.cornerTarget[data-corner^='bottom'],
+.cornerMark[data-corner^='bottom'] {
+  top: auto;
+  bottom: 0;
+}
 
 .cornerTarget {
   width: 3.4rem;
@@ -125,22 +192,34 @@
 }
 
 .tearButton:active,
-.cornerTarget:active { cursor: grabbing; }
+.cornerTarget:active {
+  cursor: grabbing;
+}
 
 .cornerMark {
   width: 1rem;
   height: 1rem;
-  margin: .6rem;
+  margin: 0.6rem;
   background: linear-gradient(135deg, var(--accent-hover) 50%, var(--card) 51%);
-  border-radius: .22rem .7rem .22rem .7rem;
+  border-radius: 0.22rem 0.7rem 0.22rem 0.7rem;
 }
 
-.cornerMark[data-corner="top-right"] { rotate: 90deg; }
-.cornerMark[data-corner="bottom-right"] { rotate: 180deg; }
-.cornerMark[data-corner="bottom-left"] { rotate: 270deg; }
+.cornerMark[data-corner='top-right'] {
+  rotate: 90deg;
+}
+.cornerMark[data-corner='bottom-right'] {
+  rotate: 180deg;
+}
+.cornerMark[data-corner='bottom-left'] {
+  rotate: 270deg;
+}
 
-.lower[data-peel-corner$="right"] { --flip-x: -1; }
-.lower[data-peel-corner^="bottom"] { --flip-y: -1; }
+.lower[data-peel-corner$='right'] {
+  --flip-x: -1;
+}
+.lower[data-peel-corner^='bottom'] {
+  --flip-y: -1;
+}
 
 /* The cut reveals the upper paper. Mirror the outline, keeping the text upright. */
 .answerPaper {
@@ -150,7 +229,7 @@
 
 /* Expose a sliver of lighter paper pulp along the cut. */
 .surface::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: -1px 0 auto;
   height: 6px;
@@ -172,18 +251,26 @@
   position: absolute;
   inset: 0;
   /* Hide the printed face just inside the bend so ink cannot fringe the crease. */
-  mask-image: linear-gradient(var(--fold-angle), transparent var(--crease), var(--foreground) calc(var(--crease) + 1px));
+  mask-image: linear-gradient(
+    var(--fold-angle),
+    transparent var(--crease),
+    var(--foreground) calc(var(--crease) + 1px)
+  );
 }
 
 /* A narrow shadow falls onto the answer just below the bend. */
 .peel::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(var(--fold-angle),
+  background: linear-gradient(
+    var(--fold-angle),
     transparent calc(var(--crease) - 15px),
-    color-mix(in srgb, var(--ticket-crease) 22%, transparent) calc(var(--crease) - 4px),
-    color-mix(in srgb, var(--ticket-shadow) 44%, transparent) var(--crease), transparent calc(var(--crease) + 1px));
+    color-mix(in srgb, var(--ticket-crease) 22%, transparent)
+      calc(var(--crease) - 4px),
+    color-mix(in srgb, var(--ticket-shadow) 44%, transparent) var(--crease),
+    transparent calc(var(--crease) + 1px)
+  );
 }
 
 .coverCopy {
@@ -191,17 +278,39 @@
   display: grid;
   align-content: center;
   justify-items: center;
-  gap: .65rem;
+  gap: 0.65rem;
   height: 100%;
   padding: 1rem;
   scale: var(--flip-x) var(--flip-y);
   background:
-    linear-gradient(166deg, transparent 36%, var(--scratch-shadow) 46% 52%, var(--scratch-highlight) 56%, transparent 66%) 11% 76% / 1.4rem .35rem no-repeat,
-    linear-gradient(12deg, transparent 38%, var(--scratch-shadow) 48% 53%, transparent 64%) 89% 53% / 1.05rem .3rem no-repeat,
+    linear-gradient(
+        166deg,
+        transparent 36%,
+        var(--scratch-shadow) 46% 52%,
+        var(--scratch-highlight) 56%,
+        transparent 66%
+      )
+      11% 76% / 1.4rem 0.35rem no-repeat,
+    linear-gradient(
+        12deg,
+        transparent 38%,
+        var(--scratch-shadow) 48% 53%,
+        transparent 64%
+      )
+      89% 53% / 1.05rem 0.3rem no-repeat,
     var(--paper-fibers),
-    linear-gradient(color-mix(in srgb, var(--ticket-seam) 42%, transparent), transparent .95rem),
-    linear-gradient(164deg, var(--ticket-surface) 14%, var(--ticket-surface) 75%, var(--ticket-back));
-  box-shadow: inset 0 -1px 1px color-mix(in srgb, var(--ticket-fiber) 17%, transparent);
+    linear-gradient(
+      color-mix(in srgb, var(--ticket-seam) 42%, transparent),
+      transparent 0.95rem
+    ),
+    linear-gradient(
+      164deg,
+      var(--ticket-surface) 14%,
+      var(--ticket-surface) 75%,
+      var(--ticket-back)
+    );
+  box-shadow: inset 0 -1px 1px
+    color-mix(in srgb, var(--ticket-fiber) 17%, transparent);
   text-align: center;
 }
 
@@ -218,46 +327,53 @@
 
 .guess {
   color: var(--text-muted);
-  font-size: .875rem;
+  font-size: 0.875rem;
   font-weight: 500;
 }
 
-.guess[data-tear-ready] { color: var(--link-hover); }
+.guess[data-tear-ready] {
+  color: var(--link-hover);
+}
 
 .tearLabel {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: .45rem;
+  gap: 0.45rem;
   min-height: 2.5rem;
   max-width: 100%;
-  padding: .45rem .9rem;
+  padding: 0.45rem 0.9rem;
   border-radius: 999px;
   background: var(--primary);
   color: var(--primary-foreground);
-  font-size: .875rem;
+  font-size: 0.875rem;
   font-weight: 750;
 }
 
-.lower:has(.tearButton:hover) .tearLabel { background: var(--primary-hover); }
+.lower:has(.tearButton:hover) .tearLabel {
+  background: var(--primary-hover);
+}
 
 .meaning {
   scale: var(--flip-x) 1;
   display: grid;
   align-content: center;
-  gap: .45rem;
+  gap: 0.45rem;
   min-height: var(--answer-height);
-  padding: .9rem clamp(1.2rem, 5vw, 2rem);
+  padding: 0.9rem clamp(1.2rem, 5vw, 2rem);
   border-radius: 0 0 var(--ticket-radius) var(--ticket-radius);
-  background: var(--paper-fibers), linear-gradient(156deg, var(--ticket-surface), var(--ticket-back));
+  background:
+    var(--paper-fibers),
+    linear-gradient(156deg, var(--ticket-surface), var(--ticket-back));
   box-shadow:
-    inset 0 6px 10px -5px color-mix(in srgb, var(--ticket-shadow) 40%, transparent),
+    inset 0 6px 10px -5px
+      color-mix(in srgb, var(--ticket-shadow) 40%, transparent),
     inset 0 1px 3px color-mix(in srgb, var(--ticket-shadow) 15%, transparent),
     inset 0 0 8px color-mix(in srgb, var(--ticket-fiber) 10%, transparent);
 }
 
 .coverCopy::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0 0 auto;
   border-top: 2px dashed var(--ticket-seam);
@@ -268,22 +384,26 @@
   font-size: clamp(1.25rem, 4.2vw, 1.85rem);
   font-weight: 850;
   line-height: 1.18;
-  letter-spacing: -.04em;
+  letter-spacing: -0.04em;
 }
 
 .example,
 .collocation {
   margin: 0;
-  font-size: .84rem;
+  font-size: 0.84rem;
   line-height: 1.35;
 }
 
 .translation {
   display: block;
-  margin-top: .12rem;
+  margin-top: 0.12rem;
   color: var(--text-muted);
-  font-size: .8rem;
+  font-size: 0.8rem;
 }
 
-.collocation { color: var(--text-muted); }
-.collocation strong { color: var(--ink); }
+.collocation {
+  color: var(--text-muted);
+}
+.collocation strong {
+  color: var(--ink);
+}
