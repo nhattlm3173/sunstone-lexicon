@@ -1,14 +1,24 @@
 // Positions are fractions of the available travel, velocities are per second.
 export function createSheet(row: number, column: number) {
   return {
-    row, column, drift: 0, slideSpeed: 0, lift: 0, liftSpeed: 0,
+    row,
+    column,
+    drift: 0,
+    slideSpeed: 0,
+    lift: 0,
+    liftSpeed: 0,
     edge: (row + column) % 2 ? -1 : 1,
   };
 }
 
 type Sheet = ReturnType<typeof createSheet>;
 
-export function stepCabinet(sheets: Sheet[], scrollTop: number, travel: number, seconds: number) {
+export function stepCabinet(
+  sheets: Sheet[],
+  scrollTop: number,
+  travel: number,
+  seconds: number,
+) {
   // A flick loads the loose edge of each sheet in turn as it passes the rim.
   // Limit page jumps and scrollbar scrubbing to the impulse of one strong flick.
   const impulse = Math.max(-90, Math.min(90, travel));
@@ -52,18 +62,19 @@ export function stepCabinet(sheets: Sheet[], scrollTop: number, travel: number, 
     }
   }
 
-  return sheets.some((sheet) =>
-    Math.abs(sheet.drift) + sheet.lift > 0.006 ||
-    Math.abs(sheet.slideSpeed) + Math.abs(sheet.liftSpeed) > 0.14
+  return sheets.some(
+    (sheet) =>
+      Math.abs(sheet.drift) + sheet.lift > 0.006 ||
+      Math.abs(sheet.slideSpeed) + Math.abs(sheet.liftSpeed) > 0.14,
   );
 }
 
-export function getSheetPose(sheet: Sheet, variant: "folders" | "words") {
+export function getSheetPose(sheet: Sheet, variant: 'folders' | 'words') {
   const lift = Math.tanh(sheet.lift);
   const drift = Math.tanh(sheet.drift);
   return {
-    lift: lift * (variant === "folders" ? 9 : 6),
-    drift: drift * (variant === "folders" ? 5 : 3),
+    lift: lift * (variant === 'folders' ? 9 : 6),
+    drift: drift * (variant === 'folders' ? 5 : 3),
     rock: sheet.edge * (lift * 0.72 + drift * 0.28),
   };
 }

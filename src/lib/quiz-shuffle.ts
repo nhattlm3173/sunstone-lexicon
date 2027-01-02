@@ -15,7 +15,10 @@ export function shuffleWithSeed<T>(items: readonly T[], seed: number): T[] {
     value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
     const fraction = ((value ^ (value >>> 14)) >>> 0) / uint32Range;
     const swapIndex = Math.floor(fraction * (index + 1));
-    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+    [shuffled[index], shuffled[swapIndex]] = [
+      shuffled[swapIndex],
+      shuffled[index],
+    ];
   }
 
   return shuffled;

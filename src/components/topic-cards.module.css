@@ -1,43 +1,50 @@
-.folders [data-topic-file] { transform-origin: top left; }
-
-.folder[data-paper-tone="mint"] { --stock: var(--paper-mint); }
-.folder[data-paper-tone="lilac"] { --stock: var(--paper-lilac); }
-.folder[data-paper-tone="blue"] { --stock: var(--paper-blue); }
-.folder[data-paper-tone="orange"] { --stock: var(--paper-orange); }
-.folder[data-paper-tone="lime"] { --stock: var(--paper-lime); }
+.folders [data-topic-file] {
+  transform-origin: top left;
+}
 
 /* The visible tab and cover own the hit area, including overlapping edges. */
-.folders [data-index] { pointer-events: none; }
+.folders [data-index] {
+  pointer-events: none;
+}
 
 .folders .folder {
-  --back: color-mix(in srgb, var(--stock), var(--ink) 10%);
+  --back: color-mix(in srgb, var(--paper-surface-color), var(--ink) 10%);
   --overlap: 3.25rem;
-  --inset: clamp(.95rem, 3.2vw, 2rem);
+  --inset: clamp(0.95rem, 3.2vw, 2rem);
   position: relative;
   display: block;
   padding: 2.35rem 0 0;
   background: none;
   border: 0;
-  border-radius: .55rem;
+  border-radius: 0.55rem;
   color: var(--ink);
 }
 
-.folders [data-last] .folder { --overlap: .4rem; }
+.folders [data-last] .folder {
+  --overlap: 0.4rem;
+}
 
 .back {
   pointer-events: auto;
   position: absolute;
-  inset: 1.48rem .18rem 0;
+  inset: 1.48rem 0.18rem 0;
   display: flex;
   justify-content: flex-start;
   padding-inline: 3%;
   background: var(--back);
-  border-radius: .55rem;
-  box-shadow: 0 0 0 1.5px var(--cabinet-ink), 0 calc(-5px - var(--lift, 0px) * .5) 0 color-mix(in srgb, var(--shadow-color) 13%, transparent);
+  border-radius: 0.55rem;
+  box-shadow:
+    0 0 0 1.5px var(--ink),
+    0 calc(-5px - var(--lift, 0px) * 0.5) 0
+      color-mix(in srgb, var(--shadow-color) 13%, transparent);
 }
 
-.back[data-tab="1"] { justify-content: center; }
-.back[data-tab="2"] { justify-content: flex-end; }
+.back[data-tab='1'] {
+  justify-content: center;
+}
+.back[data-tab='2'] {
+  justify-content: flex-end;
+}
 
 /* Reinforced tab with a slightly crooked paper label. */
 .tab {
@@ -46,53 +53,58 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: .45rem;
+  gap: 0.45rem;
   width: clamp(5.5rem, 28%, 7.5rem);
   height: 1.65rem;
-  padding-bottom: .12rem;
-  border-radius: .75rem .75rem 0 0;
+  padding-bottom: 0.12rem;
+  border-radius: 0.75rem 0.75rem 0 0;
   background: var(--back);
-  box-shadow: 0 -1.5px var(--cabinet-ink);
+  box-shadow: 0 -1.5px var(--ink);
   color: var(--ink);
-  font: 700 .68rem/1 ui-monospace, Consolas, monospace;
-  letter-spacing: .1em;
+  font:
+    700 0.68rem/1 ui-monospace,
+    Consolas,
+    monospace;
+  letter-spacing: 0.1em;
   isolation: isolate;
 }
-.tab::before, .tab::after {
-  content: "";
+.tab::before,
+.tab::after {
+  content: '';
   position: absolute;
   z-index: -1;
 }
 .tab::before {
-  inset: -1.5px -.5rem 0;
+  inset: -1.5px -0.5rem 0;
   background: var(--back);
-  border: 1.5px solid var(--cabinet-ink);
+  border: 1.5px solid var(--ink);
   border-bottom: 0;
-  border-radius: .8rem .8rem 0 0;
+  border-radius: 0.8rem 0.8rem 0 0;
 }
 .tab::after {
-  inset: .26rem 10% .33rem;
+  inset: 0.26rem 10% 0.33rem;
   border-radius: 4px;
   background: var(--paper-stock);
   transform: rotate(-1.5deg);
 }
 
 /* Loose sheets sit between the two halves of the folder. */
-.back::before, .back::after {
-  content: "";
+.back::before,
+.back::after {
+  content: '';
   position: absolute;
-  top: .28rem;
+  top: 0.28rem;
   inset-inline: 3% 5%;
   height: 2.5rem;
   border-radius: 3px;
   background: var(--paper-white);
-  transform: rotate(-.35deg);
+  transform: rotate(-0.35deg);
   box-shadow: 0 0 0 1px var(--ink);
 }
 .back::after {
   inset-inline: 5% 2%;
-  top: .57rem;
-  transform: translateY(calc(var(--lift, 0px) * -.53)) rotate(.27deg);
+  top: 0.57rem;
+  transform: translateY(calc(var(--lift, 0px) * -0.53)) rotate(0.27deg);
   background: var(--paper-stock);
 }
 
@@ -100,21 +112,26 @@
   pointer-events: auto;
   position: relative;
   display: grid;
-  gap: .32rem;
-  padding: .92rem var(--inset) 1.28rem;
+  gap: 0.32rem;
+  padding: 0.92rem var(--inset) 1.28rem;
   isolation: isolate;
 }
 
 /* The unprinted bottom of each folder continues behind the following tab. */
 .cover::before {
-  content: "";
+  content: '';
   position: absolute;
   z-index: -1;
   inset: 0 0 calc(-1 * var(--overlap));
-  border: 1.5px solid var(--cabinet-ink);
-  border-radius: .85rem .85rem .5rem .5rem;
-  background: color-mix(in srgb, var(--stock), var(--paper-stock) 16%);
-  box-shadow: inset 0 3px color-mix(in srgb, var(--inverse-foreground) 28%, transparent);
+  border: 1.5px solid var(--ink);
+  border-radius: 0.85rem 0.85rem 0.5rem 0.5rem;
+  background: color-mix(
+    in srgb,
+    var(--paper-surface-color),
+    var(--paper-stock) 16%
+  );
+  box-shadow: inset 0 3px
+    color-mix(in srgb, var(--inverse-foreground) 28%, transparent);
 }
 
 .folderTitle {
@@ -123,71 +140,124 @@
   font-size: clamp(1.1rem, 3.5vw, 1.65rem);
   font-weight: 850;
   line-height: 1.22;
-  letter-spacing: -.035em;
+  letter-spacing: -0.035em;
   overflow-wrap: anywhere;
 }
 .folderTerms {
   margin: 0;
-  font-size: clamp(.84rem, 1.8vw, .97rem);
+  font-size: clamp(0.84rem, 1.8vw, 0.97rem);
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
 .folderProgress {
   display: flex;
   align-items: center;
-  gap: .45rem .9rem;
+  gap: 0.45rem 0.9rem;
   flex-wrap: wrap;
-  margin-top: .32rem;
-  font-size: .8rem;
+  margin-top: 0.32rem;
+  font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
 }
-.arrow { position: absolute; top: 1rem; right: var(--inset); }
-.folder:is(:hover, :focus-visible) .folderTitle { text-decoration: underline; text-underline-offset: .18em; }
-.folder:focus-visible .cover::before { outline: 3px solid var(--primary); outline-offset: -4px; }
+.arrow {
+  position: absolute;
+  top: 1rem;
+  right: var(--inset);
+}
+.folder:is(:hover, :focus-visible) .folderTitle {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.folder:focus-visible .cover::before {
+  outline: 3px solid var(--primary);
+  outline-offset: -4px;
+}
 
 @media (min-width: 720px) {
   .cover {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: .36rem 1.25rem;
+    gap: 0.36rem 1.25rem;
     padding-block: 1.2rem 1.7rem;
     padding-right: 5rem;
   }
-  .folderProgress { grid-column: 2; grid-row: 1 / 3; display: grid; justify-items: end; }
-  .arrow { top: 1.4rem; }
+  .folderProgress {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    display: grid;
+    justify-items: end;
+  }
+  .arrow {
+    top: 1.4rem;
+  }
 }
 
 .desk {
-  --cabinet-ink: var(--ink);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
   gap: clamp(1.4rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3rem);
-  padding: .45rem clamp(.8rem, 3vw, 1.7rem) 1.1rem;
+  padding: 0.45rem clamp(0.8rem, 3vw, 1.7rem) 1.1rem;
 }
 
 .desk > li {
   --desk-angle: -4deg;
-  --desk-offset: .5rem;
+  --desk-offset: 0.5rem;
   min-width: 0;
   transform: translateY(var(--desk-offset)) rotate(var(--desk-angle));
 }
 
-.desk > li:nth-child(2) { --desk-angle: 4deg; --desk-offset: .1rem; }
-.desk > li:nth-child(3) { --desk-angle: -3deg; --desk-offset: .75rem; }
-.desk > li:nth-child(4) { --desk-angle: 3deg; --desk-offset: .25rem; }
-.desk > li:nth-child(5) { --desk-angle: -3deg; --desk-offset: 0rem; }
-.desk > li:is(:focus-within, :hover) { z-index: 1; }
+.desk > li:nth-child(2) {
+  --desk-angle: 4deg;
+  --desk-offset: 0.1rem;
+}
+.desk > li:nth-child(3) {
+  --desk-angle: -3deg;
+  --desk-offset: 0.75rem;
+}
+.desk > li:nth-child(4) {
+  --desk-angle: 3deg;
+  --desk-offset: 0.25rem;
+}
+.desk > li:nth-child(5) {
+  --desk-angle: -3deg;
+  --desk-offset: 0rem;
+}
+.desk > li:is(:focus-within, :hover) {
+  z-index: 1;
+}
 
-.desk .folder { --overlap: .35rem; --inset: clamp(.65rem, 2vw, 1.3rem); }
-.desk .cover { grid-template-columns: minmax(0, 1fr); min-height: 9.7rem; padding: .85rem var(--inset) .75rem; }
-.desk .folderTitle { padding-right: 1.25rem; }
-.desk .folderProgress { grid-column: auto; grid-row: auto; justify-items: start; }
-.desk .arrow { top: .9rem; }
-.desk .tab { width: min(68%, 6rem); }
+.desk .folder {
+  --overlap: 0.35rem;
+  --inset: clamp(0.65rem, 2vw, 1.3rem);
+}
+.desk .cover {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 9.7rem;
+  padding: 0.85rem var(--inset) 0.75rem;
+}
+.desk .folderTitle {
+  padding-right: 1.25rem;
+}
+.desk .folderProgress {
+  grid-column: auto;
+  grid-row: auto;
+  justify-items: start;
+}
+.desk .arrow {
+  top: 0.9rem;
+}
+.desk .tab {
+  width: min(68%, 6rem);
+}
 
 @media (max-width: 720px) {
-  .desk { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .desk .folderTitle { font-size: clamp(.91rem, 3.7vw, 1.18rem); }
-  .desk .folderTerms { font-size: .77rem; }
+  .desk {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .desk .folderTitle {
+    font-size: clamp(0.91rem, 3.7vw, 1.18rem);
+  }
+  .desk .folderTerms {
+    font-size: 0.77rem;
+  }
 }

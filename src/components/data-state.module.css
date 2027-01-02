@@ -1,16 +1,35 @@
 .message {
   max-width: 32rem;
   margin-inline: auto;
-  padding: .5rem .25rem;
-  color: var(--inverse-foreground);
+  padding: 0.5rem 0.25rem;
+  color: var(--state-foreground, var(--ink));
   text-align: center;
 }
 
-.message h3 { font-size: clamp(1rem, 3vw, 1.25rem); font-weight: 800; }
-.message p { margin-block-start: .3rem; font-size: .85rem; }
-.message[role="alert"] .badge { background: var(--paper-yellow); color: var(--ink); }
+.message .title,
+.message .hint {
+  margin: 0;
+  color: inherit;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.message .title {
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  font-weight: 800;
+}
+.message .hint {
+  margin-block-start: 0.3rem;
+  font-size: 0.875rem;
+}
+.action {
+  margin-top: 0.85rem;
+}
+.message[role='alert'] .badge {
+  background: var(--paper-yellow);
+  color: var(--ink);
+}
 .message .retry {
-  margin-top: .85rem;
+  margin-top: 0.85rem;
   min-height: 2.75rem;
   padding-inline: 1.2rem;
   border: 1.5px solid var(--ink);
@@ -20,14 +39,19 @@
   font-weight: 700;
   box-shadow: 0 2px var(--ink);
 }
-.retry:hover { background: var(--paper-yellow); }
-.retry:focus-visible { outline: 2px solid var(--inverse-foreground); outline-offset: 3px; }
+.message .retry:hover {
+  background: var(--paper-yellow);
+}
+.retry:focus-visible {
+  outline: 2px solid var(--state-foreground, var(--ink));
+  outline-offset: 3px;
+}
 
 .art {
   position: relative;
   width: 5.7rem;
   height: 5.25rem;
-  margin: 0 auto .45rem;
+  margin: 0 auto 0.45rem;
   transform-origin: 50% 80%;
 }
 
@@ -40,8 +64,8 @@
 
 .badge {
   position: absolute;
-  right: -.45rem;
-  top: .2rem;
+  right: -0.45rem;
+  top: 0.2rem;
   display: grid;
   place-items: center;
   width: 1.9rem;

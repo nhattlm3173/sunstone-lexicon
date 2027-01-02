@@ -1,12 +1,12 @@
-import { ContentSection } from "@/components/content-section";
-import { PaperPanel } from "@/components/paper";
-import { BrandMark } from "@/components/brand-mark";
-import { PaperStapler } from "@/components/paper-stapler";
-import { StatList } from "@/components/stat-list";
-import { Layout } from "@/components/ui/layout";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Heading } from "@/components/ui/typography";
-import styles from "./dashboard-tickets.module.css";
+import { ContentSection } from '@/components/content-section';
+import { PaperPanel } from '@/components/paper';
+import { BrandMark } from '@/components/brand-mark';
+import { PaperStapler } from '@/components/paper-stapler';
+import { StatList } from '@/components/stat-list';
+import { Layout } from '@/components/ui/layout';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Heading } from '@/components/ui/typography';
+import styles from './dashboard-tickets.module.css';
 
 export function DashboardSkeleton() {
   return (
@@ -36,22 +36,37 @@ export function DashboardSkeleton() {
           <PaperStapler />
         </Layout>
       </Layout>
-      <StatList className="dashboard-facts" items={[
-        { label: "Tỷ lệ trả lời đúng", value: <Skeleton className="mt-1 h-8 w-20" /> },
-        { label: "Chủ đề", value: <Skeleton className="mt-1 h-8 w-10" /> },
-      ]} />
+      <StatList
+        className="dashboard-facts"
+        items={[
+          {
+            label: 'Tỷ lệ trả lời đúng',
+            value: <Skeleton className="mt-1 h-8 w-20" />,
+          },
+          { label: 'Chủ đề', value: <Skeleton className="mt-1 h-8 w-10" /> },
+        ]}
+      />
       <ContentSection id="desk-topics-loading" title="Mở ngăn học tiếp">
         <Layout className={styles.tickets}>
-          {(["mint", "apricot", "lilac", "blue", "lime"] as const).map((tone) => (
-            <PaperPanel key={tone} tone={tone} as="section" className={styles.ticket}>
-              <Layout className={styles.ticketBody}>
-                <Skeleton className="mb-2 h-4 w-2/5" />
-                <Skeleton className="h-8 w-3/5" />
-                <Skeleton className="h-4 w-4/5" />
-              </Layout>
-              <Layout className={styles.stub}><Skeleton className="h-4 w-1/2" /></Layout>
-            </PaperPanel>
-          ))}
+          {(['mint', 'apricot', 'lilac', 'blue', 'lime'] as const).map(
+            (tone) => (
+              <PaperPanel
+                key={tone}
+                tone={tone}
+                as="section"
+                className={styles.ticket}
+              >
+                <Layout className={styles.ticketBody}>
+                  <Skeleton className="mb-2 h-4 w-2/5" />
+                  <Skeleton className="h-8 w-3/5" />
+                  <Skeleton className="h-4 w-4/5" />
+                </Layout>
+                <Layout className={styles.stub}>
+                  <Skeleton className="h-4 w-1/2" />
+                </Layout>
+              </PaperPanel>
+            ),
+          )}
         </Layout>
       </ContentSection>
     </>

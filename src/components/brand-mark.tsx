@@ -1,5 +1,5 @@
-import Image from "next/image";
-import { siteConfig } from "@/lib/app-config";
+import Image from 'next/image';
+import { siteConfig } from '@/lib/app-config';
 
 export function BrandMark({ compact = false }: { compact?: boolean }) {
   const size = compact ? 38 : 192;

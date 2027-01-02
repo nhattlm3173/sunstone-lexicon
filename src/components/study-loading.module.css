@@ -3,7 +3,7 @@
   justify-items: center;
   gap: 10px;
   color: var(--ink);
-  font-size: .9rem;
+  font-size: 0.9rem;
   font-weight: 700;
   line-height: 1.4;
   text-align: center;
@@ -20,7 +20,9 @@
   perspective: 140px;
 }
 
-.leftPage, .rightPage, .movingPage {
+.leftPage,
+.rightPage,
+.movingPage {
   display: block;
   position: absolute;
   top: 4px;
@@ -34,20 +36,27 @@
   border-radius: 5px 2px 2px 5px;
 }
 
-.rightPage, .movingPage {
+.rightPage,
+.movingPage {
   right: 4px;
   left: 50%;
   border-radius: 2px 5px 5px 2px;
 }
 
-.leftPage::after, .rightPage::after, .movingPage::after {
-  content: "";
+.leftPage::after,
+.rightPage::after,
+.movingPage::after {
+  content: '';
   position: absolute;
   top: 7px;
   right: 5px;
   left: 5px;
   height: 18px;
-  background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--ink) 42%, transparent) 0 1px, transparent 1px 6px);
+  background: repeating-linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--ink) 42%, transparent) 0 1px,
+    transparent 1px 6px
+  );
 }
 
 .movingPage {
@@ -69,7 +78,11 @@
   display: grid;
   place-items: center;
   padding: 20px;
-  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--overlay) 78%, transparent), color-mix(in srgb, var(--overlay-edge) 62%, transparent) 72%);
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--overlay) 78%, transparent),
+    color-mix(in srgb, var(--overlay-edge) 62%, transparent) 72%
+  );
   backdrop-filter: blur(6px);
   opacity: 0;
   pointer-events: none;
@@ -81,16 +94,20 @@
   gap: 24px;
   color: var(--overlay-foreground);
   font-size: 1rem;
-  text-shadow: 0 2px 6px color-mix(in srgb, var(--shadow-color) 62%, transparent);
+  text-shadow: 0 2px 6px
+    color-mix(in srgb, var(--shadow-color) 62%, transparent);
 }
 
 .overlayIndicator .book {
   transform: rotate(-6deg) scale(1.35);
-  box-shadow: 0 2px var(--paper-lilac), 0 5px var(--ink), 0 10px 14px color-mix(in srgb, var(--shadow-color) 32%, transparent);
+  box-shadow:
+    0 2px var(--paper-lilac),
+    0 5px var(--ink),
+    0 10px 14px color-mix(in srgb, var(--shadow-color) 32%, transparent);
 }
 
 .overlayIndicator .book::after {
-  content: "";
+  content: '';
   position: absolute;
   width: 7px;
   height: 16px;
@@ -100,15 +117,25 @@
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 73%, 0 100%);
 }
 
-.overlayIndicator::before, .overlayIndicator::after {
-  content: "";
+.overlayIndicator::before,
+.overlayIndicator::after {
+  content: '';
   position: absolute;
   left: calc(50% - 67px);
   top: 9px;
   width: 16px;
   aspect-ratio: 1;
   background: var(--paper-lime);
-  clip-path: polygon(50% 0, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%, 0 50%, 35% 35%);
+  clip-path: polygon(
+    50% 0,
+    65% 35%,
+    100% 50%,
+    65% 65%,
+    50% 100%,
+    35% 65%,
+    0 50%,
+    35% 35%
+  );
 }
 
 .overlayIndicator::after {
@@ -119,7 +146,9 @@
 }
 
 @keyframes revealOverlay {
-  to { opacity: 1; }
+  to {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -4,13 +4,15 @@
 }
 
 @media (scripting: none) {
-  .search { display: none; }
+  .search {
+    display: none;
+  }
 }
 
 .search label {
   display: block;
   margin-bottom: 8px;
-  font-size: .875rem;
+  font-size: 0.875rem;
   font-weight: 650;
   line-height: 1.4;
 }
@@ -22,14 +24,31 @@
   background: var(--surface-strong);
 }
 
-.searchStart { padding: 0 0 0 15px; }
-.searchEnd { margin: 0; padding: 0 4px 0 0; }
-.busy { padding: 0 4px; color: var(--text-muted); }
-.busyIcon { width: 15px; height: 15px; }
+.searchStart {
+  padding: 0 0 0 15px;
+}
+.searchEnd {
+  margin: 0;
+  padding: 0 4px 0 0;
+}
+.busy {
+  padding: 0 4px;
+  color: var(--text-muted);
+}
+.busyIcon {
+  width: 15px;
+  height: 15px;
+}
 
 @media (prefers-reduced-motion: no-preference) {
-  .busyIcon { animation: search-spin 1.1s linear infinite; }
-  @keyframes search-spin { to { transform: rotate(360deg); } }
+  .busyIcon {
+    animation: search-spin 1.1s linear infinite;
+  }
+  @keyframes search-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
 }
 
 .searchIcon {
@@ -44,7 +63,9 @@
   font-size: 1rem;
 }
 
-.searchInput:focus-visible { outline: none; }
+.searchInput:focus-visible {
+  outline: none;
+}
 
 .searchInput::-webkit-search-cancel-button {
   appearance: none;

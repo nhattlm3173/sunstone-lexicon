@@ -8,19 +8,19 @@
   "preview_urls": false,
   "assets": {
     "directory": ".open-next/assets",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
   },
   "vars": {
     "BETTER_AUTH_URL": "https://sunstone-lexicon-preview.toeic-learning.workers.dev",
-    "BETTER_AUTH_PREVIEW": "true"
+    "BETTER_AUTH_PREVIEW": "true",
   },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "sunstone-lexicon-preview",
       "database_id": "6ed9d4de-c37e-4259-a859-2eec4d14567c",
-      "migrations_dir": "d1/migrations"
-    }
+      "migrations_dir": "d1/migrations",
+    },
   ],
   "env": {
     "production": {
@@ -31,19 +31,19 @@
       "vars": {
         "BETTER_AUTH_URL": "https://sunstonelexicon.cv",
         "BETTER_AUTH_PREVIEW": "false",
-        "AUTH_EMAIL_FROM": "no-reply@sunstonelexicon.cv"
+        "AUTH_EMAIL_FROM": "no-reply@sunstonelexicon.cv",
       },
       "analytics_engine_datasets": [
-        { "binding": "SEARCH_ANALYTICS", "dataset": "sunstone_search_funnel" }
+        { "binding": "SEARCH_ANALYTICS", "dataset": "sunstone_search_funnel" },
       ],
       "d1_databases": [
         {
           "binding": "DB",
           "database_name": "sunstone-lexicon-production",
           "database_id": "b5732bc4-effa-401d-b59d-f376e72570ed",
-          "migrations_dir": "d1/migrations"
-        }
-      ]
-    }
-  }
+          "migrations_dir": "d1/migrations",
+        },
+      ],
+    },
+  },
 }

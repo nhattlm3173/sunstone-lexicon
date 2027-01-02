@@ -1,17 +1,29 @@
-import { useEffect, useEffectEvent, useState } from "react";
-import type { CatalogPaging } from "@/lib/catalog-pagination";
+import { useEffect, useEffectEvent, useState } from 'react';
 
-export function useListEnd({ hasMore, loadMore }: CatalogPaging, resetKey: string, length: number) {
-  const [root, setRoot] = useState<HTMLDivElement | null>(null);
+export function useListEnd(
+  root: HTMLDivElement | null,
+  hasMore: boolean,
+  loadMore: () => void,
+  length: number,
+) {
   const [end, setEnd] = useState<HTMLDivElement | null>(null);
   const requestMore = useEffectEvent(loadMore);
   useEffect(() => {
-    if (!root || !end || !hasMore || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) requestMore();
-    }, { root, rootMargin: "0px 0px 120px" });
+    if (
+      !root ||
+      !end ||
+      !hasMore ||
+      typeof IntersectionObserver === 'undefined'
+    )
+      return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) requestMore();
+      },
+      { root, rootMargin: '0px 0px 160px' },
+    );
     observer.observe(end);
     return () => observer.disconnect();
-  }, [root, end, hasMore, resetKey, length]);
-  return { setRoot, setEnd };
+  }, [root, end, hasMore, length]);
+  return setEnd;
 }

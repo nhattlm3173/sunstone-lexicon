@@ -1,5 +1,8 @@
-import { z } from "zod";
-import { authEmailSchema, newPasswordFieldsSchema } from "@/lib/auth/credentials-schema";
+import { z } from 'zod';
+import {
+  authEmailSchema,
+  newPasswordFieldsSchema,
+} from '@/lib/auth/credentials-schema';
 
 export const registerSchema = newPasswordFieldsSchema.safeExtend({
   email: authEmailSchema,

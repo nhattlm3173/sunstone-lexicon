@@ -21,6 +21,12 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - name: Install dependencies with Cloudflare's npm version
+        run: npx --yes --package npm@10.9.2 -- npm ci
+        env:
+          HUSKY: '0'
+      - run: npm run format:check
+      - run: npm run typecheck
       - run: npm run lint
+      - run: npm run check:catalog
       - run: npm run build:cloudflare

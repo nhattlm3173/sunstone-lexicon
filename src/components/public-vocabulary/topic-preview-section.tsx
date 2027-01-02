@@ -1,6 +1,6 @@
-import { readPublicFolders } from "@/lib/public-catalog-data";
-import { PublicTopicCabinet } from "./public-topic-cabinet";
+import { listPublicFolders } from '@/lib/public-vocabulary';
+import { PublicTopicCabinet } from './public-topic-cabinet';
 
 export function TopicPreviewSection() {
-  return <PublicTopicCabinet initialPage={readPublicFolders()} />;
+  return <PublicTopicCabinet topics={listPublicFolders()} />;
 }
