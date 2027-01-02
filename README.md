@@ -110,23 +110,20 @@ Both protected branches set **Required approvals** to `0`. **Lint and build** in
 
 Cloudflare Workers Builds runs `npm run lint && npm run build:cloudflare` from the repository root, then deploys the Worker for the branch that was updated. **Cloudflare Build Status** in GitHub Actions shows the deployment result and links to the Cloudflare build log.
 
-| Branch | Worker                     | Deploy command                                      |
-| ------ | -------------------------- | --------------------------------------------------- |
-| `dev`  | `sunstone-lexicon-preview` | `npm run deploy:preview`                            |
-| `main` | `sunstone-lexicon`         | `npx opennextjs-cloudflare deploy --env production` |
+| Branch | Worker                     | Deploy command              |
+| ------ | -------------------------- | --------------------------- |
+| `dev`  | `sunstone-lexicon-preview` | `npm run deploy:preview`    |
+| `main` | `sunstone-lexicon`         | `npm run deploy:production` |
 
 Workers Builds supplies [`WORKERS_CI_BRANCH`](https://developers.cloudflare.com/changelog/post/2025-06-10-default-env-vars/). Only `main` builds publish sitemap entries and allow indexing of public pages on `sunstonelexicon.cv`. Dev and preview pages send `noindex` in the HTTP header and HTML. Allow crawling in `robots.txt` so crawlers can read that directive.
 
 For a manual deploy, run `npm run build:cloudflare` before the deploy command. When building production outside Workers Builds, set `SITE_INDEXING=true` in the build environment for that command only. Without a branch or explicit opt-in, manual builds default to preview. Worker runtime variables do not change prerendered metadata.
 
-The Workers use separate D1 databases. For a new Cloudflare account, create both databases and update their binding IDs and URLs in [`wrangler.jsonc`](wrangler.jsonc). Apply D1 migrations separately when the schema changes.
+The Workers use separate D1 databases. Each deploy command applies pending migrations from [`d1/migrations/`](d1/migrations) to its own database before uploading the Worker. A failed migration stops the deploy. Write migrations that remain compatible with the running Worker until the new version goes live.
 
-```sh
-npx wrangler d1 migrations apply DB --remote
-npx wrangler d1 migrations apply DB --remote --env production
-```
+Before rolling out these deploy commands, make sure each Workers Builds token has **Account > D1 > Edit** in addition to its existing permissions. The default token needs this permission added. The preview Worker already calls `npm run deploy:preview`. Once `main` contains `deploy:production`, set the production Worker's deploy command to `npm run deploy:production` in **Settings > Build**. For a new Cloudflare account, create both databases and update their binding IDs and URLs in [`wrangler.jsonc`](wrangler.jsonc).
 
-Apply migrations through `0004_catalog_fts.sql` on each database before deploying the catalog API. Migration 0004 rebuilds the derived search entries, indexes existing vocabulary and topics using FTS5 trigrams, and installs synchronization triggers. For an existing local database, run `npx wrangler d1 migrations apply DB --local`. Run `npm run check:catalog` to exercise the migration and triggers against an in-memory SQLite database.
+For an existing local database, run `npx wrangler d1 migrations apply DB --local`. Run `npm run check:catalog` to exercise the catalog migrations and triggers against an in-memory SQLite database.
 
 Global word search uses the beginning of the English term for one or two characters. Longer searches match a literal substring of the term or Vietnamese meaning, ignoring case, accents and common punctuation. Topic and review searches also allow short substrings. Each API page returns at most 20 results.
 
