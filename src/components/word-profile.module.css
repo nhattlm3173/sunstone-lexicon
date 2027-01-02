@@ -5,11 +5,16 @@
 }
 
 .receipt::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 100% 0 auto;
-  height: .6rem;
-  background: conic-gradient(from -45deg at 50% 100%, var(--paper-blue) 90deg, transparent 0) 0 0 / 1.2rem 100% repeat-x;
+  height: 0.6rem;
+  background: conic-gradient(
+      from -45deg at 50% 100%,
+      var(--paper-blue) 90deg,
+      transparent 0
+    )
+    0 0 / 1.2rem 100% repeat-x;
 }
 
 .receiptHeader {
@@ -17,8 +22,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: .35rem .75rem;
-  padding-bottom: .7rem;
+  gap: 0.35rem 0.75rem;
+  padding-bottom: 0.7rem;
   border-bottom: 2px dotted color-mix(in srgb, var(--ink) 40%, transparent);
 }
 
@@ -29,27 +34,29 @@
 }
 
 .receipt .term {
-  margin-top: clamp(.8rem, 3vw, 1.25rem);
+  margin-top: clamp(0.8rem, 3vw, 1.25rem);
   font-size: clamp(2.6rem, 9vw, 5.8rem);
-  line-height: .98;
-  letter-spacing: -.075em;
+  line-height: 0.98;
+  letter-spacing: -0.075em;
   text-wrap: initial;
 }
 
 .pronunciation {
   display: flex;
   flex-wrap: wrap;
-  gap: .2rem .65rem;
-  margin: .5rem 0 0;
+  gap: 0.2rem 0.65rem;
+  margin: 0.5rem 0 0;
   color: var(--ink);
   overflow-wrap: anywhere;
 }
 
-.receiptMeaning { margin-top: .9rem; }
+.receiptMeaning {
+  margin-top: 0.9rem;
+}
 .receiptMeaning h2 {
-  margin: 0 0 .2rem;
+  margin: 0 0 0.2rem;
   color: var(--link-hover);
-  font-size: .78rem;
+  font-size: 0.78rem;
   font-weight: 750;
 }
 
@@ -58,7 +65,7 @@
   font-size: clamp(1.2rem, 4vw, 2.15rem);
   font-weight: 830;
   line-height: 1.24;
-  letter-spacing: -.032em;
+  letter-spacing: -0.032em;
   overflow-wrap: anywhere;
 }
 
@@ -82,56 +89,108 @@
   margin-top: 1.55rem;
 }
 
-.details { display: grid; min-width: 0; gap: 1rem; }
-.detailSheet, .progress {
+.details {
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+}
+.detailSheet,
+.progress {
   padding: clamp(17px, 4vw, 28px);
   overflow-wrap: anywhere;
 }
 
-.details .detailSheet, .profileGrid .progress {
+.details .detailSheet,
+.profileGrid .progress {
   --grid-line: color-mix(in srgb, var(--text-muted) 8%, transparent);
   background:
     linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 1rem 1rem,
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 1rem 1rem,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 1rem
+      1rem,
     var(--paper-stock);
-  border-radius: .45rem;
+  border-radius: 0.45rem;
   border-color: var(--paper-line);
-  box-shadow: 0 3px 0 var(--paper-line), 0 .3rem .75rem color-mix(in srgb, var(--shadow-color) 5%, transparent);
+  box-shadow:
+    0 3px 0 var(--paper-line),
+    0 0.3rem 0.75rem color-mix(in srgb, var(--shadow-color) 5%, transparent);
 }
 .profileGrid .progress {
   background-color: var(--paper-white);
-  border-top: .4rem solid var(--paper-blue);
+  border-top: 0.4rem solid var(--paper-blue);
 }
-.detailSheet h2, .progress h2 {
+.detailSheet h2,
+.progress h2 {
   display: inline-block;
   margin-bottom: 6px;
   font-size: 1rem;
   font-weight: 750;
   background: linear-gradient(transparent 55%, var(--paper-apricot) 55%);
 }
-.anotherExample { margin-top: .8rem; padding-top: .8rem; border-top: 1px dashed var(--line); }
-.related { margin: 0; padding: 0; list-style: none; }
-.related li + li { border-top: 1px dashed var(--line); }
-.related a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 .5rem; padding: .7rem 0; }
-.related a:hover strong { text-decoration: underline; }
-.related .translation { grid-column: 1 / -1; font-size: .85rem; }
+.anotherExample {
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px dashed var(--line);
+}
+.related {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.related li + li {
+  border-top: 1px dashed var(--line);
+}
+.related a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 0.5rem;
+  padding: 0.7rem 0;
+}
+.related a:hover strong {
+  text-decoration: underline;
+}
+.related .translation {
+  grid-column: 1 / -1;
+  font-size: 0.85rem;
+}
 
-
-.example { margin: 0; font-size: clamp(1rem, 3vw, 1.15rem); font-weight: 640; }
-.collocation { margin: 0; font-weight: 700; }
+.example {
+  margin: 0;
+  font-size: clamp(1rem, 3vw, 1.15rem);
+  font-weight: 640;
+}
+.collocation {
+  margin: 0;
+  font-weight: 700;
+}
 
 .translation {
   margin: 3px 0 0;
   color: var(--text-muted);
 }
 
-.sensesHeading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; }
-.senseGroup { margin-top: .7rem; }
-.senseGroup h3 { margin: 0 0 .3rem; color: var(--text-muted); font-size: .82rem; }
-.senseList { margin: 0; padding: 0; list-style: none; }
-.senseItem { min-height: 44px; }
-.senseItem:hover { background: var(--muted); }
-.senseItem [data-slot="item-content"] { min-width: 0; }
+.sensesHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.senseGroup {
+  margin: 0 0 0.3rem;
+  padding-top: 0.7rem;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+.senseItem {
+  min-height: 44px;
+}
+.senseItem:hover {
+  background: var(--muted);
+}
+.senseItem [data-slot='item-content'] {
+  min-width: 0;
+}
 
 .source {
   display: flex;
@@ -145,14 +204,6 @@
   text-underline-offset: 4px;
 }
 
-.learned {
-  background: var(--paper-mint);
-}
-
-.due {
-  background: var(--paper-apricot);
-}
-
 .stats {
   margin: 14px 0 0;
 }
@@ -164,7 +215,7 @@
   padding: 9px 0;
   border-top: 1px solid var(--line);
   color: var(--text-muted);
-  font-size: .875rem;
+  font-size: 0.875rem;
 }
 
 .stats dd {
@@ -178,7 +229,7 @@
 }
 
 .dueDate small {
-  font-size: .75rem;
+  font-size: 0.75rem;
 }
 
 @media (max-width: 680px) {

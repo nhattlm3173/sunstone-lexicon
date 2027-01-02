@@ -1,1 +1,1 @@
-export { AuthenticatedLayout as default } from "@/components/authenticated-layout";
+export { AuthenticatedLayout as default } from '@/components/authenticated-layout';

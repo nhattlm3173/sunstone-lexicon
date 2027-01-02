@@ -1,14 +1,22 @@
-"use client";
+'use client';
 
-import { useRef, useState, type ChangeEvent, type CompositionEvent } from "react";
+import {
+  useRef,
+  useState,
+  type ChangeEvent,
+  type CompositionEvent,
+} from 'react';
 
-export function useSearchInput(value: string, onChange: (value: string) => void) {
+export function useSearchInput(
+  value: string,
+  onChange: (value: string) => void,
+) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [composition, setComposition] = useState<string | null>(null);
 
   function clearQuery() {
     setComposition(null);
-    onChange("");
+    onChange('');
     inputRef.current?.focus();
   }
 

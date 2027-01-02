@@ -9,12 +9,18 @@
     "build:cloudflare": "opennextjs-cloudflare build",
     "preview:cloudflare": "opennextjs-cloudflare preview",
     "deploy:preview": "opennextjs-cloudflare deploy",
-    "lint": "node scripts/theme-colors.mjs --check && node scripts/sync-public-vocabulary.mjs --check && eslint",
+    "lint": "node scripts/theme-colors.mjs --check && node scripts/sync-public-vocabulary.mjs --check && eslint . --max-warnings=0",
+    "lint:fix": "eslint . --fix --max-warnings=0",
+    "lint:staged": "lint-staged --relative --max-arg-length 6000 --concurrent 2",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "next typegen && tsc --noEmit",
     "theme:sync": "node scripts/theme-colors.mjs",
     "import:vocab": "tsx scripts/import-vocabulary.ts",
     "validate:vocab": "tsx scripts/import-vocabulary.ts --check-only",
     "check:catalog": "tsx scripts/check-catalog-search.mjs",
-    "vocab:sync-public": "node scripts/sync-public-vocabulary.mjs"
+    "vocab:sync-public": "node scripts/sync-public-vocabulary.mjs",
+    "prepare": "husky"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",
@@ -44,10 +50,16 @@
     "babel-plugin-react-compiler": "^1.0.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "eslint-config-prettier": "10.1.8",
+    "husky": "9.1.7",
+    "lint-staged": "17.5.1",
+    "prettier": "3.9.9",
+    "prettier-plugin-tailwindcss": "0.8.1",
     "shadcn": "^4.24.1",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.16",
     "typescript": "^5",
+    "typescript-eslint": "8.77.0",
     "wrangler": "^4.177.0"
   }
 }

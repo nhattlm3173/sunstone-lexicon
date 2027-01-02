@@ -1,5 +1,5 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps } from 'react';
 
-export function FormElement(props: ComponentProps<"form">) {
+export function FormElement(props: ComponentProps<'form'>) {
   return <form {...props} />;
 }

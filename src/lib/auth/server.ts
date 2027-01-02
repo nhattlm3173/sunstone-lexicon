@@ -1,15 +1,23 @@
-import "server-only";
+import 'server-only';
 
-import { betterAuth } from "better-auth";
-import { nextCookies } from "better-auth/next-js";
-import { headers } from "next/headers";
-import { cache } from "react";
-import { appRoutes, authConfig, siteConfig } from "@/lib/app-config";
-import { getServerEnv } from "@/lib/server-env";
-import { createAuthMailer } from "./resend";
+import { betterAuth } from 'better-auth';
+import { nextCookies } from 'better-auth/next-js';
+import { headers } from 'next/headers';
+import { cache } from 'react';
+import { appRoutes, authConfig, siteConfig } from '@/lib/app-config';
+import { getServerEnv } from '@/lib/server-env';
+import { createAuthMailer } from './resend';
 
 export async function getAuthContext() {
-  const { db, authSecret, authOrigin, preview, emailFrom, resendApiKey, waitUntil } = await getServerEnv();
+  const {
+    db,
+    authSecret,
+    authOrigin,
+    preview,
+    emailFrom,
+    resendApiKey,
+    waitUntil,
+  } = await getServerEnv();
   if (!db || !authOrigin || !authSecret) return null;
 
   const sendEmail = createAuthMailer(resendApiKey, emailFrom, authOrigin);
@@ -33,7 +41,8 @@ export async function getAuthContext() {
         resetPasswordTokenExpiresIn: authConfig.emailLinkExpiresInSeconds,
         revokeSessionsOnPasswordReset: true,
         ...(sendEmail && {
-          sendResetPassword: ({ user, url }) => sendEmail("recovery", user.email, url),
+          sendResetPassword: ({ user, url }) =>
+            sendEmail('recovery', user.email, url),
         }),
       },
       emailVerification: sendEmail && {
@@ -42,13 +51,16 @@ export async function getAuthContext() {
         expiresIn: authConfig.emailLinkExpiresInSeconds,
         async sendVerificationEmail({ user, url }) {
           const link = new URL(url);
-          link.searchParams.set("callbackURL", `${appRoutes.login}?notice=${authConfig.emailVerifiedNotice}`);
-          await sendEmail("verification", user.email, link.href);
+          link.searchParams.set(
+            'callbackURL',
+            `${appRoutes.login}?notice=${authConfig.emailVerifiedNotice}`,
+          );
+          await sendEmail('verification', user.email, link.href);
         },
       },
-      rateLimit: { storage: "database" },
+      rateLimit: { storage: 'database' },
       advanced: {
-        database: { generateId: "uuid" },
+        database: { generateId: 'uuid' },
         ipAddress: { ipAddressHeaders: [authConfig.clientIpHeader] },
         backgroundTasks: { handler: waitUntil },
       },
@@ -59,8 +71,10 @@ export async function getAuthContext() {
 
 export const getViewer = cache(async (requestHeaders?: Headers) => {
   const context = await getAuthContext();
-  const session = context && await context.auth.api.getSession({
-    headers: requestHeaders ?? await headers(),
-  });
+  const session =
+    context &&
+    (await context.auth.api.getSession({
+      headers: requestHeaders ?? (await headers()),
+    }));
   return { context, user: session?.user ?? null };
 });
